@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
+import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
 
 export default function CampaignDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -28,6 +29,8 @@ export default function CampaignDetail() {
   const [selectedContent, setSelectedContent] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [schedulingContent, setSchedulingContent] = useState(null);
+  const [showVariationsDialog, setShowVariationsDialog] = useState(false);
+  const [regeneratingContent, setRegeneratingContent] = useState(null);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -53,16 +56,28 @@ export default function CampaignDetail() {
     enabled: !!campaignId,
   });
 
-  const generateMultipleVariations = async () => {
+  const generateMultipleVariations = async (options) => {
     if (!campaign || !brand) return;
 
     setGenerating(true);
 
-    const platforms = ["instagram", "facebook", "linkedin", "twitter"];
-    const variations = 4;
+    const { count, platforms, targetAudience, abTestElement, customPrompt } = options;
+    const selectedPlatforms = platforms.length > 0 ? platforms : ["instagram", "facebook", "linkedin", "twitter"];
 
-    for (let i = 0; i < variations; i++) {
-      const platform = platforms[i % platforms.length];
+    // Build dynamic prompt based on options
+    let abTestInstructions = "";
+    if (abTestElement === "caption") {
+      abTestInstructions = "Her varyasyonda FARKLI TON kullan (profesyonel, samimi, enerjik, lüks vb.)";
+    } else if (abTestElement === "visual") {
+      abTestInstructions = "Her varyasyonda FARKLI GÖRSEL STİL kullan (minimalist, renkli, dramatik, doğal vb.)";
+    } else if (abTestElement === "cta") {
+      abTestInstructions = "Her varyasyonda FARKLI CALL-TO-ACTION kullan (satın al, keşfet, öğren, katıl vb.)";
+    } else if (abTestElement === "audience") {
+      abTestInstructions = "Her varyasyonu FARKLI HEDEF KİTLE için optimize et";
+    }
+
+    for (let i = 0; i < count; i++) {
+      const platform = selectedPlatforms[i % selectedPlatforms.length];
       
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `${platform} için sosyal medya içeriği oluştur.
@@ -70,16 +85,19 @@ export default function CampaignDetail() {
 Marka: ${brand.brand_name}
 Kampanya: ${campaign.name}
 Konu: ${campaign.topic}
-Ton: ${brand.tone}
+Marka Tonu: ${brand.tone}
+${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
 
-Varyasyon #${i + 1} - Her varyasyon farklı bir açıdan yaklaşsın.
+Varyasyon #${i + 1}/${count}
+${abTestInstructions}
+${customPrompt ? `Özel Talimat: ${customPrompt}` : ""}
 
 JSON formatında döndür:
-- caption: Ana metin (TÜRKÇE, ${platform} için uygun)
+- caption: Ana metin (TÜRKÇE, ${platform} için uygun, ilgi çekici)
 - hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (İngilizce)
+- image_prompt: Görsel prompt (İngilizce, detaylı)
 
-TÜRKÇE içerik oluştur.`,
+TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`,
         response_json_schema: {
           type: "object",
           properties: {
@@ -100,11 +118,58 @@ TÜRKÇE içerik oluştur.`,
         image_prompt: result.image_prompt,
         campaign_topic: campaign.topic,
         status: "draft",
-        version: i + 1,
+        version: contents.length + i + 1,
       });
     }
 
     setGenerating(false);
+    refetchContents();
+  };
+
+  const regenerateContent = async (contentId) => {
+    if (!brand || !campaign) return;
+    
+    setRegeneratingContent(contentId);
+    
+    const oldContent = contents.find(c => c.id === contentId);
+    if (!oldContent) return;
+
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt: `${oldContent.platform} için YENİ bir sosyal medya içeriği oluştur.
+
+Marka: ${brand.brand_name}
+Kampanya: ${campaign.name}
+Konu: ${campaign.topic}
+Ton: ${brand.tone}
+
+ÖNCEKİ İÇERİK (farklı olsun):
+${oldContent.caption}
+
+JSON formatında FARKLI içerik döndür:
+- caption: Ana metin (TÜRKÇE, tamamen yeni bir yaklaşım)
+- hashtags: 5-8 hashtag (Türkçe, # olmadan)
+- image_prompt: Görsel prompt (İngilizce, yeni bir konsept)
+
+TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
+      response_json_schema: {
+        type: "object",
+        properties: {
+          caption: { type: "string" },
+          hashtags: { type: "array", items: { type: "string" } },
+          image_prompt: { type: "string" },
+        },
+      },
+    });
+
+    await base44.entities.Content.update(contentId, {
+      caption: result.caption,
+      hashtags: result.hashtags,
+      image_prompt: result.image_prompt,
+      image_url: null, // Reset image so user can regenerate
+      version: (oldContent.version || 1) + 0.1
+    });
+
+    setRegeneratingContent(null);
     refetchContents();
   };
 
@@ -199,7 +264,7 @@ TÜRKÇE içerik oluştur.`,
         {contents.length === 0 && (
           <div className="text-center py-12 mb-8">
             <Button
-              onClick={generateMultipleVariations}
+              onClick={() => setShowVariationsDialog(true)}
               disabled={generating}
               className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-14 px-8 rounded-xl text-lg"
             >
@@ -211,7 +276,7 @@ TÜRKÇE içerik oluştur.`,
               ) : (
                 <>
                   <Sparkles className="w-5 h-5 mr-2" />
-                  Varyasyon Üret (4 Adet)
+                  İçerik Üret
                 </>
               )}
             </Button>
@@ -262,14 +327,28 @@ TÜRKÇE içerik oluştur.`,
                       ))}
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 flex-wrap">
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => copyCaption(content)}
-                        className="flex-1 text-white/60 hover:text-white"
+                        className="text-white/60 hover:text-white"
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => regenerateContent(content.id)}
+                        disabled={regeneratingContent === content.id}
+                        className="text-white/60 hover:text-amber-400"
+                        title="Yeniden Üret"
+                      >
+                        {regeneratingContent === content.id ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : (
+                          <RefreshCw className="w-3 h-3" />
+                        )}
                       </Button>
                       <Button
                         variant="ghost"
@@ -317,12 +396,12 @@ TÜRKÇE içerik oluştur.`,
           </AnimatePresence>
 
           {/* Add More Button */}
-          {contents.length > 0 && (
+          {contents.length > 0 && !generating && (
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="aspect-square rounded-2xl border-2 border-dashed border-white/20 flex items-center justify-center hover:border-violet-400 transition-colors cursor-pointer"
-              onClick={generateMultipleVariations}
+              onClick={() => setShowVariationsDialog(true)}
             >
               <div className="text-center">
                 <Plus className="w-8 h-8 text-white/40 mx-auto mb-2" />
@@ -338,6 +417,14 @@ TÜRKÇE içerik oluştur.`,
         open={!!schedulingContent}
         onClose={() => setSchedulingContent(null)}
         onSchedule={(date) => scheduleContent(schedulingContent.id, date)}
+      />
+
+      <GenerateVariationsDialog
+        brand={brand}
+        campaign={campaign}
+        open={showVariationsDialog}
+        onClose={() => setShowVariationsDialog(false)}
+        onGenerate={generateMultipleVariations}
       />
     </div>
   );
