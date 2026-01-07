@@ -1,0 +1,284 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { 
+  Sparkles, 
+  Loader2, 
+  Plus,
+  ArrowLeft,
+  Download,
+  Copy,
+  Check,
+  Trash2,
+  RefreshCw,
+  Edit
+} from "lucide-react";
+import { createPageUrl } from "@/utils";
+
+export default function CampaignDetail() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const campaignId = urlParams.get("id");
+  const [copied, setCopied] = useState(false);
+  const [selectedContent, setSelectedContent] = useState(null);
+  const [generating, setGenerating] = useState(false);
+
+  const { data: campaign, isLoading: campaignLoading } = useQuery({
+    queryKey: ["campaign", campaignId],
+    queryFn: async () => {
+      const campaigns = await base44.entities.Campaign.filter({ id: campaignId });
+      return campaigns[0];
+    },
+    enabled: !!campaignId,
+  });
+
+  const { data: brand } = useQuery({
+    queryKey: ["brand", campaign?.brand_id],
+    queryFn: async () => {
+      const brands = await base44.entities.Brand.filter({ id: campaign.brand_id });
+      return brands[0];
+    },
+    enabled: !!campaign?.brand_id,
+  });
+
+  const { data: contents = [], refetch: refetchContents } = useQuery({
+    queryKey: ["campaign-contents", campaignId],
+    queryFn: () => base44.entities.Content.filter({ campaign_id: campaignId }),
+    enabled: !!campaignId,
+  });
+
+  const generateMultipleVariations = async () => {
+    if (!campaign || !brand) return;
+
+    setGenerating(true);
+
+    const platforms = ["instagram", "facebook", "linkedin", "twitter"];
+    const variations = 4;
+
+    for (let i = 0; i < variations; i++) {
+      const platform = platforms[i % platforms.length];
+      
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `${platform} için sosyal medya içeriği oluştur.
+
+Marka: ${brand.brand_name}
+Kampanya: ${campaign.name}
+Konu: ${campaign.topic}
+Ton: ${brand.tone}
+
+Varyasyon #${i + 1} - Her varyasyon farklı bir açıdan yaklaşsın.
+
+JSON formatında döndür:
+- caption: Ana metin (TÜRKÇE, ${platform} için uygun)
+- hashtags: 5-8 hashtag (Türkçe, # olmadan)
+- image_prompt: Görsel prompt (İngilizce)
+
+TÜRKÇE içerik oluştur.`,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            caption: { type: "string" },
+            hashtags: { type: "array", items: { type: "string" } },
+            image_prompt: { type: "string" },
+          },
+        },
+      });
+
+      await base44.entities.Content.create({
+        brand_id: brand.id,
+        campaign_id: campaignId,
+        platform: platform,
+        content_type: "post",
+        caption: result.caption,
+        hashtags: result.hashtags,
+        image_prompt: result.image_prompt,
+        campaign_topic: campaign.topic,
+        status: "draft",
+        version: i + 1,
+      });
+    }
+
+    setGenerating(false);
+    refetchContents();
+  };
+
+  const generateImageForContent = async (content) => {
+    const result = await base44.integrations.Core.GenerateImage({
+      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Modern, professional social media graphic for ${content.platform}.`
+    });
+
+    await base44.entities.Content.update(content.id, {
+      image_url: result.url,
+      status: "ready"
+    });
+
+    refetchContents();
+  };
+
+  const copyCaption = (content) => {
+    const fullCaption = `${content.caption}\n\n${content.hashtags?.map(h => `#${h}`).join(" ") || ""}`;
+    navigator.clipboard.writeText(fullCaption);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const deleteContent = async (id) => {
+    await base44.entities.Content.delete(id);
+    refetchContents();
+  };
+
+  if (campaignLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-violet-400" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-8">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <Link to={createPageUrl("Campaigns")}>
+              <Button variant="ghost" size="icon" className="text-white/70 hover:text-white hover:bg-white/10">
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-2xl font-bold">{campaign?.name}</h1>
+              <p className="text-white/50 text-sm">{brand?.brand_name}</p>
+            </div>
+          </div>
+          <div className="flex gap-1">
+            {brand?.colors?.slice(0, 5).map((color, i) => (
+              <div key={i} className="w-6 h-6 rounded-lg" style={{ backgroundColor: color }} />
+            ))}
+          </div>
+        </div>
+
+        {/* Campaign Info */}
+        {campaign?.topic && (
+          <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 mb-8">
+            <p className="text-white/70">{campaign.topic}</p>
+          </div>
+        )}
+
+        {/* Generate Button */}
+        {contents.length === 0 && (
+          <div className="text-center py-12 mb-8">
+            <Button
+              onClick={generateMultipleVariations}
+              disabled={generating}
+              className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-14 px-8 rounded-xl text-lg"
+            >
+              {generating ? (
+                <>
+                  <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                  Varyasyonlar Üretiliyor...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  Varyasyon Üret (4 Adet)
+                </>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {/* Content Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <AnimatePresence>
+            {contents.map((content, i) => (
+              <motion.div
+                key={content.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ delay: i * 0.1 }}
+                className="group relative"
+              >
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/30 to-indigo-500/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
+                <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden">
+                  {/* Image */}
+                  <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
+                    {content.image_url ? (
+                      <img src={content.image_url} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <Button
+                        onClick={() => generateImageForContent(content)}
+                        className="bg-white/10 hover:bg-white/20"
+                      >
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        Görsel Oluştur
+                      </Button>
+                    )}
+                    
+                    {/* Version Badge */}
+                    <div className="absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/50 backdrop-blur text-xs">
+                      V{content.version}
+                    </div>
+                  </div>
+
+                  {/* Content Info */}
+                  <div className="p-4 space-y-3">
+                    <p className="text-sm text-white/70 line-clamp-3">{content.caption}</p>
+                    
+                    <div className="flex flex-wrap gap-1">
+                      {content.hashtags?.slice(0, 3).map((tag, i) => (
+                        <span key={i} className="text-xs text-violet-400">#{tag}</span>
+                      ))}
+                    </div>
+
+                    <div className="flex gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => copyCaption(content)}
+                        className="flex-1 text-white/60 hover:text-white"
+                      >
+                        {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => deleteContent(content.id)}
+                        className="text-white/60 hover:text-red-400"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+
+          {/* Add More Button */}
+          {contents.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="aspect-square rounded-2xl border-2 border-dashed border-white/20 flex items-center justify-center hover:border-violet-400 transition-colors cursor-pointer"
+              onClick={generateMultipleVariations}
+            >
+              <div className="text-center">
+                <Plus className="w-8 h-8 text-white/40 mx-auto mb-2" />
+                <p className="text-sm text-white/60">Daha Fazla Üret</p>
+              </div>
+            </motion.div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -34,6 +34,11 @@ export default function Home() {
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
           </div>
           <div className="flex items-center gap-4">
+            <Link to={createPageUrl("Campaigns")}>
+              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+                Kampanyalar
+              </Button>
+            </Link>
             <Link to={createPageUrl("Brands")}>
               <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
                 Markalarım
