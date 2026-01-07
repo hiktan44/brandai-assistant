@@ -16,11 +16,13 @@ import {
   RefreshCw,
   Edit,
   Film,
-  Calendar
+  Calendar,
+  Wand2
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
+import OptimizeContentDialog from "../components/OptimizeContentDialog";
 
 export default function CampaignDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -31,6 +33,7 @@ export default function CampaignDetail() {
   const [schedulingContent, setSchedulingContent] = useState(null);
   const [showVariationsDialog, setShowVariationsDialog] = useState(false);
   const [regeneratingContent, setRegeneratingContent] = useState(null);
+  const [optimizingContent, setOptimizingContent] = useState(null);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -170,6 +173,130 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
     });
 
     setRegeneratingContent(null);
+    refetchContents();
+  };
+
+  const optimizeContent = async (options) => {
+    if (!brand) return;
+
+    const { contentId, optimizationType, targetAudience, desiredTone, lengthPreference, customInstructions } = options;
+    const content = contents.find(c => c.id === contentId);
+    if (!content) return;
+
+    let lengthInstruction = "";
+    if (lengthPreference === "shorter") {
+      lengthInstruction = "Daha KISA ve ÖZ bir metin yaz (mevcut metnin %60-70'i kadar)";
+    } else if (lengthPreference === "longer") {
+      lengthInstruction = "Daha UZUN ve DETAYLI bir metin yaz (mevcut metnin %150-200'ü kadar)";
+    }
+
+    let optimizationPrompt = "";
+    if (optimizationType === "all") {
+      optimizationPrompt = `Bu sosyal medya içeriğini TAMAMEN optimize et:
+
+Mevcut İçerik:
+Caption: ${content.caption}
+Hashtags: ${content.hashtags?.join(", ")}
+Image Prompt: ${content.image_prompt}
+
+Platform: ${content.platform}
+Marka: ${brand.brand_name}
+Marka Tonu: ${brand.tone}
+${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
+${desiredTone ? `İstenen Ton: ${desiredTone}` : ""}
+${lengthInstruction}
+${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
+
+DAHA ETKİLİ bir versiyon oluştur. JSON döndür:
+- caption: Optimize edilmiş metin (TÜRKÇE, daha ilgi çekici)
+- hashtags: Optimize edilmiş hashtag'ler (5-8 adet, Türkçe, # olmadan)
+- image_prompt: İyileştirilmiş görsel prompt (İngilizce, daha detaylı)`;
+    } else if (optimizationType === "caption") {
+      optimizationPrompt = `Bu caption'ı optimize et:
+
+Mevcut: ${content.caption}
+
+Platform: ${content.platform}
+Marka: ${brand.brand_name}
+${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
+${desiredTone ? `İstenen Ton: ${desiredTone}` : ""}
+${lengthInstruction}
+${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
+
+DAHA ETKİLİ bir caption yaz (TÜRKÇE). JSON döndür:
+- caption: İyileştirilmiş metin
+- hashtags: Mevcut hashtag'ler (değişmez)
+- image_prompt: Mevcut prompt (değişmez)`;
+    } else if (optimizationType === "hashtags") {
+      optimizationPrompt = `Bu içerik için DAHA ETKİLİ hashtag'ler öner:
+
+İçerik: ${content.caption}
+Mevcut Hashtags: ${content.hashtags?.join(", ")}
+
+Platform: ${content.platform}
+Marka: ${brand.brand_name}
+${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
+
+Trending, relevant ve etkili hashtag'ler öner. JSON döndür:
+- caption: Mevcut caption (değişmez)
+- hashtags: Optimize edilmiş hashtag'ler (7-10 adet, Türkçe, # olmadan)
+- image_prompt: Mevcut prompt (değişmez)`;
+    } else if (optimizationType === "image") {
+      optimizationPrompt = `Bu görsel prompt'u iyileştir:
+
+Mevcut Prompt: ${content.image_prompt}
+İçerik: ${content.caption}
+
+Platform: ${content.platform}
+Marka: ${brand.brand_name}
+Marka Renkleri: ${brand.colors?.join(", ")}
+${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
+
+DAHA ETKİLİ bir görsel prompt yaz (İngilizce, detaylı). JSON döndür:
+- caption: Mevcut caption (değişmez)
+- hashtags: Mevcut hashtag'ler (değişmez)
+- image_prompt: İyileştirilmiş prompt`;
+    } else if (optimizationType === "tone") {
+      optimizationPrompt = `Bu içeriği FARKLI BİR TON ile yeniden yaz:
+
+Mevcut: ${content.caption}
+
+Mevcut Ton: ${brand.tone}
+İstenen Ton: ${desiredTone || "Daha farklı ve ilgi çekici"}
+Platform: ${content.platform}
+${lengthInstruction}
+${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
+
+FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
+- caption: Yeni ton ile yazılmış metin
+- hashtags: Tona uygun hashtag'ler
+- image_prompt: Mevcut prompt (değişmez)`;
+    }
+
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt: optimizationPrompt,
+      response_json_schema: {
+        type: "object",
+        properties: {
+          caption: { type: "string" },
+          hashtags: { type: "array", items: { type: "string" } },
+          image_prompt: { type: "string" },
+        },
+      },
+    });
+
+    const updateData = {
+      caption: result.caption,
+      hashtags: result.hashtags,
+      image_prompt: result.image_prompt,
+    };
+
+    // If image prompt changed, reset image
+    if (result.image_prompt !== content.image_prompt) {
+      updateData.image_url = null;
+    }
+
+    await base44.entities.Content.update(contentId, updateData);
     refetchContents();
   };
 
@@ -327,14 +454,24 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
                       ))}
                     </div>
 
-                    <div className="flex gap-2 flex-wrap">
+                    <div className="flex gap-1 flex-wrap">
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => copyCaption(content)}
                         className="text-white/60 hover:text-white"
+                        title="Kopyala"
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setOptimizingContent(content)}
+                        className="text-white/60 hover:text-violet-400"
+                        title="Optimize Et"
+                      >
+                        <Wand2 className="w-3 h-3" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -365,7 +502,8 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-white/60 hover:text-violet-400"
+                              className="text-white/60 hover:text-indigo-400"
+                              title="Düzenle"
                             >
                               <Edit className="w-3 h-3" />
                             </Button>
@@ -375,6 +513,7 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
                             size="sm"
                             onClick={() => animateContent(content)}
                             className="text-white/60 hover:text-green-400"
+                            title="Animasyon"
                           >
                             <Film className="w-3 h-3" />
                           </Button>
@@ -385,6 +524,7 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
                         size="sm"
                         onClick={() => deleteContent(content.id)}
                         className="text-white/60 hover:text-red-400"
+                        title="Sil"
                       >
                         <Trash2 className="w-3 h-3" />
                       </Button>
@@ -425,6 +565,14 @@ TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
         open={showVariationsDialog}
         onClose={() => setShowVariationsDialog(false)}
         onGenerate={generateMultipleVariations}
+      />
+
+      <OptimizeContentDialog
+        content={optimizingContent}
+        brand={brand}
+        open={!!optimizingContent}
+        onClose={() => setOptimizingContent(null)}
+        onOptimize={optimizeContent}
       />
     </div>
   );
