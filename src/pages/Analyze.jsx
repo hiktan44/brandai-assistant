@@ -35,19 +35,19 @@ export default function Analyze() {
     }, 2000);
 
     const result = await base44.integrations.Core.InvokeLLM({
-      prompt: `Analyze this website URL and extract brand DNA information: ${websiteUrl}
+      prompt: `Bu web sitesi URL'sini analiz et ve marka DNA bilgilerini çıkar: ${websiteUrl}
 
-Based on typical websites in this domain, create a realistic brand profile. Return JSON with:
-- brand_name: Company/brand name (extract from URL if needed)
-- colors: Array of 5 hex color codes that would suit this brand (primary, secondary, accent, light, dark)
-- primary_color: Main brand color (hex)
-- secondary_color: Secondary color (hex)
-- tone: One of: "professional", "friendly", "energetic", "luxurious", "minimal", "playful"
-- industry: The industry/sector
-- tagline: A suitable tagline for this brand
-- description: Brief brand description (2-3 sentences)
+Bu domaindeki tipik web sitelerine göre gerçekçi bir marka profili oluştur. JSON formatında döndür:
+- brand_name: Şirket/marka adı (URL'den çıkar gerekirse)
+- colors: Bu markaya uygun 5 hex renk kodu dizisi (ana, ikincil, vurgu, açık, koyu)
+- primary_color: Ana marka rengi (hex)
+- secondary_color: İkincil renk (hex)
+- tone: Şunlardan biri: "professional", "friendly", "energetic", "luxurious", "minimal", "playful"
+- industry: Sektör/endüstri (Türkçe)
+- tagline: Marka için uygun bir slogan (Türkçe)
+- description: Kısa marka açıklaması (2-3 cümle, Türkçe)
 
-Be creative and realistic. Return valid JSON only.`,
+Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli JSON döndür.`,
       response_json_schema: {
         type: "object",
         properties: {

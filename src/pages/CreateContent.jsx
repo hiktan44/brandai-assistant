@@ -70,32 +70,32 @@ export default function CreateContent() {
     };
 
     const result = await base44.integrations.Core.InvokeLLM({
-      prompt: `Create social media content for ${platformNames[platform]}.
+      prompt: `${platformNames[platform]} için sosyal medya içeriği oluştur.
 
-Brand Details:
-- Name: ${brand.brand_name}
-- Industry: ${brand.industry}
-- Tone: ${brand.tone}
-- Description: ${brand.description}
-- Tagline: ${brand.tagline}
+Marka Detayları:
+- İsim: ${brand.brand_name}
+- Sektör: ${brand.industry}
+- Ton: ${brand.tone}
+- Açıklama: ${brand.description}
+- Slogan: ${brand.tagline}
 
-Campaign/Topic: ${topic}
-Content Type: ${contentType}
+Kampanya/Konu: ${topic}
+İçerik Türü: ${contentType}
 
-Create engaging content that matches the brand's tone. Return JSON with:
-- caption: The main text/caption (appropriate length for ${platform})
-- hashtags: Array of 5-8 relevant hashtags (without # symbol)
-- image_prompt: A detailed prompt for generating a matching visual (describe colors, style, elements)
+Markanın tonuna uygun ilgi çekici içerik oluştur. JSON formatında döndür:
+- caption: Ana metin/açıklama (${platform} için uygun uzunlukta, TÜRKÇE)
+- hashtags: 5-8 alakalı hashtag dizisi (# işareti olmadan, Türkçe)
+- image_prompt: Eşleşen bir görsel oluşturmak için detaylı prompt (renkler, stil, öğeler - İngilizce olabilir)
 
-For tone reference:
-- professional: Formal, corporate language
-- friendly: Warm, conversational
-- energetic: Exciting, action-oriented
-- luxurious: Elegant, sophisticated
-- minimal: Clean, concise
-- playful: Fun, lighthearted
+Ton referansı:
+- professional: Resmi, kurumsal dil
+- friendly: Sıcak, samimi
+- energetic: Heyecanlı, aksiyon odaklı
+- luxurious: Zarif, sofistike
+- minimal: Temiz, öz
+- playful: Eğlenceli, neşeli
 
-Return valid JSON only.`,
+TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerli JSON döndür.`,
       response_json_schema: {
         type: "object",
         properties: {
