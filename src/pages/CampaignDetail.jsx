@@ -27,6 +27,7 @@ export default function CampaignDetail() {
   const [copied, setCopied] = useState(false);
   const [selectedContent, setSelectedContent] = useState(null);
   const [generating, setGenerating] = useState(false);
+  const [schedulingContent, setSchedulingContent] = useState(null);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -331,6 +332,13 @@ TÜRKÇE içerik oluştur.`,
           )}
         </div>
       </div>
+
+      <ScheduleContentDialog
+        content={schedulingContent}
+        open={!!schedulingContent}
+        onClose={() => setSchedulingContent(null)}
+        onSchedule={(date) => scheduleContent(schedulingContent.id, date)}
+      />
     </div>
   );
 }
