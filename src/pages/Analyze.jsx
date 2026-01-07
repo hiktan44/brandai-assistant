@@ -35,19 +35,25 @@ export default function Analyze() {
     }, 2000);
 
     const result = await base44.integrations.Core.InvokeLLM({
-      prompt: `Bu web sitesi URL'sini analiz et ve marka DNA bilgilerini çıkar: ${websiteUrl}
+      prompt: `Bu web sitesi URL'sini detaylı analiz et ve kapsamlı marka DNA bilgilerini çıkar: ${websiteUrl}
 
-Bu domaindeki tipik web sitelerine göre gerçekçi bir marka profili oluştur. JSON formatında döndür:
-- brand_name: Şirket/marka adı (URL'den çıkar gerekirse)
-- colors: Bu markaya uygun 5 hex renk kodu dizisi (ana, ikincil, vurgu, açık, koyu)
-- primary_color: Ana marka rengi (hex)
-- secondary_color: İkincil renk (hex)
-- tone: Şunlardan biri: "professional", "friendly", "energetic", "luxurious", "minimal", "playful"
-- industry: Sektör/endüstri (Türkçe)
-- tagline: Marka için uygun bir slogan (Türkçe)
-- description: Kısa marka açıklaması (2-3 cümle, Türkçe)
+Web sitesini ziyaret ederek GERÇEK renkleri, tarzı ve içeriği analiz et. JSON formatında döndür:
 
-Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli JSON döndür.`,
+- brand_name: Şirket/marka adı (web sitesinden al)
+- colors: Web sitesindeki GERÇEK renkler - 6-8 hex renk kodu dizisi (en çok kullanılan renkler, sırayla)
+- primary_color: Web sitesinin ANA rengi (en baskın renk)
+- secondary_color: İkincil renk (ikinci en çok kullanılan)
+- tone: Marka tonu - "Profesyonel", "Samimi", "Enerjik", "Lüks", "Minimal", "Eğlenceli" (TÜRKÇE)
+- industry: Sektör/endüstri (Türkçe, detaylı)
+- tagline: Markanın sloganı veya uygun bir slogan (Türkçe)
+- description: Detaylı marka açıklaması (4-5 cümle, Türkçe)
+- brand_values: 3-4 marka değeri dizisi (Türkçe, örn: ["İnovasyon", "Güvenilirlik", "Müşteri Odaklılık"])
+- target_audience: Hedef kitle açıklaması (Türkçe, detaylı)
+- visual_style: Görsel stil açıklaması (Türkçe, örn: "Modern ve minimalist")
+- brand_personality: Marka kişiliği (Türkçe, 2-3 kelime, örn: "Genç, dinamik, yenilikçi")
+
+KRITIK: colors dizisi web sitesinin GERÇEK renklerini içermeli. Sayfa arka planı, butonlar, başlıklar vb. renklerini al.
+TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
       response_json_schema: {
         type: "object",
         properties: {
@@ -59,6 +65,10 @@ Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli 
           industry: { type: "string" },
           tagline: { type: "string" },
           description: { type: "string" },
+          brand_values: { type: "array", items: { type: "string" } },
+          target_audience: { type: "string" },
+          visual_style: { type: "string" },
+          brand_personality: { type: "string" },
         },
       },
       add_context_from_internet: true,
@@ -76,14 +86,7 @@ Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli 
     setBrandData({ ...result, id: brand.id });
   };
 
-  const toneLabels = {
-    professional: "Profesyonel",
-    friendly: "Samimi",
-    energetic: "Enerjik",
-    luxurious: "Lüks",
-    minimal: "Minimal",
-    playful: "Eğlenceli",
-  };
+
 
   if (error) {
     return (
@@ -167,61 +170,113 @@ Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli 
               </div>
 
               {/* Brand Card */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 mb-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {/* Left Column */}
-                  <div className="space-y-6">
-                    <div>
-                      <h2 className="text-2xl font-bold mb-2">{brandData?.brand_name}</h2>
-                      <p className="text-white/50 text-sm">{brandData?.tagline}</p>
-                    </div>
+              <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 overflow-hidden mb-8">
+                {/* Color Banner */}
+                <div className="h-24 flex">
+                  {brandData?.colors?.map((color, i) => (
+                    <div
+                      key={i}
+                      className="flex-1 transition-all hover:flex-[1.5]"
+                      style={{ backgroundColor: color }}
+                      title={color}
+                    />
+                  ))}
+                </div>
 
-                    <div>
-                      <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
-                        Açıklama
-                      </label>
-                      <p className="text-white/70 text-sm leading-relaxed">
-                        {brandData?.description}
-                      </p>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <div className="flex-1">
-                        <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
-                          Sektör
-                        </label>
-                        <p className="text-white">{brandData?.industry}</p>
+                <div className="p-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    {/* Left Column */}
+                    <div className="space-y-6">
+                      <div>
+                        <h2 className="text-3xl font-bold mb-2">{brandData?.brand_name}</h2>
+                        <p className="text-white/60 text-lg italic">{brandData?.tagline}</p>
                       </div>
-                      <div className="flex-1">
+
+                      <div>
                         <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
-                          Ton
+                          Marka Açıklaması
                         </label>
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300 text-sm">
-                          <MessageSquare className="w-3 h-3" />
-                          {toneLabels[brandData?.tone] || brandData?.tone}
+                        <p className="text-white/80 leading-relaxed">
+                          {brandData?.description}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                            Sektör
+                          </label>
+                          <p className="text-white font-medium">{brandData?.industry}</p>
+                        </div>
+                        <div>
+                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                            Ton
+                          </label>
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300">
+                            <MessageSquare className="w-3 h-3" />
+                            {brandData?.tone}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="space-y-6">
+                      <div>
+                        <label className="text-xs text-white/40 uppercase tracking-wider mb-3 block">
+                          Marka Değerleri
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {brandData?.brand_values?.map((value, i) => (
+                            <span
+                              key={i}
+                              className="px-3 py-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 text-sm border border-indigo-500/30"
+                            >
+                              {value}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                          Hedef Kitle
+                        </label>
+                        <p className="text-white/70 text-sm leading-relaxed">
+                          {brandData?.target_audience}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                            Görsel Stil
+                          </label>
+                          <p className="text-white/70 text-sm">{brandData?.visual_style}</p>
+                        </div>
+                        <div>
+                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                            Kişilik
+                          </label>
+                          <p className="text-white/70 text-sm">{brandData?.brand_personality}</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Column - Colors */}
-                  <div>
+                  {/* Color Palette Detail */}
+                  <div className="mt-8 pt-8 border-t border-white/10">
                     <label className="text-xs text-white/40 uppercase tracking-wider mb-4 block">
-                      Renk Paleti
+                      Renk Paleti Detayı
                     </label>
-                    <div className="space-y-3">
+                    <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                       {brandData?.colors?.map((color, i) => (
-                        <div key={i} className="flex items-center gap-4">
+                        <div key={i} className="text-center">
                           <div
-                            className="w-12 h-12 rounded-xl shadow-lg"
+                            className="w-full aspect-square rounded-xl shadow-lg mb-2 border-2 border-white/20"
                             style={{ backgroundColor: color }}
                           />
-                          <div>
-                            <p className="font-mono text-sm text-white">{color}</p>
-                            <p className="text-xs text-white/40">
-                              {i === 0 ? "Ana Renk" : i === 1 ? "İkincil" : i === 2 ? "Vurgu" : i === 3 ? "Açık" : "Koyu"}
-                            </p>
-                          </div>
+                          <p className="font-mono text-xs text-white/80">{color}</p>
                         </div>
                       ))}
                     </div>
