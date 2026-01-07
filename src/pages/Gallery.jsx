@@ -17,7 +17,8 @@ import {
   Trash2,
   Filter,
   X,
-  Edit
+  Edit,
+  Film
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import {
@@ -82,6 +83,17 @@ export default function Gallery() {
     await base44.entities.Content.delete(id);
     refetch();
     setSelectedContent(null);
+  };
+
+  const animateContent = async (content) => {
+    if (!content.image_url) return;
+
+    const result = await base44.functions.invoke('generateAnimation', {
+      image_url: content.image_url,
+      prompt: `Animate this social media post. ${content.caption}. Professional, smooth animation.`
+    });
+
+    alert('Animasyon üretimi başlatıldı!');
   };
 
   const filteredContents = platformFilter === "all" 
@@ -284,6 +296,13 @@ export default function Gallery() {
                         Düzenle
                       </Button>
                     </Link>
+                    <Button
+                      onClick={() => animateContent(selectedContent)}
+                      className="bg-green-500 hover:bg-green-600"
+                    >
+                      <Film className="w-4 h-4 mr-2" />
+                      Animasyon
+                    </Button>
                     <Button
                       onClick={downloadImage}
                       className="bg-gradient-to-r from-violet-500 to-indigo-600"

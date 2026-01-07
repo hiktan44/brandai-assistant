@@ -14,7 +14,8 @@ import {
   Check,
   Trash2,
   RefreshCw,
-  Edit
+  Edit,
+  Film
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
@@ -127,6 +128,17 @@ TÜRKÇE içerik oluştur.`,
   const deleteContent = async (id) => {
     await base44.entities.Content.delete(id);
     refetchContents();
+  };
+
+  const animateContent = async (content) => {
+    if (!content.image_url) return;
+
+    const result = await base44.functions.invoke('generateAnimation', {
+      image_url: content.image_url,
+      prompt: `Animate this ${content.platform} post for ${brand?.brand_name}. ${content.caption}. Smooth, professional animation.`
+    });
+
+    alert('Animasyon üretimi başlatıldı! (Yakında hazır olacak)');
   };
 
   if (campaignLoading) {
@@ -249,15 +261,25 @@ TÜRKÇE içerik oluştur.`,
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       </Button>
                       {content.image_url && (
-                        <Link to={createPageUrl("ImageEditor") + `?id=${content.id}`}>
+                        <>
+                          <Link to={createPageUrl("ImageEditor") + `?id=${content.id}`}>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-white/60 hover:text-violet-400"
+                            >
+                              <Edit className="w-3 h-3" />
+                            </Button>
+                          </Link>
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="text-white/60 hover:text-violet-400"
+                            onClick={() => animateContent(content)}
+                            className="text-white/60 hover:text-green-400"
                           >
-                            <Edit className="w-3 h-3" />
+                            <Film className="w-3 h-3" />
                           </Button>
-                        </Link>
+                        </>
                       )}
                       <Button
                         variant="ghost"
