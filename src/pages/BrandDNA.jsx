@@ -9,7 +9,9 @@ import {
   Sparkles,
   Upload,
   Loader2,
-  Download
+  Download,
+  Lightbulb,
+  TrendingUp
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
@@ -19,6 +21,8 @@ export default function BrandDNA() {
 
   const [generatingImages, setGeneratingImages] = useState(false);
   const [brandImages, setBrandImages] = useState([]);
+  const [suggestions, setSuggestions] = useState([]);
+  const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
   const { data: brand, isLoading } = useQuery({
     queryKey: ["brand", brandId],
@@ -52,6 +56,65 @@ export default function BrandDNA() {
 
     const result = await base44.integrations.Core.UploadFile({ file });
     setBrandImages([...brandImages, result.file_url]);
+  };
+
+  const generateCampaignSuggestions = async () => {
+    if (!brand) return;
+    
+    setLoadingSuggestions(true);
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt: `${brand.brand_name} markası için yaratıcı sosyal medya kampanya önerileri oluştur.
+
+Marka Bilgileri:
+- Sektör: ${brand.industry}
+- Ton: ${brand.tone}
+- Açıklama: ${brand.description}
+- Slogan: ${brand.tagline}
+
+2026 yılı için 6 adet kampanya önerisi sun. Her biri için:
+- name: Kampanya adı (Türkçe, kısa ve çekici)
+- description: 2-3 cümle açıklama (Türkçe)
+- best_platforms: Hangi platformlar için uygun (array: instagram, facebook, linkedin, twitter)
+- season: Mevsim/dönem (örn: "Bahar 2026", "Yaz İndirimleri")
+- trend: Güncel trend (emoji ile)
+
+Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. TÜM METİNLER TÜRKÇE OLMALIDIR.`,
+      response_json_schema: {
+        type: "object",
+        properties: {
+          suggestions: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                name: { type: "string" },
+                description: { type: "string" },
+                best_platforms: { type: "array", items: { type: "string" } },
+                season: { type: "string" },
+                trend: { type: "string" }
+              }
+            }
+          }
+        }
+      },
+      add_context_from_internet: false
+    });
+
+    setSuggestions(result.suggestions || []);
+    setLoadingSuggestions(false);
+  };
+
+  const createCampaignFromSuggestion = async (suggestion) => {
+    await base44.entities.Campaign.create({
+      brand_id: brandId,
+      name: suggestion.name,
+      description: suggestion.description,
+      topic: suggestion.description,
+      status: "draft",
+      platforms: suggestion.best_platforms
+    });
+
+    window.location.href = createPageUrl("Campaigns");
   };
 
   if (isLoading) {
@@ -277,6 +340,95 @@ export default function BrandDNA() {
               </div>
             )}
           </div>
+        </div>
+
+        {/* Campaign Suggestions Section */}
+        <div className="mt-12">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#a3e635]/20 flex items-center justify-center">
+                <Lightbulb className="w-5 h-5 text-[#a3e635]" />
+              </div>
+              <div>
+                <h2 className="text-xl font-semibold">AI Kampanya Önerileri</h2>
+                <p className="text-white/40 text-sm">Markanıza özel kampanya fikirleri</p>
+              </div>
+            </div>
+            {suggestions.length === 0 && (
+              <Button
+                onClick={generateCampaignSuggestions}
+                disabled={loadingSuggestions}
+                className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+              >
+                {loadingSuggestions ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Öneriler Üretiliyor...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Önerileri Oluştur
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+
+          {suggestions.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {suggestions.map((suggestion, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="bg-[#252525] rounded-2xl p-6 hover:bg-[#2a2a2a] transition-colors"
+                >
+                  <div className="flex items-start gap-3 mb-3">
+                    <span className="text-2xl">{suggestion.trend}</span>
+                    <div className="flex-1">
+                      <h3 className="font-semibold mb-1">{suggestion.name}</h3>
+                      <span className="text-xs text-[#a3e635]">{suggestion.season}</span>
+                    </div>
+                  </div>
+                  
+                  <p className="text-white/60 text-sm mb-4 leading-relaxed">
+                    {suggestion.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {suggestion.best_platforms?.map((platform) => (
+                      <span
+                        key={platform}
+                        className="px-2 py-1 rounded-md bg-white/10 text-xs"
+                      >
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+
+                  <Button
+                    onClick={() => createCampaignFromSuggestion(suggestion)}
+                    size="sm"
+                    className="w-full bg-[#a3e635]/20 text-[#a3e635] hover:bg-[#a3e635]/30 border border-[#a3e635]/30"
+                  >
+                    <TrendingUp className="w-3 h-3 mr-2" />
+                    Bu Kampanyayı Oluştur
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          ) : !loadingSuggestions && (
+            <div className="bg-[#252525] rounded-2xl p-12 text-center">
+              <div className="w-16 h-16 rounded-2xl bg-[#a3e635]/20 flex items-center justify-center mx-auto mb-4">
+                <Lightbulb className="w-8 h-8 text-[#a3e635]" />
+              </div>
+              <p className="text-white/50 mb-4">
+                AI destekli kampanya önerileri almak için butona tıklayın
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Save Button */}
