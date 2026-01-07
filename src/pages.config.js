@@ -6,6 +6,7 @@ import Gallery from './pages/Gallery';
 import Campaigns from './pages/Campaigns';
 import CampaignDetail from './pages/CampaignDetail';
 import ImageEditor from './pages/ImageEditor';
+import BrandDNA from './pages/BrandDNA';
 
 
 export const PAGES = {
@@ -17,6 +18,7 @@ export const PAGES = {
     "Campaigns": Campaigns,
     "CampaignDetail": CampaignDetail,
     "ImageEditor": ImageEditor,
+    "BrandDNA": BrandDNA,
 }
 
 export const pagesConfig = {

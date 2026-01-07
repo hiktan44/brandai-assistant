@@ -232,18 +232,18 @@ Yaratıcı ve gerçekçi ol. TÜM METİNLER TÜRKÇE OLMALIDIR. Sadece geçerli 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
-                  onClick={() => window.location.href = createPageUrl("Campaigns") + `?brand=${brandData?.id}`}
+                  onClick={() => window.location.href = createPageUrl("BrandDNA") + `?id=${brandData?.id}`}
                   className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-8 h-14 text-lg"
                 >
-                  Kampanya Oluştur
+                  Detaylı DNA Görünümü
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
                 <Button
+                  onClick={() => window.location.href = createPageUrl("Campaigns") + `?brand=${brandData?.id}`}
                   variant="outline"
-                  onClick={() => window.location.href = createPageUrl("Brands")}
                   className="border-white/20 text-white hover:bg-white/10 rounded-xl px-8 h-14 text-lg"
                 >
-                  Markalarıma Git
+                  Kampanya Oluştur
                 </Button>
               </div>
             </motion.div>
