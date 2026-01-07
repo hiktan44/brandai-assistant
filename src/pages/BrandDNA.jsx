@@ -174,26 +174,31 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
               </div>
             </div>
 
-            {/* Fonts */}
-            <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-4">Fonts</h3>
-              <div className="bg-[#1a1a1a] rounded-xl p-6 text-center">
-                <div className="text-5xl font-light mb-2">Aa</div>
-                <p className="text-white/50 text-sm">Futura</p>
-              </div>
-            </div>
+
 
             {/* Colors */}
             <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-4">Colors</h3>
-              <div className="grid grid-cols-4 gap-3">
+              <h3 className="text-sm text-white/50 mb-4">Renk Paleti</h3>
+              {/* Color Banner */}
+              <div className="flex gap-1 mb-4 rounded-xl overflow-hidden h-16">
+                {brand?.colors?.map((color, i) => (
+                  <div
+                    key={i}
+                    className="flex-1 transition-all hover:flex-[1.5]"
+                    style={{ backgroundColor: color }}
+                    title={color}
+                  />
+                ))}
+              </div>
+              {/* Color Details */}
+              <div className="grid grid-cols-3 gap-3">
                 {brand?.colors?.map((color, i) => (
                   <div key={i} className="text-center">
                     <div
-                      className="w-full aspect-square rounded-xl mb-2"
+                      className="w-full aspect-square rounded-xl mb-2 border-2 border-white/10"
                       style={{ backgroundColor: color }}
                     />
-                    <p className="text-xs text-white/50">{color}</p>
+                    <p className="text-xs text-white/50 font-mono">{color}</p>
                   </div>
                 ))}
               </div>
@@ -201,72 +206,77 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
             {/* Tagline */}
             <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-3">Tagline</h3>
-              <p className="text-[#a3e635] italic">{brand?.tagline}</p>
+              <h3 className="text-sm text-white/50 mb-3">Slogan</h3>
+              <p className="text-[#a3e635] italic text-lg">{brand?.tagline}</p>
             </div>
 
             {/* Brand Values */}
-            <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-3">Brand values</h3>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Comfort and Simplicity",
-                  "Quality",
-                  "Customer Satisfaction",
-                  "Best Design",
-                  "Innovative Merchandising"
-                ].map((value) => (
-                  <span
-                    key={value}
-                    className="px-3 py-1.5 rounded-lg border border-white/20 text-sm"
-                  >
-                    {value}
-                  </span>
-                ))}
+            {brand?.brand_values && brand.brand_values.length > 0 && (
+              <div className="bg-[#252525] rounded-2xl p-6">
+                <h3 className="text-sm text-white/50 mb-3">Marka Değerleri</h3>
+                <div className="flex flex-wrap gap-2">
+                  {brand.brand_values.map((value) => (
+                    <span
+                      key={value}
+                      className="px-3 py-1.5 rounded-lg border border-white/20 text-sm"
+                    >
+                      {value}
+                    </span>
+                  ))}
+                </div>
               </div>
+            )}
+
+            {/* Brand Tone */}
+            {brand?.tone && (
+              <div className="bg-[#252525] rounded-2xl p-6">
+                <h3 className="text-sm text-white/50 mb-3">Marka Tonu</h3>
+                <div className="flex items-center gap-2">
+                  <span className="px-4 py-2 rounded-lg bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30">
+                    {brand.tone}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Visual Style & Personality */}
+            <div className="grid grid-cols-2 gap-4">
+              {brand?.visual_style && (
+                <div className="bg-[#252525] rounded-2xl p-6">
+                  <h3 className="text-sm text-white/50 mb-3">Görsel Stil</h3>
+                  <p className="text-white/80">{brand.visual_style}</p>
+                </div>
+              )}
+              
+              {brand?.brand_personality && (
+                <div className="bg-[#252525] rounded-2xl p-6">
+                  <h3 className="text-sm text-white/50 mb-3">Marka Kişiliği</h3>
+                  <p className="text-white/80">{brand.brand_personality}</p>
+                </div>
+              )}
             </div>
 
-            {/* Brand Tone of Voice */}
-            <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-3">Brand tone of voice</h3>
-              <div className="flex flex-wrap gap-2">
-                {["Contemporary", "Dynamic", "Passionate", "Confident", "Stylish"].map((tone) => (
-                  <span
-                    key={tone}
-                    className="px-3 py-1.5 rounded-lg border border-white/20 text-sm"
-                  >
-                    {tone}
-                  </span>
-                ))}
+            {/* Target Audience */}
+            {brand?.target_audience && (
+              <div className="bg-[#252525] rounded-2xl p-6">
+                <h3 className="text-sm text-white/50 mb-3">Hedef Kitle</h3>
+                <p className="text-white/70 text-sm leading-relaxed">{brand.target_audience}</p>
               </div>
-            </div>
-
-            {/* Brand Aesthetic */}
-            <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-3">Brand aesthetic</h3>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "modern luxury",
-                  "chic & essence",
-                  "modern minimalist",
-                  "sophisticated high-contrast",
-                  "timeless elegance"
-                ].map((aesthetic) => (
-                  <span
-                    key={aesthetic}
-                    className="px-3 py-1.5 rounded-lg border border-white/20 text-sm"
-                  >
-                    {aesthetic}
-                  </span>
-                ))}
-              </div>
-            </div>
+            )}
 
             {/* Business Overview */}
             <div className="bg-[#252525] rounded-2xl p-6">
-              <h3 className="text-sm text-white/50 mb-3">Business overview</h3>
+              <h3 className="text-sm text-white/50 mb-3">Marka Açıklaması</h3>
               <p className="text-white/70 text-sm leading-relaxed">{brand?.description}</p>
             </div>
+
+            {/* Industry */}
+            {brand?.industry && (
+              <div className="bg-[#252525] rounded-2xl p-6">
+                <h3 className="text-sm text-white/50 mb-3">Sektör</h3>
+                <p className="text-white/80 font-medium">{brand.industry}</p>
+              </div>
+            )}
           </div>
 
           {/* Right Panel - Images */}
