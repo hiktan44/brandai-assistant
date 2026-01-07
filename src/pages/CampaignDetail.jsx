@@ -248,6 +248,17 @@ TÜRKÇE içerik oluştur.`,
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       </Button>
+                      {content.image_url && (
+                        <Link to={createPageUrl("ImageEditor") + `?id=${content.id}`}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-white/60 hover:text-violet-400"
+                          >
+                            <Edit className="w-3 h-3" />
+                          </Button>
+                        </Link>
+                      )}
                       <Button
                         variant="ghost"
                         size="sm"

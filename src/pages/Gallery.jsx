@@ -16,7 +16,8 @@ import {
   Twitter,
   Trash2,
   Filter,
-  X
+  X,
+  Edit
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import {
@@ -276,13 +277,21 @@ export default function Gallery() {
                   {copied ? "Kopyalandı" : "Metni Kopyala"}
                 </Button>
                 {selectedContent.image_url && (
-                  <Button
-                    onClick={downloadImage}
-                    className="flex-1 bg-gradient-to-r from-violet-500 to-indigo-600"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Görseli İndir
-                  </Button>
+                  <>
+                    <Link to={createPageUrl("ImageEditor") + `?id=${selectedContent.id}`}>
+                      <Button className="bg-violet-500 hover:bg-violet-600">
+                        <Edit className="w-4 h-4 mr-2" />
+                        Düzenle
+                      </Button>
+                    </Link>
+                    <Button
+                      onClick={downloadImage}
+                      className="bg-gradient-to-r from-violet-500 to-indigo-600"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      İndir
+                    </Button>
+                  </>
                 )}
                 <Button
                   onClick={(e) => deleteContent(selectedContent.id, e)}
