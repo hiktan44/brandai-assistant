@@ -24,6 +24,13 @@ export default function BrandDNA() {
   const [suggestions, setSuggestions] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
+  // Load existing brand images on mount
+  React.useEffect(() => {
+    if (brand?.brand_images?.length > 0) {
+      setBrandImages(brand.brand_images);
+    }
+  }, [brand]);
+
   const { data: brand, isLoading } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
@@ -39,14 +46,25 @@ export default function BrandDNA() {
     setGeneratingImages(true);
     const images = [];
 
+    // Use existing brand images as reference if available
+    const referenceImages = brand?.brand_images?.slice(0, 3) || [];
+
     for (let i = 0; i < 12; i++) {
       const result = await base44.integrations.Core.GenerateImage({
-        prompt: `Professional brand photography for ${brand.brand_name}, ${brand.industry} industry. ${brand.description}. Brand aesthetic: ${brand.tone}. High quality, realistic, commercial photography style. Use brand colors: ${brand.colors?.join(", ")}. Variation ${i + 1}.`
+        prompt: `Professional brand photography for ${brand.brand_name}, ${brand.industry} industry. ${brand.description}. Brand aesthetic: ${brand.tone}. High quality, realistic, commercial photography style. Use brand colors: ${brand.colors?.join(", ")}. Variation ${i + 1}.`,
+        existing_image_urls: referenceImages
       });
       images.push(result.url);
     }
 
-    setBrandImages(images);
+    const allImages = [...brandImages, ...images];
+    setBrandImages(allImages);
+    
+    // Update brand with new images
+    await base44.entities.Brand.update(brandId, {
+      brand_images: allImages
+    });
+    
     setGeneratingImages(false);
   };
 

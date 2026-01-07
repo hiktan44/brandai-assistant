@@ -89,6 +89,7 @@ Marka: ${brand.brand_name}
 Kampanya: ${campaign.name}
 Konu: ${campaign.topic}
 Marka Tonu: ${brand.tone}
+Marka Renkleri: ${brand.colors?.join(", ")}
 ${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
 
 Varyasyon #${i + 1}/${count}
@@ -98,7 +99,7 @@ ${customPrompt ? `Özel Talimat: ${customPrompt}` : ""}
 JSON formatında döndür:
 - caption: Ana metin (TÜRKÇE, ${platform} için uygun, ilgi çekici)
 - hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (İngilizce, detaylı)
+- image_prompt: Görsel prompt (İngilizce, detaylı, marka görsel stiline uygun)
 
 TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`,
         response_json_schema: {
@@ -302,7 +303,8 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
 
   const generateImageForContent = async (content) => {
     const result = await base44.integrations.Core.GenerateImage({
-      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Modern, professional social media graphic for ${content.platform}.`
+      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Modern, professional social media graphic for ${content.platform}.`,
+      existing_image_urls: brand?.brand_images?.slice(0, 3) || []
     });
 
     await base44.entities.Content.update(content.id, {
