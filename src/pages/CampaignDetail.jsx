@@ -15,9 +15,11 @@ import {
   Trash2,
   RefreshCw,
   Edit,
-  Film
+  Film,
+  Calendar
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import ScheduleContentDialog from "../components/ScheduleContentDialog";
 
 export default function CampaignDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -141,6 +143,14 @@ TÜRKÇE içerik oluştur.`,
     alert('Animasyon üretimi başlatıldı! (Yakında hazır olacak)');
   };
 
+  const scheduleContent = async (contentId, scheduledDate) => {
+    await base44.entities.Content.update(contentId, {
+      scheduled_date: scheduledDate,
+      status: "scheduled"
+    });
+    refetchContents();
+  };
+
   if (campaignLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center justify-center">
@@ -259,6 +269,15 @@ TÜRKÇE içerik oluştur.`,
                         className="flex-1 text-white/60 hover:text-white"
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSchedulingContent(content)}
+                        className="text-white/60 hover:text-blue-400"
+                        title="Zamanla"
+                      >
+                        <Calendar className="w-3 h-3" />
                       </Button>
                       {content.image_url && (
                         <>

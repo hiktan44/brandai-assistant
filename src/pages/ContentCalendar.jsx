@@ -54,10 +54,11 @@ export default function ContentCalendar() {
   };
 
   const getContentForDay = (day) => {
-    // For demo purposes, distribute content across the month
-    // In production, you'd use actual scheduled dates
-    const dayOfMonth = day.getDate();
-    return contents.filter((_, index) => (index % 30) === (dayOfMonth - 1));
+    return contents.filter((content) => {
+      if (!content.scheduled_date) return false;
+      const scheduledDate = new Date(content.scheduled_date);
+      return isSameDay(scheduledDate, day);
+    });
   };
 
   const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
