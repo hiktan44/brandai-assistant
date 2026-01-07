@@ -39,9 +39,9 @@ export default function Home() {
                 Kampanyalar
               </Button>
             </Link>
-            <Link to={createPageUrl("Brands")}>
+            <Link to={createPageUrl("ContentCalendar")}>
               <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
-                Markalarım
+                Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>

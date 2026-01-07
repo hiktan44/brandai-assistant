@@ -61,6 +61,11 @@ export default function Brands() {
                 Kampanyalar
               </Button>
             </Link>
+            <Link to={createPageUrl("ContentCalendar")}>
+              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+                Takvim
+              </Button>
+            </Link>
             <Link to={createPageUrl("Gallery")}>
               <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
                 Galeri
