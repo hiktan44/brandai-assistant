@@ -42,6 +42,11 @@ export default function CreateContent() {
     enabled: !!brandId,
   });
 
+  const { data: user } = useQuery({
+    queryKey: ["user"],
+    queryFn: () => base44.auth.me(),
+  });
+
   const platforms = [
     { id: "instagram", name: "Instagram", icon: Instagram, color: "from-pink-500 to-purple-500" },
     { id: "facebook", name: "Facebook", icon: Facebook, color: "from-blue-500 to-blue-600" },
@@ -197,20 +202,34 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
             <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
               <label className="text-sm text-white/60 mb-4 block">Platform Seçin</label>
               <div className="grid grid-cols-2 gap-3">
-                {platforms.map((p) => (
-                  <button
-                    key={p.id}
-                    onClick={() => setPlatform(p.id)}
-                    className={`flex items-center gap-3 p-4 rounded-xl border transition-all ${
-                      platform === p.id
-                        ? "bg-gradient-to-r " + p.color + " border-transparent"
-                        : "bg-white/5 border-white/10 hover:border-white/20"
-                    }`}
-                  >
-                    <p.icon className="w-5 h-5" />
-                    <span className="font-medium">{p.name}</span>
-                  </button>
-                ))}
+                {platforms.map((p) => {
+                  const isMeta = p.id === 'instagram' || p.id === 'facebook';
+                  const isRestricted = isMeta && (user?.plan === 'basic' || !user?.plan); // Default to basic if no plan
+
+                  return (
+                    <button
+                      key={p.id}
+                      onClick={() => {
+                        if (isRestricted) {
+                          alert("Basic planda Meta (Instagram/Facebook) gönderileri oluşturulamaz. Lütfen paketinizi yükseltin.");
+                          return;
+                        }
+                        setPlatform(p.id);
+                      }}
+                      className={`flex items-center gap-3 p-4 rounded-xl border transition-all ${
+                        platform === p.id
+                          ? "bg-gradient-to-r " + p.color + " border-transparent"
+                          : "bg-white/5 border-white/10 hover:border-white/20"
+                      } ${isRestricted ? "opacity-50 cursor-not-allowed grayscale" : ""}`}
+                    >
+                      <p.icon className="w-5 h-5" />
+                      <div className="flex flex-col items-start">
+                        <span className="font-medium">{p.name}</span>
+                        {isRestricted && <span className="text-[10px] text-red-400">Pro Özellik</span>}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

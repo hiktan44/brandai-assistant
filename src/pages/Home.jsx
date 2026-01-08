@@ -3,7 +3,19 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sparkles, Globe, Palette, Zap, ArrowRight, Instagram, Linkedin, Twitter, Facebook } from "lucide-react";
+import { 
+  Sparkles, 
+  Globe, 
+  Palette, 
+  Zap, 
+  ArrowRight, 
+  Instagram, 
+  Linkedin, 
+  Twitter, 
+  Facebook,
+  CheckCircle,
+  X
+} from "lucide-react";
 import { createPageUrl } from "@/utils";
 
 export default function Home() {
@@ -162,6 +174,152 @@ export default function Home() {
               title="Tutarlı Kimlik"
               description="Tüm içerikleriniz markanızın DNA'sına %100 uyumlu olur."
             />
+          </div>
+        </motion.div>
+
+        {/* Pricing Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="max-w-7xl mx-auto mt-32 mb-24"
+        >
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">Planlar ve Fiyatlandırma</h2>
+            <p className="text-white/50">İhtiyacınıza uygun planı seçin</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Basic Plan */}
+            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+              <div className="mb-4">
+                <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">BASIC</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Ücretsiz</h3>
+              <p className="text-white/50 text-sm mb-6">Yeni başlayanlar için</p>
+              <ul className="space-y-4 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  5 Kampanya Hakkı
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Temel Marka Analizi
+                </li>
+                <li className="flex items-center gap-3 text-sm text-white/40">
+                  <div className="w-5 h-5 rounded-full bg-red-500/10 flex items-center justify-center">
+                    <X className="w-3 h-3 text-red-400" />
+                  </div>
+                  Meta (FB/Insta) Paylaşımı
+                </li>
+              </ul>
+              <Button className="w-full bg-white/10 hover:bg-white/20 text-white rounded-xl">
+                Mevcut Plan
+              </Button>
+            </div>
+
+            {/* Lite Plan */}
+            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col relative overflow-hidden">
+              <div className="mb-4">
+                <span className="bg-violet-500/20 text-violet-300 px-3 py-1 rounded-full text-xs font-medium">LITE</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">₺299<span className="text-sm text-white/50 font-normal">/ay</span></h3>
+              <p className="text-white/50 text-sm mb-6">Büyüyen hesaplar için</p>
+              <ul className="space-y-4 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  15 Kampanya Hakkı
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Tüm Platformlara Erişim
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Otomatik Paylaşım
+                </li>
+              </ul>
+              <Button className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
+                Yükselt
+              </Button>
+            </div>
+
+            {/* Pro Plan */}
+            <div className="bg-gradient-to-br from-violet-600/20 to-indigo-600/20 backdrop-blur-xl rounded-3xl border border-violet-500/30 p-8 flex flex-col relative">
+              <div className="absolute top-0 right-0 bg-gradient-to-l from-violet-500 to-indigo-600 text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
+                POPÜLER
+              </div>
+              <div className="mb-4">
+                <span className="bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium">PRO</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">₺599<span className="text-sm text-white/50 font-normal">/ay</span></h3>
+              <p className="text-white/50 text-sm mb-6">Profesyoneller için</p>
+              <ul className="space-y-4 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Sınırsız Kampanya
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Gelişmiş AI Modelleri
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  A/B Testleri
+                </li>
+              </ul>
+              <Button className="w-full bg-white text-black hover:bg-gray-100 rounded-xl">
+                Yükselt
+              </Button>
+            </div>
+
+            {/* Enterprise Plan */}
+            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+              <div className="mb-4">
+                <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">KURUMSAL</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Özel</h3>
+              <p className="text-white/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
+              <ul className="space-y-4 mb-8 flex-1">
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Özel API Erişimi
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Özel Müşteri Temsilcisi
+                </li>
+                <li className="flex items-center gap-3 text-sm">
+                  <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
+                    <CheckCircle className="w-3 h-3 text-green-400" />
+                  </div>
+                  Çoklu Kullanıcı
+                </li>
+              </ul>
+              <Button variant="outline" className="w-full border-white/20 hover:bg-white/10 text-white rounded-xl">
+                İletişime Geç
+              </Button>
+            </div>
           </div>
         </motion.div>
       </main>
