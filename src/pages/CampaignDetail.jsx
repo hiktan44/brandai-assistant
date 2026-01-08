@@ -272,7 +272,7 @@ Marka: ${brand.brand_name}
 Marka Renkleri: ${brand.colors?.join(", ")}
 ${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
 
-DAHA ETKİLİ bir görsel prompt yaz (İngilizce, detaylı). JSON döndür:
+DAHA ETKİLİ bir görsel prompt yaz (TÜRKÇE, detaylı, görseldeki metinler Türkçe olacak şekilde). JSON döndür:
 - caption: Mevcut caption (değişmez)
 - hashtags: Mevcut hashtag'ler (değişmez)
 - image_prompt: İyileştirilmiş prompt`;
