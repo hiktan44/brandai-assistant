@@ -70,12 +70,23 @@ export default function Gallery() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const downloadImage = () => {
+  const downloadImage = async () => {
     if (!selectedContent?.image_url) return;
-    const link = document.createElement("a");
-    link.href = selectedContent.image_url;
-    link.download = `content-${selectedContent.id}.png`;
-    link.click();
+    try {
+      const response = await fetch(selectedContent.image_url);
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `content-${selectedContent.id}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Download failed:", error);
+      window.open(selectedContent.image_url, '_blank');
+    }
   };
 
   const deleteContent = async (id, e) => {
