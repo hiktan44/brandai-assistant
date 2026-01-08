@@ -386,12 +386,64 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
   const animateContent = async (content) => {
     if (!content.image_url) return;
 
-    const result = await base44.functions.invoke('generateAnimation', {
-      image_url: content.image_url,
-      prompt: `Animate this ${content.platform} post for ${brand?.brand_name}. ${content.caption}. Smooth, professional animation.`
-    });
+    try {
+      // Set loading state for this content
+      setImageGeneratingState(prev => ({ ...prev, [content.id]: "animating" }));
 
-    alert('Animasyon üretimi başlatıldı! (Yakında hazır olacak)');
+      const response = await base44.functions.invoke('generateAnimation', {
+        image_url: content.image_url,
+        prompt: `Animate this ${content.platform} post for ${brand?.brand_name}. ${content.caption}. Smooth, professional animation.`
+      });
+
+      if (response.data?.error) {
+        alert(`Hata: ${response.data.error}`);
+        return;
+      }
+
+      alert('Video üretimi başlatıldı! İşlem 2-3 dakika sürebilir. Lütfen bekleyin.');
+      
+      // Poll for completion (simple version)
+      if (response.data?.prediction_id) {
+         pollAnimationStatus(response.data.prediction_id, content.id);
+      }
+
+    } catch (error) {
+      console.error("Animation error:", error);
+      alert("Video üretimi başlatılamadı.");
+    } finally {
+      setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
+    }
+  };
+
+  const pollAnimationStatus = async (predictionId, contentId) => {
+    const checkStatus = async () => {
+      try {
+        const response = await base44.functions.invoke('checkAnimationStatus', { prediction_id: predictionId });
+        const status = response.data?.status;
+        
+        if (status === 'succeeded') {
+          const videoUrl = response.data.output;
+          // Save video URL to content (assuming we have a field or just alerting for now)
+          // We can update the content entity with the video url
+          await base44.entities.Content.update(contentId, {
+            video_url: videoUrl,
+            content_type: 'video'
+          });
+          
+          alert(`Video üretimi tamamlandı!`);
+          refetchContents();
+        } else if (status === 'failed' || status === 'canceled') {
+          alert('Video üretimi başarısız oldu.');
+        } else {
+          // Keep polling
+          setTimeout(checkStatus, 3000);
+        }
+      } catch (error) {
+        console.error("Polling error:", error);
+      }
+    };
+    
+    checkStatus();
   };
 
   const downloadImage = async (url, filename) => {
@@ -544,6 +596,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                           <Sparkles className="w-4 h-4 mr-2" />
                         )}
                         {imageGeneratingState[content.id] === "retrying" ? "Tekrar deneniyor..." : 
+                         imageGeneratingState[content.id] === "animating" ? "Video Hazırlanıyor..." :
                          imageGeneratingState[content.id] ? "Oluşturuluyor..." : "Görsel Oluştur"}
                       </Button>
                     )}
@@ -553,6 +606,18 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                       V{content.version}
                     </div>
                   </div>
+
+                  {/* Video Player if available */}
+                  {content.video_url && (
+                     <div className="absolute inset-0 bg-black z-10 flex items-center justify-center">
+                        <video 
+                           src={content.video_url} 
+                           controls 
+                           className="w-full h-full object-cover" 
+                           poster={content.image_url}
+                        />
+                     </div>
+                  )}
 
                   {/* Content Info */}
                   <div className="p-4 space-y-3">
