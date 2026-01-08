@@ -17,7 +17,8 @@ import {
   Edit,
   Film,
   Calendar,
-  Wand2
+  Wand2,
+  BarChart3
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
