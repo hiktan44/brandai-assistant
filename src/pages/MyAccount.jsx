@@ -105,7 +105,7 @@ export default function MyAccount() {
                   <Button 
                     variant="outline" 
                     onClick={handleManageSubscription}
-                    className="border-white/20 hover:bg-white/10"
+                    className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 border-0 text-white"
                   >
                     Aboneliği Yönet
                   </Button>
