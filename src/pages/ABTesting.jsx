@@ -40,7 +40,7 @@ export default function ABTesting() {
     : tests.filter(t => t.status === filter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-950 via-purple-900 to-indigo-950 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
@@ -152,8 +152,7 @@ export default function ABTesting() {
               <p className="text-white/50 mb-6">İlk A/B testinizi oluşturarak içeriklerinizi yarıştırın</p>
               <Button 
                 onClick={() => setShowCreateDialog(true)}
-                variant="outline"
-                className="border-white/20 hover:bg-white/10"
+                className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 border-0 text-white"
               >
                 Test Oluştur
               </Button>
