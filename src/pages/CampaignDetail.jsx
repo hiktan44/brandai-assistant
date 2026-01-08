@@ -44,6 +44,7 @@ export default function CampaignDetail() {
   const [showPerformance, setShowPerformance] = useState(false);
   const [showABTestDialog, setShowABTestDialog] = useState(false);
   const [showAutoScheduleDialog, setShowAutoScheduleDialog] = useState(false);
+  const [imageGeneratingState, setImageGeneratingState] = useState({});
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -320,23 +321,33 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
   };
 
   const generateImageForContent = async (content) => {
-    // Use brand logo, images, and colors as references
-    const existingImages = [
-      ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-      ...(brand?.brand_images?.slice(0, 3) || [])
-    ];
+    try {
+      setImageGeneratingState(prev => ({ ...prev, [content.id]: true }));
+      
+      // Use brand logo, images, and colors as references
+      const existingImages = [
+        ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
+        ...(brand?.brand_images?.slice(0, 3) || [])
+      ].filter(Boolean); // Filter out null/undefined
 
-    const result = await base44.integrations.Core.GenerateImage({
-      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Use brand visual style: ${brand.visual_style || "modern and professional"}. Typography should reflect: ${brand.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`,
-      existing_image_urls: existingImages
-    });
+      const result = await base44.integrations.Core.GenerateImage({
+        prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Use brand visual style: ${brand.visual_style || "modern and professional"}. Typography should reflect: ${brand.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`,
+        existing_image_urls: existingImages.length > 0 ? existingImages : undefined
+      });
 
-    await base44.entities.Content.update(content.id, {
-      image_url: result.url,
-      status: "ready"
-    });
-
-    refetchContents();
+      if (result?.url) {
+        await base44.entities.Content.update(content.id, {
+          image_url: result.url,
+          status: "ready"
+        });
+        refetchContents();
+      }
+    } catch (error) {
+      console.error("Image generation failed:", error);
+      alert("Görsel oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.");
+    } finally {
+      setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
+    }
   };
 
   const copyCaption = (content) => {
@@ -486,10 +497,15 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                     ) : (
                       <Button
                         onClick={() => generateImageForContent(content)}
+                        disabled={imageGeneratingState[content.id]}
                         className="bg-white/10 hover:bg-white/20"
                       >
-                        <Sparkles className="w-4 h-4 mr-2" />
-                        Görsel Oluştur
+                        {imageGeneratingState[content.id] ? (
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        ) : (
+                          <Sparkles className="w-4 h-4 mr-2" />
+                        )}
+                        {imageGeneratingState[content.id] ? "Oluşturuluyor..." : "Görsel Oluştur"}
                       </Button>
                     )}
                     
