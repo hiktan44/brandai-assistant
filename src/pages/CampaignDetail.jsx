@@ -394,6 +394,23 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
     alert('Animasyon üretimi başlatıldı! (Yakında hazır olacak)');
   };
 
+  const downloadImage = async (url, filename) => {
+    if (!url) return;
+    try {
+      const response = await fetch(url);
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename || "image.png";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error("Download failed:", error);
+      window.open(url, "_blank");
+    }
+  };
+
   const scheduleContent = async (contentId, scheduledDate) => {
     await base44.entities.Content.update(contentId, {
       scheduled_date: scheduledDate,
@@ -609,6 +626,15 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             title="Animasyon"
                           >
                             <Film className="w-3 h-3" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => downloadImage(content.image_url, `brandai-${content.id}.png`)}
+                            className="text-white/60 hover:text-cyan-400"
+                            title="İndir"
+                          >
+                            <Download className="w-3 h-3" />
                           </Button>
                         </>
                       )}
