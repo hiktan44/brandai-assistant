@@ -66,7 +66,7 @@ export default function ScheduleContentDialog({ content, open, onClose, onSchedu
             <Button
               onClick={onClose}
               variant="outline"
-              className="flex-1 border-white/20 text-white hover:bg-white/10"
+              className="flex-1 border-white/20 bg-slate-800 text-white hover:bg-slate-700"
             >
               İptal
             </Button>
