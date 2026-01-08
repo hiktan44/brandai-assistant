@@ -8,6 +8,7 @@ import CreateContent from './pages/CreateContent';
 import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import ImageEditor from './pages/ImageEditor';
+import BrandAssets from './pages/BrandAssets';
 
 
 export const PAGES = {
@@ -21,6 +22,7 @@ export const PAGES = {
     "Gallery": Gallery,
     "Home": Home,
     "ImageEditor": ImageEditor,
+    "BrandAssets": BrandAssets,
 }
 
 export const pagesConfig = {
