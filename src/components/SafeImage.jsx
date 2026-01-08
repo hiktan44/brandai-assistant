@@ -12,18 +12,34 @@ export default function SafeImage({ src, alt, className, fallback, ...props }) {
       return;
     }
 
-    // Handle Safe URL logic
-    if (src.startsWith("http") || src.startsWith("data:") || src.startsWith("blob:")) {
-      setImageSrc(src);
-    } else if (src.startsWith("/9j/")) {
-      setImageSrc(`data:image/jpeg;base64,${src}`);
-    } else if (src.startsWith("iVBORw0KGgo")) {
-      setImageSrc(`data:image/png;base64,${src}`);
-    } else if (src.startsWith("R0lGOD")) {
-      setImageSrc(`data:image/gif;base64,${src}`);
+    // Handle object inputs (sometimes GenerateImage returns an object)
+    if (typeof src === 'object' && src.url) {
+      setImageSrc(src.url);
+      return;
+    }
+
+    // Handle string inputs
+    if (typeof src === 'string') {
+      // Handle Safe URL logic
+      if (src.startsWith("http") || src.startsWith("data:") || src.startsWith("blob:")) {
+        setImageSrc(src);
+      } else if (src.startsWith("/9j/")) {
+        setImageSrc(`data:image/jpeg;base64,${src}`);
+      } else if (src.startsWith("iVBORw0KGgo")) {
+        setImageSrc(`data:image/png;base64,${src}`);
+      } else if (src.startsWith("R0lGOD")) {
+        setImageSrc(`data:image/gif;base64,${src}`);
+      } else {
+        // Fallback for potential base64 without prefix
+        // Only if it's long enough to be base64
+        if (src.length > 100 && !src.includes('/')) {
+             setImageSrc(`data:image/jpeg;base64,${src}`);
+        } else {
+             setImageSrc(src); // Try as is (relative path?)
+        }
+      }
     } else {
-      // Default assumption for base64
-      setImageSrc(`data:image/jpeg;base64,${src}`);
+      setImageSrc(null);
     }
   }, [src]);
 
@@ -32,7 +48,8 @@ export default function SafeImage({ src, alt, className, fallback, ...props }) {
     
     return (
       <div className={`flex flex-col items-center justify-center bg-slate-800/50 text-slate-500 border border-white/5 ${className}`} {...props}>
-        <ImageIcon className="w-1/3 h-1/3 opacity-50 mb-2" />
+        <ImageIcon className="w-8 h-8 opacity-50 mb-2" />
+        <span className="text-[10px] opacity-50">Görsel Yok</span>
       </div>
     );
   }
@@ -40,9 +57,13 @@ export default function SafeImage({ src, alt, className, fallback, ...props }) {
   return (
     <img
       src={imageSrc}
-      alt={alt || ""}
+      alt={alt || "Image"}
       className={className}
-      onError={() => setError(true)}
+      onError={(e) => {
+        // Try to recover if it was a base64 issue by appending jpeg prefix if not present?
+        // But for now just show error state
+        setError(true);
+      }}
       {...props}
     />
   );

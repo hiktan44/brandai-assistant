@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Loader2, CheckCircle, Palette, MessageSquare, Sparkles, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 
 export default function Analyze() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -212,8 +213,38 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
 
               {/* Brand Card */}
               <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 overflow-hidden mb-8">
+              {/* Logo & Banner */}
+              <div className="h-32 bg-black/20 relative">
                 {/* Color Banner */}
-                <div className="h-24 flex">
+                <div className="absolute inset-0 flex opacity-50">
+                  {brandData?.colors?.map((color, i) => (
+                    <div
+                      key={i}
+                      className="flex-1"
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </div>
+
+                {/* Logo Overlay */}
+                <div className="absolute -bottom-12 left-8">
+                  <div className="w-24 h-24 bg-white rounded-2xl shadow-xl flex items-center justify-center overflow-hidden border-4 border-[#1a1a1a]">
+                    {brandData?.logo_url ? (
+                      <SafeImage 
+                        src={brandData.logo_url} 
+                        className="w-full h-full object-contain p-2"
+                        alt={brandData.brand_name}
+                      />
+                    ) : (
+                      <span className="text-2xl font-bold text-black">
+                        {brandData?.brand_name?.substring(0, 2).toUpperCase()}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-8 pt-16">
                   {brandData?.colors?.map((color, i) => (
                     <div
                       key={i}
@@ -224,7 +255,6 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
                   ))}
                 </div>
 
-                <div className="p-8">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Left Column */}
                     <div className="space-y-6">
