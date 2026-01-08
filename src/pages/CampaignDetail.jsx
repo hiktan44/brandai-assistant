@@ -377,11 +377,24 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
               <p className="text-white/50 text-sm">{brand?.brand_name}</p>
             </div>
           </div>
-          <div className="flex gap-1">
-            {brand?.colors?.slice(0, 5).map((color, i) => (
-              <div key={i} className="w-6 h-6 rounded-lg" style={{ backgroundColor: color }} />
-            ))}
-          </div>
+          <div className="flex items-center gap-4">
+                          <Button
+                            onClick={() => setShowPerformance(!showPerformance)}
+                            variant={showPerformance ? "default" : "outline"}
+                            className={showPerformance 
+                              ? "bg-emerald-500 hover:bg-emerald-600" 
+                              : "border-white/20 text-white hover:bg-white/10"
+                            }
+                          >
+                            <BarChart3 className="w-4 h-4 mr-2" />
+                            Performans
+                          </Button>
+                          <div className="flex gap-1">
+                            {brand?.colors?.slice(0, 5).map((color, i) => (
+                              <div key={i} className="w-6 h-6 rounded-lg" style={{ backgroundColor: color }} />
+                            ))}
+                          </div>
+                        </div>
         </div>
 
         {/* Campaign Info */}
