@@ -12,7 +12,10 @@ import {
   Download,
   Lightbulb,
   TrendingUp,
-  Palette
+  Palette,
+  Edit,
+  Check,
+  X
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
@@ -24,8 +27,10 @@ export default function BrandDNA() {
   const [brandImages, setBrandImages] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  const [isEditingAudience, setIsEditingAudience] = useState(false);
+  const [audienceInput, setAudienceInput] = useState("");
 
-  const { data: brand, isLoading } = useQuery({
+  const { data: brand, isLoading, refetch } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
       const brands = await base44.entities.Brand.filter({ id: brandId });
@@ -34,12 +39,24 @@ export default function BrandDNA() {
     enabled: !!brandId,
   });
 
-  // Load existing brand images on mount
+  // Load existing brand data on mount
   React.useEffect(() => {
-    if (brand?.brand_images?.length > 0) {
-      setBrandImages(brand.brand_images);
+    if (brand) {
+      if (brand.brand_images?.length > 0) {
+        setBrandImages(brand.brand_images);
+      }
+      setAudienceInput(brand.target_audience || "");
     }
   }, [brand]);
+
+  const saveAudience = async () => {
+    if (!brand) return;
+    await base44.entities.Brand.update(brandId, {
+      target_audience: audienceInput
+    });
+    await refetch();
+    setIsEditingAudience(false);
+  };
 
   const generateBrandImages = async () => {
     if (!brand) return;
@@ -287,12 +304,58 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
             </div>
 
             {/* Target Audience */}
-            {brand?.target_audience && (
-              <div className="bg-[#252525] rounded-2xl p-6">
-                <h3 className="text-sm text-white/50 mb-3">Hedef Kitle</h3>
-                <p className="text-white/70 text-sm leading-relaxed">{brand.target_audience}</p>
+            <div className="bg-[#252525] rounded-2xl p-6 relative group">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-sm text-white/50">Hedef Kitle</h3>
+                {!isEditingAudience ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => {
+                      setAudienceInput(brand?.target_audience || "");
+                      setIsEditingAudience(true);
+                    }}
+                    className="h-6 w-6 text-white/40 hover:text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Edit className="w-3 h-3" />
+                  </Button>
+                ) : (
+                  <div className="flex gap-2">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => {
+                        setIsEditingAudience(false);
+                        setAudienceInput(brand?.target_audience || "");
+                      }}
+                      className="h-6 w-6 text-red-400 hover:bg-red-500/10"
+                    >
+                      <X className="w-3 h-3" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={saveAudience}
+                      className="h-6 w-6 text-green-400 hover:bg-green-500/10"
+                    >
+                      <Check className="w-3 h-3" />
+                    </Button>
+                  </div>
+                )}
               </div>
-            )}
+              
+              {isEditingAudience ? (
+                <textarea
+                  value={audienceInput}
+                  onChange={(e) => setAudienceInput(e.target.value)}
+                  className="w-full bg-black/20 border border-white/10 rounded-lg p-3 text-white text-sm min-h-[100px] focus:outline-none focus:border-[#a3e635]"
+                />
+              ) : (
+                <p className="text-white/70 text-sm leading-relaxed">
+                  {brand?.target_audience || "Hedef kitle belirtilmemiş."}
+                </p>
+              )}
+            </div>
 
             {/* Business Overview */}
             <div className="bg-[#252525] rounded-2xl p-6">
