@@ -9,6 +9,9 @@ import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import ImageEditor from './pages/ImageEditor';
 import BrandAssets from './pages/BrandAssets';
+import ABTesting from './pages/ABTesting';
+import ABTestDetail from './pages/ABTestDetail';
+import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
@@ -23,9 +26,12 @@ export const PAGES = {
     "Home": Home,
     "ImageEditor": ImageEditor,
     "BrandAssets": BrandAssets,
+    "ABTesting": ABTesting,
+    "ABTestDetail": ABTestDetail,
 }
 
 export const pagesConfig = {
     mainPage: "Home",
     Pages: PAGES,
+    Layout: __Layout,
 };

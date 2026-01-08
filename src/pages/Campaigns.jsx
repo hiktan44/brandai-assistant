@@ -107,9 +107,14 @@ export default function Campaigns() {
                 Galeri
               </Button>
             </Link>
-          </div>
-        </nav>
-      </header>
+            <Link to={createPageUrl("ABTesting")}>
+              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+                A/B Testleri
+              </Button>
+            </Link>
+            </div>
+            </nav>
+            </header>
 
       <main className="relative z-10 px-6 py-12">
         <div className="max-w-6xl mx-auto">

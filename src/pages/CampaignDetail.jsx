@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
+import CreateABTestDialog from "../components/ab-testing/CreateABTestDialog";
 import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
 import OptimizeContentDialog from "../components/OptimizeContentDialog";
 import PerformanceAnalytics from "../components/PerformanceAnalytics";
