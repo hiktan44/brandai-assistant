@@ -23,6 +23,7 @@ import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
 import OptimizeContentDialog from "../components/OptimizeContentDialog";
+import PerformanceAnalytics from "../components/PerformanceAnalytics";
 
 export default function CampaignDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -34,6 +35,7 @@ export default function CampaignDetail() {
   const [showVariationsDialog, setShowVariationsDialog] = useState(false);
   const [regeneratingContent, setRegeneratingContent] = useState(null);
   const [optimizingContent, setOptimizingContent] = useState(null);
+  const [showPerformance, setShowPerformance] = useState(false);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
