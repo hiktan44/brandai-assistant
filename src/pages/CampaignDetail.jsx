@@ -305,9 +305,15 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
   };
 
   const generateImageForContent = async (content) => {
+    // Use brand logo, images, and colors as references
+    const existingImages = [
+      ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
+      ...(brand?.brand_images?.slice(0, 3) || [])
+    ];
+
     const result = await base44.integrations.Core.GenerateImage({
-      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Modern, professional social media graphic for ${content.platform}.`,
-      existing_image_urls: brand?.brand_images?.slice(0, 3) || []
+      prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Use brand visual style: ${brand.visual_style || "modern and professional"}. Typography should reflect: ${brand.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`,
+      existing_image_urls: existingImages
     });
 
     await base44.entities.Content.update(content.id, {

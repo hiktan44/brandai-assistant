@@ -11,7 +11,8 @@ import {
   Loader2,
   Download,
   Lightbulb,
-  TrendingUp
+  TrendingUp,
+  Palette
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
