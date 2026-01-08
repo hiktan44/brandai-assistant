@@ -352,7 +352,6 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
                       ))}
                     </div>
                   </div>
-                </div>
               </div>
 
               {/* Action Buttons */}
