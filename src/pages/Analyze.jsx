@@ -38,13 +38,13 @@ export default function Analyze() {
     const result = await base44.integrations.Core.InvokeLLM({
       prompt: `Bu web sitesi URL'sini detaylı analiz et ve kapsamlı marka DNA bilgilerini çıkar: ${websiteUrl}
 
-Web sitesini ziyaret ederek GERÇEK renkleri, tarzı, logoyu ve görselleri analiz et. JSON formatında döndür:
+    Web sitesini ziyaret ederek GERÇEK renkleri, tarzı, logoyu ve görselleri analiz et. JSON formatında döndür:
 
-- brand_name: Şirket/marka adı (web sitesinden al)
-- logo_url: Web sitesindeki logo resim URL'si (GERÇEK URL, tam path)
-- brand_images: Web sitesindeki en iyi 6-8 ürün/marka görseli URL'leri (array, GERÇEK URL'ler)
-- colors: Web sitesindeki GERÇEK renkler - 6-8 hex renk kodu dizisi (en çok kullanılan renkler, sırayla)
-- primary_color: Web sitesinin ANA rengi (en baskın renk)
+    - brand_name: Şirket/marka adı (web sitesinden al)
+    - logo_url: Web sitesindeki logo resim URL'si (GERÇEK URL, tam path)
+    - brand_images: Web sitesindeki en iyi 25-30 adet ürün/marka/içerik görseli URL'leri (array, GERÇEK URL'ler). Mümkün olduğunca çok sayıda, yüksek kaliteli görsel bul.
+    - colors: Web sitesindeki GERÇEK renkler - 6-8 hex renk kodu dizisi (en çok kullanılan renkler, sırayla)
+    - primary_color: Web sitesinin ANA rengi (en baskın renk)
 - secondary_color: İkincil renk (ikinci en çok kullanılan)
 - tone: Marka tonu - "Profesyonel", "Samimi", "Enerjik", "Lüks", "Minimal", "Eğlenceli" (TÜRKÇE)
 - industry: Sektör/endüstri (Türkçe, detaylı)
@@ -123,7 +123,8 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
       brand_images: uploadedBrandImages,
     });
 
-    setBrandData({ ...result, id: brand.id });
+    // Redirect directly to BrandDNA page
+    window.location.href = createPageUrl("BrandDNA") + `?id=${brand.id}`;
   };
 
 

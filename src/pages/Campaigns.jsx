@@ -40,6 +40,11 @@ export default function Campaigns() {
     queryFn: () => base44.entities.Campaign.list("-created_date"),
   });
 
+  const { data: user } = useQuery({
+    queryKey: ["user"],
+    queryFn: () => base44.auth.me(),
+  });
+
   const getBrandName = (brandId) => {
     const brand = brands.find(b => b.id === brandId);
     return brand?.brand_name || "Bilinmeyen Marka";
@@ -52,6 +57,16 @@ export default function Campaigns() {
 
   const createCampaign = async () => {
     if (!selectedBrand || !campaignName) return;
+
+    // Check plan limits
+    const currentPlan = user?.plan || 'basic';
+    const campaignLimit = currentPlan === 'basic' ? 5 : 
+                         currentPlan === 'lite' ? 15 : 9999;
+
+    if (campaigns.length >= campaignLimit) {
+      alert(`Mevcut planınız (${currentPlan.toUpperCase()}) ile en fazla ${campaignLimit} kampanya oluşturabilirsiniz. Limitlerinizi artırmak için paketinizi yükseltin.`);
+      return;
+    }
 
     await base44.entities.Campaign.create({
       brand_id: selectedBrand,
