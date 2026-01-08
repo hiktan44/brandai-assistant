@@ -5,20 +5,21 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { 
-  Sparkles, 
-  Loader2, 
-  Plus,
-  ArrowLeft,
-  Download,
-  Copy,
-  Check,
-  Trash2,
-  RefreshCw,
-  Edit,
-  Film,
-  Calendar,
-  Wand2,
-  BarChart3
+Sparkles, 
+Loader2, 
+Plus,
+ArrowLeft,
+Download,
+Copy,
+Check,
+Trash2,
+RefreshCw,
+Edit,
+Film,
+Calendar,
+Wand2,
+BarChart3,
+FlaskConical
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
@@ -38,6 +39,7 @@ export default function CampaignDetail() {
   const [regeneratingContent, setRegeneratingContent] = useState(null);
   const [optimizingContent, setOptimizingContent] = useState(null);
   const [showPerformance, setShowPerformance] = useState(false);
+  const [showABTestDialog, setShowABTestDialog] = useState(false);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -387,6 +389,14 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
           </div>
           <div className="flex items-center gap-4">
                           <Button
+                            onClick={() => setShowABTestDialog(true)}
+                            variant="outline"
+                            className="border-violet-500/30 text-violet-300 hover:bg-violet-500/10"
+                          >
+                            <FlaskConical className="w-4 h-4 mr-2" />
+                            A/B Testi
+                          </Button>
+                          <Button
                             onClick={() => setShowPerformance(!showPerformance)}
                             variant={showPerformance ? "default" : "outline"}
                             className={showPerformance 
@@ -610,6 +620,11 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
         open={!!optimizingContent}
         onClose={() => setOptimizingContent(null)}
         onOptimize={optimizeContent}
+      />
+
+      <CreateABTestDialog 
+        open={showABTestDialog} 
+        onClose={() => setShowABTestDialog(false)} 
       />
     </div>
   );
