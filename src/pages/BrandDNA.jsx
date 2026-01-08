@@ -19,6 +19,15 @@ import {
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
+const getSafeImageUrl = (url) => {
+  if (!url) return "";
+  if (url.startsWith("http") || url.startsWith("data:") || url.startsWith("blob:")) return url;
+  // Basic detection for common image types
+  if (url.startsWith("/9j/")) return `data:image/jpeg;base64,${url}`;
+  if (url.startsWith("iVBORw0KGgo")) return `data:image/png;base64,${url}`;
+  return `data:image/jpeg;base64,${url}`;
+};
+
 export default function BrandDNA() {
   const urlParams = new URLSearchParams(window.location.search);
   const brandId = urlParams.get("id");
@@ -437,7 +446,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   >
                     {url ? (
                       <img 
-                        src={url} 
+                        src={getSafeImageUrl(url)}
                         alt={`Brand visual ${i + 1}`} 
                         className="w-full h-full object-cover"
                         onError={(e) => {
