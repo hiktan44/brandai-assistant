@@ -56,9 +56,9 @@ export default function ScheduleContentDialog({ content, open, onClose, onSchedu
             />
           </div>
 
-          <div className="bg-violet-500/10 border border-violet-500/20 rounded-lg p-3 text-sm">
+          <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 text-sm">
             <p className="text-white/70">
-              İçerik <span className="text-violet-400 font-medium">{content?.platform}</span> platformu için zamanlanacak
+              İçerik <span className="text-red-400 font-medium">{content?.platform}</span> platformu için zamanlanacak
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export default function ScheduleContentDialog({ content, open, onClose, onSchedu
             <Button
               onClick={handleSchedule}
               disabled={!date}
-              className="flex-1 bg-gradient-to-r from-violet-500 to-indigo-600"
+              className="flex-1 bg-gradient-to-r from-red-500 to-orange-600 hover:from-red-600 hover:to-orange-700"
             >
               Zamanla
             </Button>
