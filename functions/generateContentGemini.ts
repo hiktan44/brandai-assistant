@@ -16,9 +16,9 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'GEMINI_API_KEY is not set' }, { status: 500 });
     }
 
-    // Using Gemini 1.5 Pro (Nano Banana AI)
+    // Using Gemini 3 Pro (Nano Banana AI)
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
