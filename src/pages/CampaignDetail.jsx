@@ -570,6 +570,18 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
         </div>
       </div>
 
+      {/* Performance Analytics Section */}
+      {showPerformance && (
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-12">
+          <PerformanceAnalytics
+            contents={contents}
+            brand={brand}
+            campaign={campaign}
+            onUpdateMetrics={refetchContents}
+          />
+        </div>
+      )}
+
       <ScheduleContentDialog
         content={schedulingContent}
         open={!!schedulingContent}
