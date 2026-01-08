@@ -318,7 +318,7 @@ export default function Home() {
               <Button 
                 onClick={() => handleCheckout("pro")}
                 disabled={loadingCheckout}
-                className="w-full bg-white text-black hover:bg-gray-100 rounded-xl"
+                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
               >
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
@@ -351,7 +351,7 @@ export default function Home() {
                   Çoklu Kullanıcı
                 </li>
               </ul>
-              <Button className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl">
+              <Button variant="outline" className="w-full border-white/20 hover:bg-white/10 text-white rounded-xl">
                 İletişime Geç
               </Button>
             </div>
