@@ -1,5 +1,6 @@
 import ABTestDetail from './pages/ABTestDetail';
 import ABTesting from './pages/ABTesting';
+import AIWriter from './pages/AIWriter';
 import Analyze from './pages/Analyze';
 import BrandAssets from './pages/BrandAssets';
 import BrandDNA from './pages/BrandDNA';
@@ -12,13 +13,13 @@ import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import ImageEditor from './pages/ImageEditor';
 import MyAccount from './pages/MyAccount';
-import AIWriter from './pages/AIWriter';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "ABTestDetail": ABTestDetail,
     "ABTesting": ABTesting,
+    "AIWriter": AIWriter,
     "Analyze": Analyze,
     "BrandAssets": BrandAssets,
     "BrandDNA": BrandDNA,
@@ -31,7 +32,6 @@ export const PAGES = {
     "Home": Home,
     "ImageEditor": ImageEditor,
     "MyAccount": MyAccount,
-    "AIWriter": AIWriter,
 }
 
 export const pagesConfig = {
