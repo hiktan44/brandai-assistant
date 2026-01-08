@@ -101,7 +101,7 @@ export default function CampaignDetail() {
     for (let i = 0; i < count; i++) {
       const platform = selectedPlatforms[i % selectedPlatforms.length];
       
-      const result = await base44.integrations.Core.InvokeLLM({
+      const response = await base44.functions.invoke('generateContentGemini', {
         prompt: `${platform} için sosyal medya içeriği oluştur.
 
 Marka: ${brand.brand_name}
@@ -115,21 +115,18 @@ Varyasyon #${i + 1}/${count}
 ${abTestInstructions}
 ${customPrompt ? `Özel Talimat: ${customPrompt}` : ""}
 
-JSON formatında döndür:
-- caption: Ana metin (TÜRKÇE, ${platform} için uygun, ilgi çekici)
-- hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (TÜRKÇE, detaylı, görseldeki metinler Türkçe olacak şekilde, marka görsel stiline uygun)
+Aşağıdaki JSON şemasına uygun yanıt ver:
+{
+  "caption": "Ana metin (TÜRKÇE)",
+  "hashtags": ["hashtag1", "hashtag2"],
+  "image_prompt": "Görsel prompt (TÜRKÇE)"
+}
 
-TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`,
-        response_json_schema: {
-          type: "object",
-          properties: {
-            caption: { type: "string" },
-            hashtags: { type: "array", items: { type: "string" } },
-            image_prompt: { type: "string" },
-          },
-        },
+TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`
       });
+      
+      if (response.data.error) throw new Error(response.data.error);
+      const result = response.data;
 
       await base44.entities.Content.create({
         brand_id: brand.id,
@@ -157,7 +154,7 @@ TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`,
     const oldContent = contents.find(c => c.id === contentId);
     if (!oldContent) return;
 
-    const result = await base44.integrations.Core.InvokeLLM({
+    const response = await base44.functions.invoke('generateContentGemini', {
       prompt: `${oldContent.platform} için YENİ bir sosyal medya içeriği oluştur.
 
 Marka: ${brand.brand_name}
@@ -168,21 +165,18 @@ Ton: ${brand.tone}
 ÖNCEKİ İÇERİK (farklı olsun):
 ${oldContent.caption}
 
-JSON formatında FARKLI içerik döndür:
-- caption: Ana metin (TÜRKÇE, tamamen yeni bir yaklaşım)
-- hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (TÜRKÇE, yeni bir konsept, görseldeki metinler Türkçe olacak şekilde)
+Aşağıdaki JSON şemasına uygun yanıt ver:
+{
+  "caption": "Ana metin (TÜRKÇE)",
+  "hashtags": ["hashtag1", "hashtag2"],
+  "image_prompt": "Görsel prompt (TÜRKÇE)"
+}
 
-TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          caption: { type: "string" },
-          hashtags: { type: "array", items: { type: "string" } },
-          image_prompt: { type: "string" },
-        },
-      },
+TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`
     });
+
+    if (response.data.error) throw new Error(response.data.error);
+    const result = response.data;
 
     await base44.entities.Content.update(contentId, {
       caption: result.caption,
@@ -293,17 +287,12 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
 - image_prompt: Mevcut prompt (değişmez)`;
     }
 
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt: optimizationPrompt,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          caption: { type: "string" },
-          hashtags: { type: "array", items: { type: "string" } },
-          image_prompt: { type: "string" },
-        },
-      },
+    const response = await base44.functions.invoke('generateContentGemini', {
+      prompt: optimizationPrompt + "\n\nJSON formatında yanıt ver: { caption, hashtags, image_prompt }"
     });
+
+    if (response.data.error) throw new Error(response.data.error);
+    const result = response.data;
 
     const updateData = {
       caption: result.caption,
