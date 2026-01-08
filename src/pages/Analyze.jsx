@@ -245,15 +245,6 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
               </div>
 
               <div className="p-8 pt-16">
-                  {brandData?.colors?.map((color, i) => (
-                    <div
-                      key={i}
-                      className="flex-1 transition-all hover:flex-[1.5]"
-                      style={{ backgroundColor: color }}
-                      title={color}
-                    />
-                  ))}
-                </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {/* Left Column */}
