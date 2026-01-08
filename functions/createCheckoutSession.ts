@@ -6,9 +6,9 @@ const stripe = new Stripe(Deno.env.get("STRIPE_API_KEY") || "", {
 });
 
 const PRICE_IDS = {
-  lite: "price_lite_id_placeholder", // User needs to replace these with actual Stripe Price IDs
-  pro: "price_pro_id_placeholder",
-  enterprise: "price_enterprise_id_placeholder"
+  lite: "price_1SnMfwK1CcVKUpco9kZgFHje",
+  pro: "price_1SnMfxK1CcVKUpco6dWG32ww",
+  // enterprise: "contact_sales" 
 };
 
 Deno.serve(async (req) => {
@@ -39,7 +39,6 @@ Deno.serve(async (req) => {
       customerId = customer.id;
       
       // Update user with stripe customer id
-      // Note: In a real app we might want to do this via webhook or here
       await base44.auth.updateMe({ stripe_customer_id: customerId });
     }
 
@@ -56,7 +55,8 @@ Deno.serve(async (req) => {
       cancel_url: `${req.headers.get("origin")}/Home?canceled=true`,
       metadata: {
         userId: user.id,
-        plan: plan
+        plan: plan,
+        base44_app_id: Deno.env.get("BASE44_APP_ID")
       }
     });
 

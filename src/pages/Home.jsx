@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,32 @@ import { createPageUrl } from "@/utils";
 
 export default function Home() {
   const [url, setUrl] = useState("");
+  const [loadingCheckout, setLoadingCheckout] = useState(false);
+
+  // Check if running in iframe (preview mode)
+  const isInIframe = window.self !== window.top;
+
+  const handleCheckout = async (plan) => {
+    if (isInIframe) {
+      alert("Ödeme sistemi önizleme modunda çalışmaz. Lütfen uygulamayı yayınlayın ve yeni sekmede açın.");
+      return;
+    }
+
+    try {
+      setLoadingCheckout(true);
+      const response = await base44.functions.invoke("createCheckoutSession", { plan });
+      if (response.data?.url) {
+        window.location.href = response.data.url;
+      } else {
+        alert("Ödeme oturumu başlatılamadı.");
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+      alert("Bir hata oluştu. Lütfen giriş yaptığınızdan emin olun.");
+    } finally {
+      setLoadingCheckout(false);
+    }
+  };
 
   const handleAnalyze = () => {
     if (url) {
@@ -249,8 +275,12 @@ export default function Home() {
                   Otomatik Paylaşım
                 </li>
               </ul>
-              <Button className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
-                Yükselt
+              <Button 
+                onClick={() => handleCheckout("lite")}
+                disabled={loadingCheckout}
+                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
+              >
+                {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
@@ -284,8 +314,12 @@ export default function Home() {
                   A/B Testleri
                 </li>
               </ul>
-              <Button className="w-full bg-white text-black hover:bg-gray-100 rounded-xl">
-                Yükselt
+              <Button 
+                onClick={() => handleCheckout("pro")}
+                disabled={loadingCheckout}
+                className="w-full bg-white text-black hover:bg-gray-100 rounded-xl"
+              >
+                {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
