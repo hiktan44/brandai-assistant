@@ -18,15 +18,7 @@ import {
   X
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
-
-const getSafeImageUrl = (url) => {
-  if (!url) return "";
-  if (url.startsWith("http") || url.startsWith("data:") || url.startsWith("blob:")) return url;
-  // Basic detection for common image types
-  if (url.startsWith("/9j/")) return `data:image/jpeg;base64,${url}`;
-  if (url.startsWith("iVBORw0KGgo")) return `data:image/png;base64,${url}`;
-  return `data:image/jpeg;base64,${url}`;
-};
+import SafeImage from "../components/SafeImage";
 
 export default function BrandDNA() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -239,9 +231,9 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
             {/* Brand Name & Logo */}
             <div className="bg-[#252525] rounded-2xl p-6">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center">
+                <div className="w-24 h-24 bg-white rounded-xl flex items-center justify-center overflow-hidden">
                   {brand?.logo_url ? (
-                    <img src={brand.logo_url} alt="" className="w-full h-full object-contain" />
+                    <SafeImage src={brand.logo_url} className="w-full h-full object-contain" />
                   ) : (
                     <span className="text-black text-2xl font-bold">
                       {brand?.brand_name?.substring(0, 2).toUpperCase()}

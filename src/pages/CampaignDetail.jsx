@@ -23,6 +23,7 @@ FlaskConical,
 CalendarClock
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import CreateABTestDialog from "../components/ab-testing/CreateABTestDialog";
 import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
@@ -481,7 +482,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                   {/* Image */}
                   <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
                     {content.image_url ? (
-                      <img src={content.image_url} alt="" className="w-full h-full object-cover" />
+                      <SafeImage src={content.image_url} className="w-full h-full object-cover" />
                     ) : (
                       <Button
                         onClick={() => generateImageForContent(content)}

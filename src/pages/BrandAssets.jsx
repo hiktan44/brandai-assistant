@@ -23,6 +23,7 @@ import {
   Copy
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 import {
   Dialog,
   DialogContent,
@@ -268,7 +269,7 @@ export default function BrandAssets() {
                     {brand.logo_variations?.[variation] ? (
                       <div className="space-y-3">
                         <div className="aspect-square bg-white/5 rounded-lg flex items-center justify-center p-4">
-                          <img
+                          <SafeImage
                             src={brand.logo_variations[variation]}
                             alt={variation}
                             className="max-w-full max-h-full object-contain"
@@ -523,7 +524,7 @@ export default function BrandAssets() {
                       className="group relative"
                     >
                       <div className="aspect-square rounded-xl overflow-hidden bg-[#1a1a1a]">
-                        <img
+                        <SafeImage
                           src={imageUrl}
                           alt=""
                           className="w-full h-full object-cover transition-transform group-hover:scale-110"

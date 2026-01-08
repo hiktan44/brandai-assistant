@@ -21,6 +21,7 @@ import {
   Film
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 import {
   Dialog,
   DialogContent,
@@ -219,7 +220,7 @@ export default function Gallery() {
                   >
                     <div className="relative aspect-square rounded-2xl overflow-hidden bg-slate-800">
                       {content.image_url ? (
-                        <img
+                        <SafeImage
                           src={content.image_url}
                           alt=""
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -274,7 +275,7 @@ export default function Gallery() {
               {/* Image */}
               {selectedContent.image_url && (
                 <div className="aspect-square rounded-xl overflow-hidden">
-                  <img
+                  <SafeImage
                     src={selectedContent.image_url}
                     alt=""
                     className="w-full h-full object-cover"

@@ -13,6 +13,7 @@ import {
   RefreshCw
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 
 export default function ImageEditor() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -131,7 +132,7 @@ JSON formatında döndür:
             <label className="text-sm text-white/60 mb-3 block">Orijinal Görsel</label>
             <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800">
               {content?.image_url ? (
-                <img src={content.image_url} alt="" className="w-full h-full object-cover" />
+                <SafeImage src={content.image_url} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-white/30">
                   Görsel yok
@@ -145,7 +146,7 @@ JSON formatında döndür:
             <label className="text-sm text-white/60 mb-3 block">Önizleme</label>
             <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800">
               {previewUrl ? (
-                <img src={previewUrl} alt="" className="w-full h-full object-cover" />
+                <SafeImage src={previewUrl} className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-white/30">
                   Düzenleme yapın

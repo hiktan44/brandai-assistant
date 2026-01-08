@@ -20,6 +20,7 @@ import {
   ArrowLeft
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 
 export default function CreateContent() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -301,7 +302,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden">
                     <div className={`aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative ${contentType === "story" ? "aspect-[9/16] max-h-[500px]" : ""}`}>
                       {generatedContent.image_url ? (
-                        <img
+                        <SafeImage
                           src={generatedContent.image_url}
                           alt="Generated content"
                           className="w-full h-full object-cover"
