@@ -403,7 +403,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                           <Button
                             onClick={() => setShowABTestDialog(true)}
                             variant="outline"
-                            className="border-violet-500/30 text-violet-300 hover:bg-violet-500/10"
+                            className="bg-red-500/20 border-red-500/30 text-white hover:bg-red-500/30"
                           >
                             <FlaskConical className="w-4 h-4 mr-2" />
                             A/B Testi
@@ -411,7 +411,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                           <Button
                             onClick={() => setShowAutoScheduleDialog(true)}
                             variant="outline"
-                            className="border-blue-500/30 text-blue-300 hover:bg-blue-500/10"
+                            className="bg-red-500/20 border-red-500/30 text-white hover:bg-red-500/30"
                           >
                             <CalendarClock className="w-4 h-4 mr-2" />
                             Otomatik Planla
@@ -420,8 +420,8 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             onClick={() => setShowPerformance(!showPerformance)}
                             variant={showPerformance ? "default" : "outline"}
                             className={showPerformance 
-                              ? "bg-emerald-500 hover:bg-emerald-600" 
-                              : "border-white/20 text-white hover:bg-white/10"
+                              ? "bg-red-600 hover:bg-red-700 text-white" 
+                              : "bg-red-500/20 border-red-500/30 text-white hover:bg-red-500/30"
                             }
                           >
                             <BarChart3 className="w-4 h-4 mr-2" />
