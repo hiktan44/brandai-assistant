@@ -19,6 +19,7 @@ import {
   AlertCircle
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 import {
   Dialog,
   DialogContent,
@@ -263,7 +264,7 @@ export default function ContentCalendar() {
             <div className="space-y-6">
               <div className="relative aspect-video bg-black/40 rounded-xl overflow-hidden flex items-center justify-center">
                 {selectedContent.image_url ? (
-                  <img src={selectedContent.image_url} alt="" className="w-full h-full object-cover" />
+                  <SafeImage src={selectedContent.image_url} className="w-full h-full object-cover" />
                 ) : (
                    <div className="text-center p-4">
                      <p className="text-white/40 text-sm mb-2">Görsel Henüz Oluşturulmadı</p>

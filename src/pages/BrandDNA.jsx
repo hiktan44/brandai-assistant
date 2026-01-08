@@ -463,14 +463,10 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     className="aspect-square rounded-lg overflow-hidden bg-white/5 border border-white/10 relative"
                   >
                     {url ? (
-                      <img 
-                        src={getSafeImageUrl(url)}
+                      <SafeImage 
+                        src={url}
                         alt={`Brand visual ${i + 1}`} 
                         className="w-full h-full object-cover"
-                        onError={(e) => {
-                          e.target.onerror = null; 
-                          e.target.src = "https://placehold.co/400x400/2a2a2a/ffffff?text=Image+Error";
-                        }}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-white/20">

@@ -29,6 +29,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import SafeImage from "../components/SafeImage";
 
 export default function ABTestDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -211,7 +212,7 @@ export default function ABTestDetail() {
                     {/* Visual Preview */}
                     <div className="w-full md:w-48 aspect-square rounded-lg bg-black/40 flex items-center justify-center overflow-hidden flex-shrink-0">
                       {content.image_url ? (
-                        <img src={content.image_url} alt="" className="w-full h-full object-cover" />
+                        <SafeImage src={content.image_url} className="w-full h-full object-cover" />
                       ) : (
                         <span className="text-xs text-white/30 px-4 text-center">{content.image_prompt}</span>
                       )}
