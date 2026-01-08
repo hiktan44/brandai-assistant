@@ -95,7 +95,7 @@ Kampanya/Konu: ${topic}
 Markanın tonuna uygun ilgi çekici içerik oluştur. JSON formatında döndür:
 - caption: Ana metin/açıklama (${platform} için uygun uzunlukta, TÜRKÇE)
 - hashtags: 5-8 alakalı hashtag dizisi (# işareti olmadan, Türkçe)
-- image_prompt: Eşleşen bir görsel oluşturmak için detaylı prompt (renkler, stil, öğeler - İngilizce olabilir)
+- image_prompt: Eşleşen bir görsel oluşturmak için detaylı prompt (renkler, stil, öğeler - TÜRKÇE, görseldeki metinler Türkçe olacak şekilde)
 
 Ton referansı:
 - professional: Resmi, kurumsal dil
@@ -126,7 +126,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
     setGeneratingImage(true);
 
     const result = await base44.integrations.Core.GenerateImage({
-      prompt: `${generatedContent.image_prompt}. Use these brand colors: ${brand.colors?.join(", ")}. Style: modern, professional, high quality social media graphic for ${platform}. ${contentType === "story" ? "Vertical 9:16 aspect ratio." : "Square 1:1 aspect ratio."}`
+      prompt: `${generatedContent.image_prompt}. Marka renkleri: ${brand.colors?.join(", ")}. Stil: modern, profesyonel, yüksek kaliteli sosyal medya görseli (${platform}). ${contentType === "story" ? "Dikey 9:16 en boy oranı." : "Kare 1:1 en boy oranı."} Görseldeki tüm metinler TÜRKÇE olmalıdır.`
     });
 
     setGeneratedContent(prev => ({ ...prev, image_url: result.url }));

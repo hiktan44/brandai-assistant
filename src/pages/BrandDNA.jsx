@@ -76,7 +76,7 @@ export default function BrandDNA() {
 
     for (let i = 0; i < 12; i++) {
       const result = await base44.integrations.Core.GenerateImage({
-        prompt: `Professional brand photography for ${brand.brand_name}, ${brand.industry} industry. ${brand.description}. Brand aesthetic: ${brand.tone}. High quality, realistic, commercial photography style. Use brand colors: ${brand.colors?.join(", ")}. Variation ${i + 1}.`,
+        prompt: `${brand.brand_name} için profesyonel marka fotoğrafçılığı, ${brand.industry} sektörü. ${brand.description}. Marka estetiği: ${brand.tone}. Yüksek kaliteli, gerçekçi, ticari fotoğrafçılık stili. Marka renklerini kullan: ${brand.colors?.join(", ")}. Varyasyon ${i + 1}. Görseldeki herhangi bir metin TÜRKÇE olmalıdır.`,
         existing_image_urls: referenceImages
       });
       images.push(result.url);

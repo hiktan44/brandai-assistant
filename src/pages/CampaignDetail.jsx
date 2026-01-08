@@ -118,7 +118,7 @@ ${customPrompt ? `Özel Talimat: ${customPrompt}` : ""}
 JSON formatında döndür:
 - caption: Ana metin (TÜRKÇE, ${platform} için uygun, ilgi çekici)
 - hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (İngilizce, detaylı, marka görsel stiline uygun)
+- image_prompt: Görsel prompt (TÜRKÇE, detaylı, görseldeki metinler Türkçe olacak şekilde, marka görsel stiline uygun)
 
 TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`,
         response_json_schema: {
@@ -171,7 +171,7 @@ ${oldContent.caption}
 JSON formatında FARKLI içerik döndür:
 - caption: Ana metin (TÜRKÇE, tamamen yeni bir yaklaşım)
 - hashtags: 5-8 hashtag (Türkçe, # olmadan)
-- image_prompt: Görsel prompt (İngilizce, yeni bir konsept)
+- image_prompt: Görsel prompt (TÜRKÇE, yeni bir konsept, görseldeki metinler Türkçe olacak şekilde)
 
 TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`,
       response_json_schema: {
@@ -230,7 +230,7 @@ ${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
 DAHA ETKİLİ bir versiyon oluştur. JSON döndür:
 - caption: Optimize edilmiş metin (TÜRKÇE, daha ilgi çekici)
 - hashtags: Optimize edilmiş hashtag'ler (5-8 adet, Türkçe, # olmadan)
-- image_prompt: İyileştirilmiş görsel prompt (İngilizce, daha detaylı)`;
+- image_prompt: İyileştirilmiş görsel prompt (TÜRKÇE, daha detaylı, görseldeki metinler Türkçe olacak şekilde)`;
     } else if (optimizationType === "caption") {
       optimizationPrompt = `Bu caption'ı optimize et:
 
@@ -325,7 +325,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       // Set initial loading state
       setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
-      const prompt = `${content.image_prompt}. Brand colors: ${brand?.colors?.join(", ") || ""}. Use brand visual style: ${brand?.visual_style || "modern and professional"}. Typography should reflect: ${brand?.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`;
+      const prompt = `${content.image_prompt}. Marka renkleri: ${brand?.colors?.join(", ") || ""}. Marka görsel stili: ${brand?.visual_style || "modern ve profesyonel"}. Yazı tipi: ${brand?.font_primary || "temiz sans-serif"}. ${content.platform} için modern, profesyonel sosyal medya görseli. Görseldeki tüm metinler TÜRKÇE olmalıdır.`;
 
       // Use brand logo and reduced number of images to prevent timeout
       // Reduced to max 1 additional image besides logo to ensure faster processing
