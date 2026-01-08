@@ -344,6 +344,7 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
                     </div>
                   </div>
               </div>
+              </div>
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
