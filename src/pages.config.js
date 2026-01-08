@@ -1,4 +1,7 @@
+import ABTestDetail from './pages/ABTestDetail';
+import ABTesting from './pages/ABTesting';
 import Analyze from './pages/Analyze';
+import BrandAssets from './pages/BrandAssets';
 import BrandDNA from './pages/BrandDNA';
 import Brands from './pages/Brands';
 import CampaignDetail from './pages/CampaignDetail';
@@ -8,14 +11,15 @@ import CreateContent from './pages/CreateContent';
 import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import ImageEditor from './pages/ImageEditor';
-import BrandAssets from './pages/BrandAssets';
-import ABTesting from './pages/ABTesting';
-import ABTestDetail from './pages/ABTestDetail';
+import MyAccount from './pages/MyAccount';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
+    "ABTestDetail": ABTestDetail,
+    "ABTesting": ABTesting,
     "Analyze": Analyze,
+    "BrandAssets": BrandAssets,
     "BrandDNA": BrandDNA,
     "Brands": Brands,
     "CampaignDetail": CampaignDetail,
@@ -25,9 +29,7 @@ export const PAGES = {
     "Gallery": Gallery,
     "Home": Home,
     "ImageEditor": ImageEditor,
-    "BrandAssets": BrandAssets,
-    "ABTesting": ABTesting,
-    "ABTestDetail": ABTestDetail,
+    "MyAccount": MyAccount,
 }
 
 export const pagesConfig = {

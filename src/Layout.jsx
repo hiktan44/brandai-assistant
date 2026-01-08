@@ -26,7 +26,8 @@ export default function Layout({ children }) {
     { name: "ContentCalendar", label: "Takvim", icon: CalendarDays },
     { name: "ABTesting", label: "A/B Testleri", icon: FlaskConical },
     { name: "Gallery", label: "Galeri", icon: ImageIcon },
-  ];
+    { name: "MyAccount", label: "Hesabım", icon: Settings },
+    ];
 
   const handleLogout = async () => {
     await base44.auth.logout();
