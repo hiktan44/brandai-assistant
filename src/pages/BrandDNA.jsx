@@ -323,9 +323,8 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   />
                   <Button
                     as="span"
-                    variant="outline"
                     size="sm"
-                    className="border-white/20 text-white hover:bg-white/10 cursor-pointer"
+                    className="bg-[#a3e635] text-black hover:bg-[#92d629] cursor-pointer"
                   >
                     <Upload className="w-3 h-3 mr-2" />
                     Upload Images
