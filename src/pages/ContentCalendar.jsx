@@ -1,35 +1,57 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { 
   Sparkles, 
-  ArrowLeft,
-  Calendar as CalendarIcon,
-  ChevronLeft,
+  Loader2, 
+  Calendar as CalendarIcon, 
+  ChevronLeft, 
   ChevronRight,
   Instagram,
   Facebook,
   Linkedin,
-  Twitter
+  Twitter,
+  Clock,
+  CheckCircle2,
+  AlertCircle
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
-import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, addMonths, subMonths } from "date-fns";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  format,
+  startOfMonth,
+  endOfMonth,
+  eachDayOfInterval,
+  isSameMonth,
+  isSameDay,
+  addMonths,
+  subMonths,
+  parseISO,
+  isToday
+} from "date-fns";
 import { tr } from "date-fns/locale";
 
 export default function ContentCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [selectedDay, setSelectedDay] = useState(null);
+  const [selectedContent, setSelectedContent] = useState(null);
 
   const { data: campaigns = [] } = useQuery({
     queryKey: ["campaigns"],
     queryFn: () => base44.entities.Campaign.list(),
   });
 
-  const { data: contents = [] } = useQuery({
+  const { data: contents = [], isLoading, refetch } = useQuery({
     queryKey: ["contents"],
-    queryFn: () => base44.entities.Content.list(),
+    queryFn: () => base44.entities.Content.list("-scheduled_date"),
   });
 
   const { data: brands = [] } = useQuery({
@@ -37,9 +59,9 @@ export default function ContentCalendar() {
     queryFn: () => base44.entities.Brand.list(),
   });
 
-  const monthStart = startOfMonth(currentDate);
-  const monthEnd = endOfMonth(currentDate);
-  const daysInMonth = eachDayOfInterval({ start: monthStart, end: monthEnd });
+  const getBrandName = (brandId) => {
+    return brands.find(b => b.id === brandId)?.brand_name || "Bilinmeyen Marka";
+  };
 
   const platformIcons = {
     instagram: Instagram,
@@ -48,21 +70,31 @@ export default function ContentCalendar() {
     twitter: Twitter,
   };
 
-  const getBrandName = (brandId) => {
-    const brand = brands.find(b => b.id === brandId);
-    return brand?.brand_name || "Bilinmeyen";
-  };
+  const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
+  const prevMonth = () => setCurrentDate(subMonths(currentDate, 1));
+
+  const days = eachDayOfInterval({
+    start: startOfMonth(currentDate),
+    end: endOfMonth(currentDate),
+  });
 
   const getContentForDay = (day) => {
-    return contents.filter((content) => {
+    return contents.filter(content => {
       if (!content.scheduled_date) return false;
-      const scheduledDate = new Date(content.scheduled_date);
-      return isSameDay(scheduledDate, day);
+      return isSameDay(parseISO(content.scheduled_date), day);
     });
   };
 
-  const nextMonth = () => setCurrentDate(addMonths(currentDate, 1));
-  const prevMonth = () => setCurrentDate(subMonths(currentDate, 1));
+  const approveContent = async (content) => {
+    if (!content) return;
+    await base44.entities.Content.update(content.id, {
+      status: 'scheduled' // Move from draft to scheduled
+    });
+    refetch();
+    if (selectedContent?.id === content.id) {
+        setSelectedContent({...content, status: 'scheduled'});
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white">
@@ -96,119 +128,199 @@ export default function ContentCalendar() {
 
       <main className="relative z-10 px-6 py-12">
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">İçerik Takvimi</h1>
-              <p className="text-white/50">Sosyal medya içeriklerinizi planlayın</p>
+              <p className="text-white/50">Planlanmış ve taslak içeriklerinizi yönetin</p>
             </div>
-          </div>
-
-          {/* Calendar Controls */}
-          <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 mb-6">
-            <div className="flex items-center justify-between mb-6">
-              <Button
-                onClick={prevMonth}
-                variant="ghost"
-                size="icon"
-                className="text-white hover:bg-white/10"
-              >
+            <div className="flex items-center gap-4 bg-white/5 rounded-xl p-1 border border-white/10">
+              <Button variant="ghost" size="icon" onClick={prevMonth}>
                 <ChevronLeft className="w-5 h-5" />
               </Button>
-              <h2 className="text-2xl font-semibold">
+              <span className="text-lg font-medium min-w-[140px] text-center">
                 {format(currentDate, "MMMM yyyy", { locale: tr })}
-              </h2>
-              <Button
-                onClick={nextMonth}
-                variant="ghost"
-                size="icon"
-                className="text-white hover:bg-white/10"
-              >
+              </span>
+              <Button variant="ghost" size="icon" onClick={nextMonth}>
                 <ChevronRight className="w-5 h-5" />
               </Button>
             </div>
-
-            {/* Weekday Headers */}
-            <div className="grid grid-cols-7 gap-2 mb-2">
-              {["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"].map((day) => (
-                <div key={day} className="text-center text-white/40 text-sm font-medium py-2">
-                  {day}
-                </div>
-              ))}
-            </div>
-
-            {/* Calendar Grid */}
-            <div className="grid grid-cols-7 gap-2">
-              {daysInMonth.map((day, i) => {
-                const dayContents = getContentForDay(day);
-                const isToday = isSameDay(day, new Date());
-
-                return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.01 }}
-                    className={`min-h-[120px] rounded-xl border p-3 transition-all ${
-                      isToday
-                        ? "bg-violet-500/20 border-violet-500/50"
-                        : "bg-white/5 border-white/10 hover:border-white/20"
-                    }`}
-                  >
-                    <div className={`text-sm font-medium mb-2 ${
-                      isToday ? "text-violet-300" : "text-white/60"
-                    }`}>
-                      {format(day, "d")}
-                    </div>
-
-                    <div className="space-y-1">
-                      {dayContents.slice(0, 3).map((content) => {
-                        const PlatformIcon = platformIcons[content.platform];
-                        return (
-                          <Link
-                            key={content.id}
-                            to={createPageUrl("CampaignDetail") + `?id=${content.campaign_id}`}
-                          >
-                            <div className="bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-lg p-2 text-xs hover:from-violet-500/30 hover:to-indigo-500/30 transition-all">
-                              <div className="flex items-center gap-1 mb-1">
-                                {PlatformIcon && <PlatformIcon className="w-3 h-3" />}
-                                <span className="truncate text-white/80">
-                                  {getBrandName(content.brand_id)}
-                                </span>
-                              </div>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                      {dayContents.length > 3 && (
-                        <div className="text-xs text-white/40 text-center py-1">
-                          +{dayContents.length - 3} daha
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Campaign Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <div className="text-white/50 text-sm mb-2">Toplam Kampanya</div>
-              <div className="text-3xl font-bold text-violet-400">{campaigns.length}</div>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            {/* Calendar Grid */}
+            <div className="lg:col-span-3 bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+              <div className="grid grid-cols-7 gap-px mb-4">
+                {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map(day => (
+                  <div key={day} className="text-center text-white/40 text-sm py-2">
+                    {day}
+                  </div>
+                ))}
+              </div>
+              
+              <div className="grid grid-cols-7 gap-4">
+                {days.map((day, i) => {
+                  const dayContents = getContentForDay(day);
+                  const isSelected = selectedDay && isSameDay(day, selectedDay);
+                  
+                  return (
+                    <motion.div
+                      key={day.toISOString()}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: i * 0.01 }}
+                      onClick={() => setSelectedDay(day)}
+                      className={`min-h-[120px] rounded-2xl p-3 cursor-pointer transition-all ${
+                        isToday(day) ? 'bg-violet-500/10 border border-violet-500/30' : 
+                        isSelected ? 'bg-white/10 border border-white/20' : 
+                        'bg-white/5 border border-white/5 hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex justify-between items-start mb-2">
+                        <span className={`text-sm font-medium ${isToday(day) ? 'text-violet-400' : 'text-white/60'}`}>
+                          {format(day, "d")}
+                        </span>
+                        {dayContents.length > 0 && (
+                          <span className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-white/40">
+                            {dayContents.length}
+                          </span>
+                        )}
+                      </div>
+                      
+                      <div className="space-y-1">
+                        {dayContents.slice(0, 3).map((content) => {
+                          const Icon = platformIcons[content.platform] || Instagram;
+                          return (
+                            <div 
+                              key={content.id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedContent(content);
+                              }}
+                              className={`text-[10px] p-1.5 rounded-lg truncate flex items-center gap-1.5 transition-colors ${
+                                content.status === 'draft' 
+                                  ? 'bg-amber-500/10 text-amber-200 border border-amber-500/20 hover:bg-amber-500/20' 
+                                  : 'bg-green-500/10 text-green-200 border border-green-500/20 hover:bg-green-500/20'
+                              }`}
+                            >
+                              <Icon className="w-3 h-3 flex-shrink-0" />
+                              <span className="truncate">{getBrandName(content.brand_id)}</span>
+                            </div>
+                          );
+                        })}
+                        {dayContents.length > 3 && (
+                          <div className="text-[10px] text-center text-white/30 pt-1">
+                            +{dayContents.length - 3} daha
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <div className="text-white/50 text-sm mb-2">Toplam İçerik</div>
-              <div className="text-3xl font-bold text-indigo-400">{contents.length}</div>
-            </div>
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <div className="text-white/50 text-sm mb-2">Aktif Markalar</div>
-              <div className="text-3xl font-bold text-purple-400">{brands.length}</div>
+
+            {/* Sidebar Stats */}
+            <div className="space-y-6">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
+                <h3 className="text-lg font-semibold mb-4">Özet</h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-white/50">Planlanmış</span>
+                    <span className="font-bold text-green-400">
+                        {contents.filter(c => c.status === 'scheduled').length}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-white/50">Taslak (Onay Bekleyen)</span>
+                    <span className="font-bold text-amber-400">
+                        {contents.filter(c => c.status === 'draft' && c.scheduled_date).length}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-white/50">Yayınlanmış</span>
+                    <span className="font-bold text-violet-400">
+                        {contents.filter(c => c.status === 'published').length}
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </main>
+
+      {/* Content Detail Modal */}
+      <Dialog open={!!selectedContent} onOpenChange={() => setSelectedContent(null)}>
+        <DialogContent className="max-w-md bg-slate-900 border-white/10 text-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              {selectedContent && React.createElement(platformIcons[selectedContent.platform] || Instagram, { className: "w-5 h-5" })}
+              <span>{selectedContent && format(parseISO(selectedContent.scheduled_date), "d MMMM yyyy HH:mm", { locale: tr })}</span>
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedContent && (
+            <div className="space-y-6">
+              <div className="relative aspect-video bg-black/40 rounded-xl overflow-hidden flex items-center justify-center">
+                {selectedContent.image_url ? (
+                  <img src={selectedContent.image_url} alt="" className="w-full h-full object-cover" />
+                ) : (
+                   <div className="text-center p-4">
+                     <p className="text-white/40 text-sm mb-2">Görsel Henüz Oluşturulmadı</p>
+                     <p className="text-white/20 text-xs italic">{selectedContent.image_prompt}</p>
+                   </div>
+                )}
+                <div className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-bold ${
+                    selectedContent.status === 'draft' 
+                    ? 'bg-amber-500/90 text-black' 
+                    : 'bg-green-500/90 text-black'
+                }`}>
+                    {selectedContent.status === 'draft' ? 'Taslak' : 'Onaylı'}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-sm text-white/50 mb-2">Metin</h4>
+                <div className="bg-white/5 p-4 rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto">
+                    {selectedContent.caption}
+                </div>
+              </div>
+
+              {/* Approval Section */}
+              {selectedContent.status === 'draft' ? (
+                  <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+                      <div className="flex items-start gap-3">
+                          <AlertCircle className="w-5 h-5 text-amber-400 mt-0.5" />
+                          <div>
+                              <h4 className="text-amber-400 font-medium text-sm mb-1">Onay Bekliyor</h4>
+                              <p className="text-amber-200/60 text-xs mb-3">
+                                  Bu içerik otomatik planlandı. Takvime kesin olarak eklemek için onaylayın.
+                              </p>
+                              <Button 
+                                onClick={() => approveContent(selectedContent)}
+                                className="w-full bg-amber-500 hover:bg-amber-600 text-black font-medium"
+                                size="sm"
+                              >
+                                  Onayla ve Zamanla
+                              </Button>
+                          </div>
+                      </div>
+                  </div>
+              ) : (
+                  <div className="flex items-center gap-2 text-green-400 bg-green-500/10 p-3 rounded-xl border border-green-500/20">
+                      <CheckCircle2 className="w-5 h-5" />
+                      <span className="text-sm font-medium">Bu içerik yayınlanmak üzere zamanlandı.</span>
+                  </div>
+              )}
+              
+              <div className="flex items-center gap-2 text-white/30 text-xs">
+                <Clock className="w-3 h-3" />
+                <span>AI tarafından en uygun saat olarak belirlendi.</span>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

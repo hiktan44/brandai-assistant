@@ -19,12 +19,14 @@ Film,
 Calendar,
 Wand2,
 BarChart3,
-FlaskConical
+FlaskConical,
+CalendarClock
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import CreateABTestDialog from "../components/ab-testing/CreateABTestDialog";
 import GenerateVariationsDialog from "../components/GenerateVariationsDialog";
+import AutoScheduleDialog from "../components/AutoScheduleDialog";
 import OptimizeContentDialog from "../components/OptimizeContentDialog";
 import PerformanceAnalytics from "../components/PerformanceAnalytics";
 
@@ -40,6 +42,7 @@ export default function CampaignDetail() {
   const [optimizingContent, setOptimizingContent] = useState(null);
   const [showPerformance, setShowPerformance] = useState(false);
   const [showABTestDialog, setShowABTestDialog] = useState(false);
+  const [showAutoScheduleDialog, setShowAutoScheduleDialog] = useState(false);
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -397,6 +400,14 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             A/B Testi
                           </Button>
                           <Button
+                            onClick={() => setShowAutoScheduleDialog(true)}
+                            variant="outline"
+                            className="border-blue-500/30 text-blue-300 hover:bg-blue-500/10"
+                          >
+                            <CalendarClock className="w-4 h-4 mr-2" />
+                            Otomatik Planla
+                          </Button>
+                          <Button
                             onClick={() => setShowPerformance(!showPerformance)}
                             variant={showPerformance ? "default" : "outline"}
                             className={showPerformance 
@@ -625,6 +636,13 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       <CreateABTestDialog 
         open={showABTestDialog} 
         onClose={() => setShowABTestDialog(false)} 
+      />
+
+      <AutoScheduleDialog
+        open={showAutoScheduleDialog}
+        onClose={() => setShowAutoScheduleDialog(false)}
+        campaignId={campaignId}
+        onComplete={refetchContents}
       />
     </div>
   );
