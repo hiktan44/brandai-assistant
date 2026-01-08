@@ -41,11 +41,17 @@ export default function BrandAssets() {
   const [copied, setCopied] = useState(false);
   const [showAddColorDialog, setShowAddColorDialog] = useState(false);
 
-  const { data: brand, refetch } = useQuery({
+  const { data: brand, isLoading, isError, refetch } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
-      const brands = await base44.entities.Brand.filter({ id: brandId });
-      return brands[0];
+      if (!brandId) return null;
+      try {
+        const brands = await base44.entities.Brand.filter({ id: brandId });
+        return brands[0] || null;
+      } catch (e) {
+        console.error("Brand fetch error:", e);
+        return null;
+      }
     },
     enabled: !!brandId,
   });
@@ -168,10 +174,24 @@ export default function BrandAssets() {
     }
   };
 
-  if (!brand) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
+      </div>
+    );
+  }
+
+  if (isError || !brand) {
+    return (
+      <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col items-center justify-center p-6 text-center">
+        <h1 className="text-2xl font-bold mb-4">Marka Bulunamadı</h1>
+        <p className="text-white/50 mb-6">Aradığınız marka mevcut değil.</p>
+        <Link to={createPageUrl("Brands")}>
+          <Button className="bg-[#a3e635] text-black hover:bg-[#92d629]">
+            Markalarım'a Dön
+          </Button>
+        </Link>
       </div>
     );
   }

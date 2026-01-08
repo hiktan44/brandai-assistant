@@ -39,11 +39,17 @@ export default function BrandDNA() {
   const [isEditingAudience, setIsEditingAudience] = useState(false);
   const [audienceInput, setAudienceInput] = useState("");
 
-  const { data: brand, isLoading, refetch } = useQuery({
+  const { data: brand, isLoading, isError, refetch } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
-      const brands = await base44.entities.Brand.filter({ id: brandId });
-      return brands[0];
+      if (!brandId) return null;
+      try {
+        const brands = await base44.entities.Brand.filter({ id: brandId });
+        return brands[0] || null;
+      } catch (e) {
+        console.error("Brand fetch error:", e);
+        return null;
+      }
     },
     enabled: !!brandId,
   });
@@ -166,6 +172,26 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
     return (
       <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
+      </div>
+    );
+  }
+
+  if (isError || !brand) {
+    return (
+      <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-6">
+          <Sparkles className="w-8 h-8 text-red-400" />
+        </div>
+        <h1 className="text-2xl font-bold mb-2">Marka Bulunamadı</h1>
+        <p className="text-white/50 mb-8 max-w-md">
+          Aradığınız marka silinmiş veya mevcut değil.
+        </p>
+        <Link to={createPageUrl("Brands")}>
+          <Button className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg h-12 px-8">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Markalarım'a Dön
+          </Button>
+        </Link>
       </div>
     );
   }
