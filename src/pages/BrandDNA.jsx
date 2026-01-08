@@ -153,12 +153,23 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
               <ArrowLeft className="w-5 h-5" />
             </Button>
           </Link>
-          <Button
-            onClick={() => window.location.href = createPageUrl("Campaigns") + `?brand=${brandId}`}
-            className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
-          >
-            Kampanya Oluştur
-          </Button>
+          <div className="flex gap-3">
+                        <Link to={createPageUrl("BrandAssets") + `?id=${brandId}`}>
+                          <Button
+                            variant="outline"
+                            className="border-white/20 text-white hover:bg-white/10 rounded-lg"
+                          >
+                            <Palette className="w-4 h-4 mr-2" />
+                            Marka Varlıkları
+                          </Button>
+                        </Link>
+                        <Button
+                          onClick={() => window.location.href = createPageUrl("Campaigns") + `?brand=${brandId}`}
+                          className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                        >
+                          Kampanya Oluştur
+                        </Button>
+                      </div>
         </div>
 
         {/* Title */}
