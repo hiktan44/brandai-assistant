@@ -24,13 +24,6 @@ export default function BrandDNA() {
   const [suggestions, setSuggestions] = useState([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
-  // Load existing brand images on mount
-  React.useEffect(() => {
-    if (brand?.brand_images?.length > 0) {
-      setBrandImages(brand.brand_images);
-    }
-  }, [brand]);
-
   const { data: brand, isLoading } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
@@ -39,6 +32,13 @@ export default function BrandDNA() {
     },
     enabled: !!brandId,
   });
+
+  // Load existing brand images on mount
+  React.useEffect(() => {
+    if (brand?.brand_images?.length > 0) {
+      setBrandImages(brand.brand_images);
+    }
+  }, [brand]);
 
   const generateBrandImages = async () => {
     if (!brand) return;
