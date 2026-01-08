@@ -17,6 +17,7 @@ export default function Analyze() {
     { title: "Web sitesi taranıyor...", icon: "🌐" },
     { title: "Renkler çıkarılıyor...", icon: "🎨" },
     { title: "Marka tonu belirleniyor...", icon: "💬" },
+    { title: "Görseller indiriliyor...", icon: "📥" },
     { title: "Marka DNA'sı oluşturuluyor...", icon: "✨" },
   ];
 
@@ -31,7 +32,7 @@ export default function Analyze() {
     setError(null);
 
     const stageInterval = setInterval(() => {
-      setStage((prev) => Math.min(prev + 1, 3));
+      setStage((prev) => Math.min(prev + 1, 4));
     }, 2000);
 
     const result = await base44.integrations.Core.InvokeLLM({
@@ -84,10 +85,42 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
     clearInterval(stageInterval);
     setStage(4);
 
-    // Save brand to database
+    // Download and upload brand assets to Base44 storage
+    const assetsToDownload = [];
+    if (result.logo_url) assetsToDownload.push(result.logo_url);
+    if (result.brand_images?.length > 0) assetsToDownload.push(...result.brand_images);
+
+    let uploadedLogoUrl = result.logo_url;
+    let uploadedBrandImages = result.brand_images || [];
+
+    if (assetsToDownload.length > 0) {
+      try {
+        const uploadResponse = await base44.functions.invoke('downloadBrandAssets', {
+          urls: assetsToDownload
+        });
+
+        if (uploadResponse.data.uploaded_urls?.length > 0) {
+          // First uploaded URL is the logo (if logo was in the list)
+          if (result.logo_url) {
+            uploadedLogoUrl = uploadResponse.data.uploaded_urls[0];
+            uploadedBrandImages = uploadResponse.data.uploaded_urls.slice(1);
+          } else {
+            uploadedBrandImages = uploadResponse.data.uploaded_urls;
+          }
+        }
+      } catch (error) {
+        console.log('Asset download failed, using original URLs', error);
+      }
+    }
+
+    setStage(5);
+
+    // Save brand to database with uploaded assets
     const brand = await base44.entities.Brand.create({
       website_url: websiteUrl,
       ...result,
+      logo_url: uploadedLogoUrl,
+      brand_images: uploadedBrandImages,
     });
 
     setBrandData({ ...result, id: brand.id });
@@ -116,7 +149,7 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
 
       <div className="relative z-10 min-h-screen flex items-center justify-center p-6">
         <AnimatePresence mode="wait">
-          {stage < 4 ? (
+          {stage < 5 ? (
             <motion.div
               key="loading"
               initial={{ opacity: 0, scale: 0.9 }}
