@@ -38,8 +38,12 @@ export default function ABTestDetail() {
   const { data: test, isLoading: testLoading, refetch: refetchTest } = useQuery({
     queryKey: ["ab-test", testId],
     queryFn: async () => {
-      const tests = await base44.entities.ABTest.filter({ id: testId });
-      return tests[0];
+      try {
+        const tests = await base44.entities.ABTest.filter({ id: testId });
+        return tests[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!testId,
   });

@@ -25,8 +25,12 @@ export default function ImageEditor() {
   const { data: content, refetch } = useQuery({
     queryKey: ["content", contentId],
     queryFn: async () => {
-      const contents = await base44.entities.Content.filter({ id: contentId });
-      return contents[0];
+      try {
+        const contents = await base44.entities.Content.filter({ id: contentId });
+        return contents[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!contentId,
   });
@@ -34,8 +38,12 @@ export default function ImageEditor() {
   const { data: brand } = useQuery({
     queryKey: ["brand", content?.brand_id],
     queryFn: async () => {
-      const brands = await base44.entities.Brand.filter({ id: content.brand_id });
-      return brands[0];
+      try {
+        const brands = await base44.entities.Brand.filter({ id: content.brand_id });
+        return brands[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!content?.brand_id,
   });

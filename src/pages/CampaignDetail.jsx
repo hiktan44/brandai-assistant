@@ -47,8 +47,12 @@ export default function CampaignDetail() {
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
     queryFn: async () => {
-      const campaigns = await base44.entities.Campaign.filter({ id: campaignId });
-      return campaigns[0];
+      try {
+        const campaigns = await base44.entities.Campaign.filter({ id: campaignId });
+        return campaigns[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!campaignId,
   });
@@ -56,8 +60,12 @@ export default function CampaignDetail() {
   const { data: brand } = useQuery({
     queryKey: ["brand", campaign?.brand_id],
     queryFn: async () => {
-      const brands = await base44.entities.Brand.filter({ id: campaign.brand_id });
-      return brands[0];
+      try {
+        const brands = await base44.entities.Brand.filter({ id: campaign.brand_id });
+        return brands[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!campaign?.brand_id,
   });

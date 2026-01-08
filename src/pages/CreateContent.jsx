@@ -36,8 +36,12 @@ export default function CreateContent() {
   const { data: brand, isLoading: brandLoading } = useQuery({
     queryKey: ["brand", brandId],
     queryFn: async () => {
-      const brands = await base44.entities.Brand.filter({ id: brandId });
-      return brands[0];
+      try {
+        const brands = await base44.entities.Brand.filter({ id: brandId });
+        return brands[0];
+      } catch (error) {
+        return null;
+      }
     },
     enabled: !!brandId,
   });
