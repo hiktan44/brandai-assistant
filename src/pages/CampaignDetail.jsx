@@ -322,14 +322,16 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
 
   const generateImageForContent = async (content) => {
     try {
-      setImageGeneratingState(prev => ({ ...prev, [content.id]: true }));
+      // Set initial loading state
+      setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
       const prompt = `${content.image_prompt}. Brand colors: ${brand?.colors?.join(", ") || ""}. Use brand visual style: ${brand?.visual_style || "modern and professional"}. Typography should reflect: ${brand?.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`;
 
-      // Use brand logo, images, and colors as references
+      // Use brand logo and reduced number of images to prevent timeout
+      // Reduced to max 1 additional image besides logo to ensure faster processing
       const existingImages = [
         ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-        ...(brand?.brand_images?.slice(0, 2) || []) // Reduced to 2 to be safe
+        ...(brand?.brand_images?.slice(0, 1) || []) 
       ].filter(Boolean); 
 
       let result = null;
@@ -341,7 +343,10 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
           existing_image_urls: existingImages.length > 0 ? existingImages : undefined
         });
       } catch (firstError) {
-        console.warn("First attempt with reference images failed, retrying without...", firstError);
+        console.warn("First attempt failed or timed out, retrying without reference images...", firstError);
+        // Update state to inform user of retry
+        setImageGeneratingState(prev => ({ ...prev, [content.id]: "retrying" }));
+        
         // Retry without reference images if first attempt fails
         result = await base44.integrations.Core.GenerateImage({
           prompt: prompt,
@@ -513,15 +518,16 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                     ) : (
                       <Button
                         onClick={() => generateImageForContent(content)}
-                        disabled={imageGeneratingState[content.id]}
-                        className="bg-white/10 hover:bg-white/20"
+                        disabled={!!imageGeneratingState[content.id]}
+                        className="bg-white/10 hover:bg-white/20 min-w-[140px]"
                       >
                         {imageGeneratingState[content.id] ? (
                           <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                         ) : (
                           <Sparkles className="w-4 h-4 mr-2" />
                         )}
-                        {imageGeneratingState[content.id] ? "Oluşturuluyor..." : "Görsel Oluştur"}
+                        {imageGeneratingState[content.id] === "retrying" ? "Tekrar deneniyor..." : 
+                         imageGeneratingState[content.id] ? "Oluşturuluyor..." : "Görsel Oluştur"}
                       </Button>
                     )}
                     
