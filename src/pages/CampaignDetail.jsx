@@ -324,16 +324,30 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
     try {
       setImageGeneratingState(prev => ({ ...prev, [content.id]: true }));
       
+      const prompt = `${content.image_prompt}. Brand colors: ${brand?.colors?.join(", ") || ""}. Use brand visual style: ${brand?.visual_style || "modern and professional"}. Typography should reflect: ${brand?.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`;
+
       // Use brand logo, images, and colors as references
       const existingImages = [
         ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-        ...(brand?.brand_images?.slice(0, 3) || [])
-      ].filter(Boolean); // Filter out null/undefined
+        ...(brand?.brand_images?.slice(0, 2) || []) // Reduced to 2 to be safe
+      ].filter(Boolean); 
 
-      const result = await base44.integrations.Core.GenerateImage({
-        prompt: `${content.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Use brand visual style: ${brand.visual_style || "modern and professional"}. Typography should reflect: ${brand.font_primary || "clean sans-serif"}. Modern, professional social media graphic for ${content.platform}.`,
-        existing_image_urls: existingImages.length > 0 ? existingImages : undefined
-      });
+      let result = null;
+
+      try {
+        // First try with reference images
+        result = await base44.integrations.Core.GenerateImage({
+          prompt: prompt,
+          existing_image_urls: existingImages.length > 0 ? existingImages : undefined
+        });
+      } catch (firstError) {
+        console.warn("First attempt with reference images failed, retrying without...", firstError);
+        // Retry without reference images if first attempt fails
+        result = await base44.integrations.Core.GenerateImage({
+          prompt: prompt,
+          existing_image_urls: undefined
+        });
+      }
 
       if (result?.url) {
         await base44.entities.Content.update(content.id, {
@@ -341,10 +355,12 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
           status: "ready"
         });
         refetchContents();
+      } else {
+        throw new Error("No image URL returned");
       }
     } catch (error) {
       console.error("Image generation failed:", error);
-      alert("Görsel oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.");
+      alert("Görsel oluşturulamadı. Lütfen daha sonra tekrar deneyin.");
     } finally {
       setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
     }
