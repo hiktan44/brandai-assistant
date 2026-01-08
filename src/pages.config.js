@@ -12,6 +12,7 @@ import Gallery from './pages/Gallery';
 import Home from './pages/Home';
 import ImageEditor from './pages/ImageEditor';
 import MyAccount from './pages/MyAccount';
+import AIWriter from './pages/AIWriter';
 import __Layout from './Layout.jsx';
 
 
@@ -30,6 +31,7 @@ export const PAGES = {
     "Home": Home,
     "ImageEditor": ImageEditor,
     "MyAccount": MyAccount,
+    "AIWriter": AIWriter,
 }
 
 export const pagesConfig = {

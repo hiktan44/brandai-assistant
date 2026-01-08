@@ -8,7 +8,8 @@ import {
   Image as ImageIcon, 
   FlaskConical,
   Settings,
-  LogOut
+  LogOut,
+  Sparkles
 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
@@ -25,7 +26,8 @@ export default function Layout({ children }) {
     { name: "Campaigns", label: "Kampanyalar", icon: Megaphone },
     { name: "ContentCalendar", label: "Takvim", icon: CalendarDays },
     { name: "ABTesting", label: "A/B Testleri", icon: FlaskConical },
-    { name: "Gallery", label: "Galeri", icon: ImageIcon },
+              { name: "AIWriter", label: "AI Yazar", icon: Sparkles },
+              { name: "Gallery", label: "Galeri", icon: ImageIcon },
     { name: "MyAccount", label: "Hesabım", icon: Settings },
     ];
 
