@@ -162,7 +162,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
       </div>
     );
@@ -170,7 +170,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
   if (isError || !brand) {
     return (
-      <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white flex flex-col items-center justify-center p-6 text-center">
         <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-6">
           <Sparkles className="w-8 h-8 text-red-400" />
         </div>
@@ -189,7 +189,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white">
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

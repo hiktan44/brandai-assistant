@@ -37,9 +37,9 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-950 text-white font-sans">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white font-sans">
       {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-white/10 bg-slate-900/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
+      <aside className="w-64 border-r border-white/10 bg-[#2D4044]/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
         <div className="p-6">
           <Link to={createPageUrl("Home")} className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
@@ -78,7 +78,7 @@ export default function Layout({ children }) {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 ml-64 min-h-screen bg-slate-950">
+      <main className="flex-1 ml-64 min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6]">
         {children}
       </main>
     </div>
