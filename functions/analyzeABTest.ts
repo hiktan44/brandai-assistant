@@ -63,7 +63,7 @@ export default Deno.serve(async (req) => {
       });
     }
 
-    // 3. AI Analysis
+    // 3. AI Analysis with Gemini 1.5 Flash
     // We ask LLM to explain WHY the winner won based on the content differences
     const loser = updatedContents.find(c => c.id !== winner.id);
     
@@ -91,21 +91,53 @@ export default Deno.serve(async (req) => {
 
       Provide a concise, professional analysis in Turkish (Türkçe). 
       Also provide one "Pro Tip" for future content based on this result.
-      Format: Plain text, no markdown headers.
+      Format: JSON.
     `;
 
-    const analysisRes = await base44.integrations.Core.InvokeLLM({
-      prompt: prompt,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          analysis: { type: "string" },
-          pro_tip: { type: "string" }
-        }
-      }
-    });
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+    let finalAnalysis = "";
 
-    const finalAnalysis = `${analysisRes.analysis}\n\n💡 İpucu: ${analysisRes.pro_tip}`;
+    if (GEMINI_API_KEY) {
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [{ text: prompt }]
+                }],
+                generationConfig: {
+                  response_mime_type: "application/json",
+                  response_schema: {
+                      type: "OBJECT",
+                      properties: {
+                          analysis: { type: "STRING" },
+                          pro_tip: { type: "STRING" }
+                      }
+                  }
+                }
+              })
+            }
+          );
+
+        if (response.ok) {
+            const data = await response.json();
+            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+                try {
+                    const parsed = JSON.parse(text);
+                    finalAnalysis = `${parsed.analysis}\n\n💡 İpucu: ${parsed.pro_tip}`;
+                } catch(e) {
+                    finalAnalysis = "AI analizi işlenirken hata oluştu.";
+                }
+            }
+        } else {
+            finalAnalysis = "AI servisine erişilemedi.";
+        }
+    } else {
+        finalAnalysis = "AI analizi için API anahtarı eksik.";
+    }
 
     // 4. Update Test Status
     await base44.entities.ABTest.update(ab_test_id, {

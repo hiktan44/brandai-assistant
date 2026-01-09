@@ -121,18 +121,46 @@ Deno.serve(async (req) => {
       `;
     }
 
-    // Call LLM
-    let response = await base44.integrations.Core.InvokeLLM({
-      prompt: prompt,
-      // We don't force JSON here because we want HTML content for the editor mainly, unless it's analysis
-    });
-
-    // Clean up potential markdown code blocks if the LLM wraps the output
-    if (typeof response === 'string') {
-       response = response.replace(/^```html\s*/i, '').replace(/```$/, '');
+    // Call Gemini 1.5 Flash
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+    if (!GEMINI_API_KEY) {
+      return Response.json({ error: 'GEMINI_API_KEY is not set' }, { status: 500 });
     }
 
-    return Response.json({ output: response });
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{ text: systemInstruction }]
+          },
+          contents: [{
+            parts: [{ text: prompt }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            // Default to text output since we want HTML/Text, not JSON structure here
+          }
+        })
+      }
+    );
+
+    if (!response.ok) {
+        const errorText = await response.text();
+        return Response.json({ error: `Gemini API error: ${errorText}` }, { status: 500 });
+    }
+
+    const data = await response.json();
+    let text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    // Clean up potential markdown code blocks if the LLM wraps the output
+    if (text) {
+       text = text.replace(/^```html\s*/i, '').replace(/```$/, '');
+    }
+
+    return Response.json({ output: text });
 
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
