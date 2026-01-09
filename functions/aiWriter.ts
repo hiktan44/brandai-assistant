@@ -111,10 +111,15 @@ Deno.serve(async (req) => {
     }
 
     // Call LLM
-    const response = await base44.integrations.Core.InvokeLLM({
+    let response = await base44.integrations.Core.InvokeLLM({
       prompt: prompt,
       // We don't force JSON here because we want HTML content for the editor mainly, unless it's analysis
     });
+
+    // Clean up potential markdown code blocks if the LLM wraps the output
+    if (typeof response === 'string') {
+       response = response.replace(/^```html\s*/i, '').replace(/```$/, '');
+    }
 
     return Response.json({ output: response });
 

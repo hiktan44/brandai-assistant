@@ -31,7 +31,8 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
-      return Response.json({ error: `Failed to fetch website: ${response.statusText}` }, { status: 500 });
+      // Return 422 Unprocessable Entity for website fetch errors (not server fault)
+      return Response.json({ error: `Failed to fetch website (Status: ${response.status}): ${response.statusText}` }, { status: 422 });
     }
 
     const html = await response.text();
