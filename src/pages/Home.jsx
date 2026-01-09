@@ -150,7 +150,7 @@ export default function Home() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
-                  className="flex-1 bg-transparent border-0 text-white placeholder:text-black/40 focus-visible:ring-0 focus-visible:ring-offset-0 text-lg px-4"
+                  className="flex-1 bg-transparent border-0 text-black placeholder:text-black/40 focus-visible:ring-0 focus-visible:ring-offset-0 text-lg px-4"
                 />
                 <Button
                   onClick={handleAnalyze}
@@ -223,7 +223,7 @@ export default function Home() {
             {/* Basic Plan */}
             <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col">
               <div className="mb-4">
-                <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">BASIC</span>
+                <span className="bg-white/60 text-black px-3 py-1 rounded-full text-xs font-medium">BASIC</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Ücretsiz</h3>
               <p className="text-black/50 text-sm mb-6">Yeni başlayanlar için</p>
@@ -330,7 +330,7 @@ export default function Home() {
             {/* Enterprise Plan */}
             <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col">
               <div className="mb-4">
-                <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">KURUMSAL</span>
+                <span className="bg-white/60 text-black px-3 py-1 rounded-full text-xs font-medium">KURUMSAL</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Özel</h3>
               <p className="text-black/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
@@ -354,7 +354,7 @@ export default function Home() {
                   Çoklu Kullanıcı
                 </li>
               </ul>
-              <Button variant="outline" className="w-full border-white/20 hover:bg-white/10 text-white rounded-xl">
+              <Button variant="outline" className="w-full border-white/20 hover:bg-white/60 text-black rounded-xl">
                 İletişime Geç
               </Button>
             </div>
