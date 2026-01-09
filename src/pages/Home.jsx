@@ -58,7 +58,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#926AA6]/20 rounded-full blur-3xl" />
@@ -70,24 +70,24 @@ export default function Home() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-black" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
           </div>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/60">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("ContentCalendar")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/60">
                 Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/60">
                 Galeri
               </Button>
             </Link>
@@ -103,9 +103,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 mb-8">
-              <Sparkles className="w-4 h-4 text-violet-400" />
-              <span className="text-sm text-white/80">Yapay Zeka Destekli Marka Yönetimi</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/60 backdrop-blur-sm border border-slate-900/10 mb-8">
+              <Sparkles className="w-4 h-4 text-orange-600" />
+              <span className="text-sm text-black/80">Yapay Zeka Destekli Marka Yönetimi</span>
             </div>
           </motion.div>
 
@@ -116,7 +116,7 @@ export default function Home() {
             className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
 
             Markanızın{" "}
-            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
               DNA'sını
             </span>
             <br />
@@ -127,7 +127,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed">
+            className="text-lg md:text-xl text-black/60 mb-12 max-w-2xl mx-auto leading-relaxed">
 
             Web sitenizi analiz ederek marka kimliğinizi çıkarın ve 
             saniyeler içinde sosyal medya içerikleri üretin.
@@ -141,9 +141,9 @@ export default function Home() {
             className="max-w-xl mx-auto">
 
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
-              <div className="relative flex items-center bg-gradient-to-r from-slate-900/80 to-indigo-900/80 backdrop-blur-xl rounded-2xl border border-white/10 p-2">
-                <Globe className="w-5 h-5 text-white/40 ml-4" />
+              <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-orange-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
+              <div className="relative flex items-center bg-yellow-100 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-2">
+                <Globe className="w-5 h-5 text-black/40 ml-4" />
                 <Input
                   type="url"
                   placeholder="Web sitenizin adresini girin..."
@@ -155,7 +155,7 @@ export default function Home() {
                 <Button
                   onClick={handleAnalyze}
                   disabled={!url}
-                  className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-6 h-12 font-medium">
+                  className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 text-black rounded-xl px-6 h-12 font-medium">
 
                   Analiz Et
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -174,9 +174,9 @@ export default function Home() {
             <span className="text-stone-950 text-lg capitalize opacity-100 bold">Desteklenen platformlar</span>
             <div className="flex items-center gap-4">
               <Instagram className="text-stone-950 lucide lucide-instagram w-5 h-5" />
-              <Facebook className="w-5 h-5 text-white/50" />
-              <Twitter className="w-5 h-5 text-white/50" />
-              <Linkedin className="w-5 h-5 text-white/50" />
+              <Facebook className="w-5 h-5 text-black/50" />
+              <Twitter className="w-5 h-5 text-black/50" />
+              <Linkedin className="w-5 h-5 text-black/50" />
             </div>
           </motion.div>
         </div>
@@ -221,12 +221,12 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Basic Plan */}
-            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col">
               <div className="mb-4">
-                <span className="bg-white/10 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">BASIC</span>
+                <span className="bg-white/60 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">BASIC</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Ücretsiz</h3>
-              <p className="text-white/50 text-sm mb-6">Yeni başlayanlar için</p>
+              <p className="text-black/50 text-sm mb-6">Yeni başlayanlar için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -253,12 +253,12 @@ export default function Home() {
             </div>
 
             {/* Lite Plan */}
-            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col relative overflow-hidden">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col relative overflow-hidden">
               <div className="mb-4">
                 <span className="bg-[#F4E87A]/30 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">LITE</span>
               </div>
-              <h3 className="text-2xl font-bold mb-2">₺299<span className="text-sm text-white/50 font-normal">/ay</span></h3>
-              <p className="text-white/50 text-sm mb-6">Büyüyen hesaplar için</p>
+              <h3 className="text-2xl font-bold mb-2">₺299<span className="text-sm text-black/50 font-normal">/ay</span></h3>
+              <p className="text-black/50 text-sm mb-6">Büyüyen hesaplar için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -282,22 +282,22 @@ export default function Home() {
               <Button
                 onClick={() => handleCheckout("lite")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl">
 
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-gradient-to-br from-violet-600/20 to-indigo-600/20 backdrop-blur-xl rounded-3xl border border-violet-500/30 p-8 flex flex-col relative">
-              <div className="absolute top-0 right-0 bg-gradient-to-l from-violet-500 to-indigo-600 text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
+            <div className="bg-gradient-to-br from-violet-600/20 to-orange-600/20 backdrop-blur-xl rounded-3xl border border-violet-500/30 p-8 flex flex-col relative">
+              <div className="absolute top-0 right-0 bg-gradient-to-l from-orange-500 to-orange-600 text-black text-[10px] px-3 py-1 rounded-bl-xl font-bold">
                 POPÜLER
               </div>
               <div className="mb-4">
                 <span className="bg-[#AFCB80]/30 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">PRO</span>
               </div>
-              <h3 className="text-2xl font-bold mb-2">₺599<span className="text-sm text-white/50 font-normal">/ay</span></h3>
-              <p className="text-white/50 text-sm mb-6">Profesyoneller için</p>
+              <h3 className="text-2xl font-bold mb-2">₺599<span className="text-sm text-black/50 font-normal">/ay</span></h3>
+              <p className="text-black/50 text-sm mb-6">Profesyoneller için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -321,19 +321,19 @@ export default function Home() {
               <Button
                 onClick={() => handleCheckout("pro")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl">
 
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
             {/* Enterprise Plan */}
-            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col">
               <div className="mb-4">
-                <span className="bg-white/10 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">KURUMSAL</span>
+                <span className="bg-white/60 text-stone-950 px-3 py-1 text-xs font-medium rounded-full">KURUMSAL</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Özel</h3>
-              <p className="text-white/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
+              <p className="text-black/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -368,9 +368,9 @@ export default function Home() {
 function FeatureCard({ icon, title, description }) {
   return (
     <div className="group relative">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
-      <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 hover:border-white/20 transition duration-300">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center text-violet-400 mb-4">
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-500/20 to-orange-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
+      <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-slate-900/10 hover:border-white/20 transition duration-300">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-500/20 flex items-center justify-center text-orange-600 mb-4">
           {icon}
         </div>
         <h3 className="text-lg font-semibold mb-2">{title}</h3>
