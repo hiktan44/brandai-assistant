@@ -53,10 +53,10 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl bg-slate-900 border-white/10 text-white max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl bg-[#2D4044] border-white/10 text-white max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-violet-400" />
+            <Sparkles className="w-5 h-5 text-[#926AA6]" />
             Gelişmiş Varyasyon Üretimi
           </DialogTitle>
         </DialogHeader>
@@ -90,7 +90,7 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
                   onClick={() => togglePlatform(platform.id)}
                   className={`p-3 rounded-lg border transition-all ${
                     selectedPlatforms.includes(platform.id)
-                      ? "bg-violet-500/20 border-violet-500"
+                      ? "bg-[#926AA6]/20 border-[#926AA6]"
                       : "bg-white/5 border-white/10 hover:border-white/20"
                   }`}
                 >
@@ -130,7 +130,7 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
                   onClick={() => setAbTestElement(option.id)}
                   className={`w-full p-3 rounded-lg border text-left transition-all ${
                     abTestElement === option.id
-                      ? "bg-indigo-500/20 border-indigo-500"
+                      ? "bg-[#7885b5]/20 border-[#7885b5]"
                       : "bg-white/5 border-white/10 hover:border-white/20"
                   }`}
                 >
@@ -155,22 +155,22 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
           </div>
 
           {/* Summary */}
-          <div className="bg-violet-500/10 border border-violet-500/20 rounded-lg p-4">
+          <div className="bg-[#926AA6]/10 border border-[#926AA6]/20 rounded-lg p-4">
             <p className="text-sm text-white/70">
-              <span className="font-semibold text-violet-400">{variationCount} adet</span> içerik üretilecek
+              <span className="font-semibold text-[#926AA6]">{variationCount} adet</span> içerik üretilecek
               {selectedPlatforms.length > 0 && (
                 <>
-                  {" "}• <span className="text-violet-400">{selectedPlatforms.length} platform</span>
+                  {" "}• <span className="text-[#926AA6]">{selectedPlatforms.length} platform</span>
                 </>
               )}
               {targetAudience && (
                 <>
-                  {" "}• <span className="text-violet-400">Özel hedef kitle</span>
+                  {" "}• <span className="text-[#926AA6]">Özel hedef kitle</span>
                 </>
               )}
               {abTestElement !== "none" && (
                 <>
-                  {" "}• <span className="text-violet-400">A/B testi aktif</span>
+                  {" "}• <span className="text-[#926AA6]">A/B testi aktif</span>
                 </>
               )}
             </p>
@@ -180,15 +180,14 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
           <div className="flex gap-3">
             <Button
               onClick={onClose}
-              variant="outline"
-              className="flex-1 border-white/20 text-white hover:bg-white/10"
+              className="flex-1 bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:opacity-90 text-white"
             >
               İptal
             </Button>
             <Button
               onClick={handleGenerate}
               disabled={selectedPlatforms.length === 0}
-              className="flex-1 bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700"
+              className="flex-1 bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:opacity-90"
             >
               <Sparkles className="w-4 h-4 mr-2" />
               Varyasyonları Üret
