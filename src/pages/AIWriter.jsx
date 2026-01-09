@@ -169,7 +169,7 @@ export default function AIWriter() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Editor Area */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+            <div className="bg-gradient-to-br from-[#2D4044]/70 to-[#2D4044]/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="w-full bg-black/20 p-1 mb-6">
                   <TabsTrigger value="blog_post" className="flex-1 data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
@@ -243,7 +243,7 @@ export default function AIWriter() {
           {/* Sidebar: AI Tools */}
           <div className="space-y-6">
             {/* Tone Analysis Card */}
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+            <div className="bg-gradient-to-br from-[#2D4044]/70 to-[#2D4044]/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold flex items-center gap-2">
                   <SearchCheck className="w-5 h-5 text-blue-400" />
@@ -280,7 +280,7 @@ export default function AIWriter() {
             </div>
 
             {/* Refine / Edit Card */}
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+            <div className="bg-gradient-to-br from-[#2D4044]/70 to-[#2D4044]/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
               <h3 className="font-semibold flex items-center gap-2 mb-4">
                 <Wand2 className="w-5 h-5 text-purple-400" />
                 AI ile Düzenle
@@ -341,7 +341,7 @@ export default function AIWriter() {
             </div>
 
             {selectedBrand && (
-              <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 opacity-60">
+              <div className="bg-gradient-to-br from-[#2D4044]/70 to-[#2D4044]/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6 opacity-60">
                  <h4 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-3">Aktif Marka DNA'sı</h4>
                  <div className="space-y-2 text-sm">
                     <p><span className="text-white/40">Ton:</span> {selectedBrand.tone}</p>
