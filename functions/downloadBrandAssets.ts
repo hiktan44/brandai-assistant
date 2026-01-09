@@ -88,7 +88,7 @@ Deno.serve(async (req) => {
     return Response.json({ 
       uploaded_urls: finalUploadedUrls,
       total_requested: urls.length,
-      total_uploaded: uploadedUrls.length
+      total_uploaded: finalUploadedUrls.length
     });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
