@@ -86,7 +86,7 @@ export default function CampaignDetail() {
 
     setGenerating(true);
 
-    const { count, platforms, targetAudience, abTestElement, customPrompt, visualStyle, referenceStrategy } = options;
+    const { count, platforms, targetAudience, abTestElement, customPrompt, visualStyle, referenceStrategy, customImage } = options;
     const selectedPlatforms = platforms.length > 0 ? platforms : ["instagram", "facebook", "linkedin", "twitter"];
 
     // Build dynamic prompt based on options
@@ -159,6 +159,8 @@ Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
                     campaign_topic: campaign.topic,
                     status: "draft",
                     version: contents.length + i + 1,
+                    visual_style: visualStyle,
+                    reference_image_url: referenceStrategy === "custom" ? customImage : null
                 });
             } catch (err) {
                 console.error(`Variation ${i+1} generation failed:`, err);

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,6 +19,8 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
   const [customPrompt, setCustomPrompt] = useState("");
   const [visualStyle, setVisualStyle] = useState("realistic");
   const [referenceStrategy, setReferenceStrategy] = useState("brand_images");
+  const [customImage, setCustomImage] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   const platforms = [
     { id: "instagram", name: "Instagram" },
@@ -59,9 +62,27 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
       abTestElement,
       customPrompt,
       visualStyle,
-      referenceStrategy
+      referenceStrategy,
+      customImage
     });
     onClose();
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    try {
+        setUploadingImage(true);
+        const result = await base44.integrations.Core.UploadFile({ file });
+        setCustomImage(result.file_url);
+        setReferenceStrategy("custom");
+    } catch (error) {
+        console.error("Upload failed", error);
+        alert("Görsel yüklenemedi");
+    } finally {
+        setUploadingImage(false);
+    }
   };
 
   return (
@@ -181,8 +202,40 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
                 className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-[#926AA6]"
               >
                 <option value="brand_images">Marka Görsellerini Kullan</option>
+                <option value="custom">Kendim Yükleyeceğim</option>
                 <option value="none">Referans Kullanma</option>
               </select>
+              
+              {referenceStrategy === "custom" && (
+                <div className="mt-2">
+                    {customImage ? (
+                        <div className="relative rounded-lg overflow-hidden h-20 bg-black/40 border border-white/10 flex items-center justify-center group">
+                            <img src={customImage} alt="Reference" className="h-full w-full object-contain" />
+                            <button 
+                                onClick={() => setCustomImage(null)}
+                                className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-xs"
+                            >
+                                Değiştir
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="border border-dashed border-white/20 rounded-lg p-3 text-center cursor-pointer hover:bg-white/5 transition-colors relative">
+                             <input 
+                                type="file" 
+                                accept="image/*"
+                                onChange={handleImageUpload}
+                                className="absolute inset-0 opacity-0 cursor-pointer"
+                                disabled={uploadingImage}
+                            />
+                            {uploadingImage ? (
+                                <div className="text-xs text-white/50">Yükleniyor...</div>
+                            ) : (
+                                <div className="text-xs text-white/50">Görsel Yükle</div>
+                            )}
+                        </div>
+                    )}
+                </div>
+              )}
             </div>
           </div>
 
