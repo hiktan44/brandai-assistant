@@ -443,9 +443,9 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
           return { ...prev, [contentId]: Math.min(current + increment, 90) };
         });
 
-        // Keep polling
-        setTimeout(checkStatus, 2000);
-      }
+        // Keep polling (slower polling for long video generation)
+        setTimeout(checkStatus, 5000);
+        }
     } catch (error) {
       console.error("Polling error:", error);
       // Retry on error (network glitch etc) but don't hang forever

@@ -21,8 +21,8 @@ Deno.serve(async (req) => {
     }
 
     // Check status of the request
-    // Using the requests endpoint for status
-    const response = await fetch(`https://queue.fal.run/fal-ai/fast-svd/requests/${prediction_id}`, {
+    // Using the requests endpoint for status (Kling Video)
+    const response = await fetch(`https://queue.fal.run/fal-ai/kling-video/v1/standard/image-to-video/requests/${prediction_id}`, {
       headers: {
         "Authorization": `Key ${FAL_KEY}`,
         "Content-Type": "application/json",

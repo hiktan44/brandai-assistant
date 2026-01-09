@@ -20,8 +20,9 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'FAL_KEY not configured' }, { status: 500 });
     }
 
-    // Using Fal.ai Fast SVD
-    const response = await fetch("https://queue.fal.run/fal-ai/fast-svd", {
+    // Using Fal.ai Kling Video (High Quality, Image + Prompt, Longer duration)
+    // Supports 5s or 10s. User asked for 8s, so we'll use 10s.
+    const response = await fetch("https://queue.fal.run/fal-ai/kling-video/v1/standard/image-to-video", {
       method: "POST",
       headers: {
         "Authorization": `Key ${FAL_KEY}`,
@@ -29,8 +30,9 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         image_url: image_url,
-        motion_bucket_id: 127,
-        cond_aug: 0.02
+        prompt: prompt, // Uses the prompt for guided generation
+        duration: "10",  // Generate 10 seconds video
+        aspect_ratio: "1:1" // Matches the square images usually
       }),
     });
 
