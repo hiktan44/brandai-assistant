@@ -10,8 +10,13 @@ import {
   Loader2, 
   Sparkles,
   Save,
-  RefreshCw
+  RefreshCw,
+  Sliders,
+  Wand2,
+  Image as ImageIcon
 } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { createPageUrl } from "@/utils";
 import SafeImage from "../components/SafeImage";
 
@@ -22,6 +27,20 @@ export default function ImageEditor() {
   const [editPrompt, setEditPrompt] = useState("");
   const [editing, setEditing] = useState(false);
   const [previewUrl, setPreviewUrl] = useState(null);
+  const [activeTab, setActiveTab] = useState("ai"); // ai, adjust
+  
+  // Adjustment States
+  const [brightness, setBrightness] = useState(100);
+  const [contrast, setContrast] = useState(100);
+  const [saturation, setSaturation] = useState(100);
+  const [grayscale, setGrayscale] = useState(0);
+  const [sepia, setSepia] = useState(0);
+  const [blur, setBlur] = useState(0);
+  const [saving, setSaving] = useState(false);
+
+  const filterStyle = {
+    filter: `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) grayscale(${grayscale}%) sepia(${sepia}%) blur(${blur}px)`
+  };
 
   const { data: content, refetch } = useQuery({
     queryKey: ["content", contentId],
@@ -88,18 +107,62 @@ JSON formatında döndür:
   };
 
   const saveEdit = async () => {
-    if (!previewUrl) return;
+    setSaving(true);
+    try {
+      let finalUrl = previewUrl;
 
-    await base44.entities.Content.update(contentId, {
-      image_url: previewUrl
-    });
+      // If we are in adjustment mode or have adjustments applied to the preview/original
+      // We need to bake them into a new image file
+      const sourceUrl = previewUrl || content?.image_url;
+      if (activeTab === "adjust" || (brightness !== 100 || contrast !== 100 || saturation !== 100 || grayscale !== 0 || sepia !== 0 || blur !== 0)) {
+        
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = sourceUrl;
+        });
 
-    window.history.back();
+        canvas.width = img.width;
+        canvas.height = img.height;
+
+        // Apply filters
+        ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) grayscale(${grayscale}%) sepia(${sepia}%) blur(${blur}px)`;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], `edited-${Date.now()}.png`, { type: 'image/png' });
+
+        const uploadResult = await base44.integrations.Core.UploadFile({ file });
+        finalUrl = uploadResult.file_url;
+      }
+
+      await base44.entities.Content.update(contentId, {
+        image_url: finalUrl
+      });
+
+      window.history.back();
+    } catch (error) {
+      console.error("Save failed:", error);
+      alert("Kaydetme başarısız oldu.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const resetEdit = () => {
     setPreviewUrl(null);
     setEditPrompt("");
+    setBrightness(100);
+    setContrast(100);
+    setSaturation(100);
+    setGrayscale(0);
+    setSepia(0);
+    setBlur(0);
   };
 
   return (
@@ -144,12 +207,21 @@ JSON formatında döndür:
           {/* Right - Preview */}
           <div>
             <label className="text-sm text-white/60 mb-3 block">Önizleme</label>
-            <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800">
-              {previewUrl ? (
-                <SafeImage src={previewUrl} className="w-full h-full object-cover" />
+            <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800 relative">
+              {previewUrl || content?.image_url ? (
+                <SafeImage 
+                  src={previewUrl || content.image_url} 
+                  className="w-full h-full object-cover transition-all duration-300"
+                  style={filterStyle} // Apply CSS filters here
+                />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-white/30">
-                  Düzenleme yapın
+                  Görsel yok
+                </div>
+              )}
+              {activeTab === "adjust" && (
+                <div className="absolute top-4 right-4 bg-black/60 backdrop-blur px-3 py-1 rounded-full text-xs text-white/80">
+                  Canlı Önizleme
                 </div>
               )}
             </div>
@@ -157,80 +229,154 @@ JSON formatında döndür:
         </div>
 
         {/* Edit Controls */}
-        <div className="mt-8 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 space-y-4">
-          <div>
-            <label className="text-sm text-white/60 mb-2 block">Ne değiştirmek istiyorsunuz?</label>
-            <div className="flex gap-3">
-              <Input
-                value={editPrompt}
-                onChange={(e) => setEditPrompt(e.target.value)}
-                placeholder='Örn: "Arka planı deniz manzarasına çevir" veya "Renkli gradient ekle"'
-                className="flex-1 bg-white/5 border-white/10 text-white placeholder:text-white/30 h-12"
-                onKeyDown={(e) => e.key === "Enter" && applyEdit()}
-              />
-              <Button
-                onClick={applyEdit}
-                disabled={!editPrompt || editing}
-                className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 px-6"
-              >
-                {editing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Uygulanıyor...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    Uygula
-                  </>
-                )}
-              </Button>
-            </div>
-          </div>
+        <div className="mt-8 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 mb-6 bg-white/5">
+              <TabsTrigger value="ai" className="data-[state=active]:bg-[#926AA6] data-[state=active]:text-white">
+                <Wand2 className="w-4 h-4 mr-2" />
+                AI Magic Edit
+              </TabsTrigger>
+              <TabsTrigger value="adjust" className="data-[state=active]:bg-[#926AA6] data-[state=active]:text-white">
+                <Sliders className="w-4 h-4 mr-2" />
+                Ayarlamalar
+              </TabsTrigger>
+            </TabsList>
 
-          {/* Quick Suggestions */}
-          <div>
-            <label className="text-xs text-white/40 mb-2 block">Hızlı Öneriler:</label>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "Arka planı bulanıklaştır",
-                "Daha parlak yap",
-                "Renkli gradient ekle",
-                "Minimalist yap",
-                "Profesyonel ofis ortamı",
-                "Doğa temalı yap"
-              ].map((suggestion) => (
-                <button
-                  key={suggestion}
-                  onClick={() => setEditPrompt(suggestion)}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white/60 hover:text-white transition-all"
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          </div>
+            <TabsContent value="ai" className="space-y-4">
+              <div>
+                <label className="text-sm text-white/60 mb-2 block">Ne değiştirmek istiyorsunuz?</label>
+                <div className="flex gap-3">
+                  <Input
+                    value={editPrompt}
+                    onChange={(e) => setEditPrompt(e.target.value)}
+                    placeholder='Örn: "Arka planı deniz manzarasına çevir" veya "Renkli gradient ekle"'
+                    className="flex-1 bg-white/5 border-white/10 text-white placeholder:text-white/30 h-12"
+                    onKeyDown={(e) => e.key === "Enter" && applyEdit()}
+                  />
+                  <Button
+                    onClick={applyEdit}
+                    disabled={!editPrompt || editing}
+                    className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:opacity-90 h-12 px-6"
+                  >
+                    {editing ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Uygulanıyor...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4 mr-2" />
+                        Uygula
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
 
-          {/* Action Buttons */}
-          {previewUrl && (
-            <div className="flex gap-3 pt-4 border-t border-white/10">
-              <Button
-                onClick={resetEdit}
-                variant="outline"
-                className="flex-1 border-white/20 text-white hover:bg-white/10 h-12"
-              >
-                <RefreshCw className="w-4 h-4 mr-2" />
-                Sıfırla
-              </Button>
-              <Button
-                onClick={saveEdit}
-                className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 h-12"
-              >
-                <Save className="w-4 h-4 mr-2" />
-                Kaydet
-              </Button>
-            </div>
-          )}
+              {/* Quick Suggestions */}
+              <div>
+                <label className="text-xs text-white/40 mb-2 block">Hızlı Öneriler:</label>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Arka planı bulanıklaştır",
+                    "Daha parlak yap",
+                    "Renkli gradient ekle",
+                    "Minimalist yap",
+                    "Profesyonel ofis ortamı",
+                    "Doğa temalı yap"
+                  ].map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      onClick={() => setEditPrompt(suggestion)}
+                      className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-white/60 hover:text-white transition-all"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="adjust" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Parlaklık</label>
+                      <span className="text-xs text-white/40">{brightness}%</span>
+                    </div>
+                    <Slider value={[brightness]} max={200} step={1} onValueChange={(v) => setBrightness(v[0])} />
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Kontrast</label>
+                      <span className="text-xs text-white/40">{contrast}%</span>
+                    </div>
+                    <Slider value={[contrast]} max={200} step={1} onValueChange={(v) => setContrast(v[0])} />
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Doygunluk</label>
+                      <span className="text-xs text-white/40">{saturation}%</span>
+                    </div>
+                    <Slider value={[saturation]} max={200} step={1} onValueChange={(v) => setSaturation(v[0])} />
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Siyah & Beyaz</label>
+                      <span className="text-xs text-white/40">{grayscale}%</span>
+                    </div>
+                    <Slider value={[grayscale]} max={100} step={1} onValueChange={(v) => setGrayscale(v[0])} />
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Sepya</label>
+                      <span className="text-xs text-white/40">{sepia}%</span>
+                    </div>
+                    <Slider value={[sepia]} max={100} step={1} onValueChange={(v) => setSepia(v[0])} />
+                  </div>
+                  <div>
+                    <div className="flex justify-between mb-2">
+                      <label className="text-sm text-white/70">Bulanıklık</label>
+                      <span className="text-xs text-white/40">{blur}px</span>
+                    </div>
+                    <Slider value={[blur]} max={20} step={0.5} onValueChange={(v) => setBlur(v[0])} />
+                  </div>
+                </div>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          {/* Common Actions */}
+          <div className="flex gap-3 pt-6 border-t border-white/10 mt-6">
+            <Button
+              onClick={resetEdit}
+              variant="outline"
+              className="flex-1 border-white/20 text-white hover:bg-white/10 h-12"
+            >
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Sıfırla
+            </Button>
+            <Button
+              onClick={saveEdit}
+              disabled={saving}
+              className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 h-12"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Kaydediliyor...
+                </>
+              ) : (
+                <>
+                  <Save className="w-4 h-4 mr-2" />
+                  Kaydet
+                </>
+              )}
+            </Button>
+          </div>
         </div>
       </div>
     </div>
