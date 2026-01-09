@@ -37,6 +37,8 @@ import {
   Radar,
   Legend
 } from "recharts";
+import { jsPDF } from "jspdf";
+import { Download } from "lucide-react";
 
 export default function PerformanceAnalytics({ contents, brand, campaign, onUpdateMetrics }) {
   const [editingMetrics, setEditingMetrics] = useState(null);
@@ -239,6 +241,82 @@ TÜM METİNLER TÜRKÇE OLMALIDIR.`,
     setAnalyzing(false);
   };
 
+  const downloadReport = () => {
+    const doc = new jsPDF();
+    const totalMetrics = calculateTotalMetrics();
+    const best = getBestPerformer();
+
+    // Title
+    doc.setFontSize(20);
+    doc.text(`${brand?.brand_name || 'Marka'} - Performans Raporu`, 20, 20);
+    
+    doc.setFontSize(12);
+    doc.text(`Kampanya: ${campaign?.name || '-'}`, 20, 30);
+    doc.text(`Tarih: ${new Date().toLocaleDateString('tr-TR')}`, 20, 38);
+
+    // Metrics Overview
+    doc.setFontSize(16);
+    doc.text("Genel Bakış", 20, 50);
+    
+    doc.setFontSize(12);
+    doc.text(`Toplam Beğeni: ${totalMetrics.likes}`, 20, 60);
+    doc.text(`Toplam Yorum: ${totalMetrics.comments}`, 20, 68);
+    doc.text(`Toplam Paylaşım: ${totalMetrics.shares}`, 20, 76);
+    doc.text(`Toplam Erişim: ${totalMetrics.reach}`, 20, 84);
+    doc.text(`Ortalama Etkileşim Oranı: ${publishedContents.length > 0 ? (publishedContents.reduce((acc, c) => acc + (c.metrics?.engagement_rate || 0), 0) / publishedContents.length).toFixed(2) : 0}%`, 20, 92);
+
+    // Best Performer
+    if (best) {
+      doc.setFontSize(16);
+      doc.text("En İyi İçerik", 20, 110);
+      doc.setFontSize(12);
+      doc.text(`Versiyon: V${best.version} (${best.platform})`, 20, 120);
+      doc.text(`Etkileşim Oranı: %${best.metrics?.engagement_rate}`, 20, 128);
+      doc.text(`Caption: ${best.caption?.substring(0, 50)}...`, 20, 136);
+    }
+
+    // AI Analysis
+    if (analysis) {
+      doc.addPage();
+      doc.setFontSize(16);
+      doc.text("AI Analiz & İçgörüler", 20, 20);
+      
+      let y = 35;
+
+      if (analysis.key_insights?.length > 0) {
+        doc.setFontSize(14);
+        doc.text("Temel İçgörüler:", 20, y);
+        y += 10;
+        doc.setFontSize(10);
+        analysis.key_insights.forEach(insight => {
+          const lines = doc.splitTextToSize(`- ${insight}`, 170);
+          doc.text(lines, 20, y);
+          y += (lines.length * 5) + 2;
+        });
+        y += 10;
+      }
+
+      if (analysis.recommendations?.length > 0) {
+        doc.setFontSize(14);
+        doc.text("Öneriler:", 20, y);
+        y += 10;
+        doc.setFontSize(10);
+        analysis.recommendations.forEach(rec => {
+          const title = `[${rec.priority?.toUpperCase()}] ${rec.title}`;
+          doc.text(title, 20, y);
+          y += 5;
+          const descLines = doc.splitTextToSize(rec.description, 170);
+          doc.setTextColor(100);
+          doc.text(descLines, 20, y);
+          doc.setTextColor(0);
+          y += (descLines.length * 5) + 5;
+        });
+      }
+    }
+
+    doc.save(`${campaign?.name?.replace(/\s+/g, '_')}_Rapor.pdf`);
+  };
+
   const totalMetrics = calculateTotalMetrics();
   const bestPerformer = getBestPerformer();
 
@@ -255,25 +333,37 @@ TÜM METİNLER TÜRKÇE OLMALIDIR.`,
             <p className="text-white/40 text-sm">{publishedContents.length} yayınlanmış içerik</p>
           </div>
         </div>
-        {publishedContents.length > 0 && (
-          <Button
-            onClick={runAIAnalysis}
-            disabled={analyzing}
-            className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700"
-          >
-            {analyzing ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Analiz Ediliyor...
-              </>
-            ) : (
-              <>
-                <Sparkles className="w-4 h-4 mr-2" />
-                AI Analizi Yap
-              </>
-            )}
-          </Button>
-        )}
+        <div className="flex gap-2">
+          {publishedContents.length > 0 && (
+            <>
+              <Button
+                variant="outline"
+                onClick={downloadReport}
+                className="border-white/20 hover:bg-white/10"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Rapor İndir
+              </Button>
+              <Button
+                onClick={runAIAnalysis}
+                disabled={analyzing}
+                className="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700"
+              >
+                {analyzing ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Analiz Ediliyor...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    AI Analizi Yap
+                  </>
+                )}
+              </Button>
+            </>
+          )}
+        </div>
       </div>
 
       {/* No Data State */}

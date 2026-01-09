@@ -13,7 +13,11 @@ import {
   ArrowRight,
   Trash2,
   FolderOpen,
-  Edit
+  Edit,
+  TrendingUp,
+  BarChart3,
+  Users,
+  Target
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import {
@@ -40,10 +44,30 @@ export default function Campaigns() {
     queryFn: () => base44.entities.Campaign.list("-created_date"),
   });
 
+  // Fetch metrics/contents for global dashboard
+  const { data: allContents = [] } = useQuery({
+    queryKey: ["all-contents"],
+    queryFn: () => base44.entities.Content.list("-created_date", 100), // Last 100 contents for stats
+  });
+
   const { data: user } = useQuery({
     queryKey: ["user"],
     queryFn: () => base44.auth.me(),
   });
+
+  // Calculate Global Stats
+  const globalStats = React.useMemo(() => {
+    return allContents.reduce((acc, content) => {
+      const m = content.metrics || {};
+      return {
+        totalLikes: acc.totalLikes + (m.likes || 0),
+        totalReach: acc.totalReach + (m.reach || 0),
+        totalEngagement: acc.totalEngagement + ((m.likes||0) + (m.comments||0) + (m.shares||0) + (m.saves||0))
+      };
+    }, { totalLikes: 0, totalReach: 0, totalEngagement: 0 });
+  }, [allContents]);
+
+  const activeCampaignsCount = campaigns.filter(c => c.status === 'active').length;
 
   const getBrandName = (brandId) => {
     const brand = brands.find(b => b.id === brandId);
@@ -133,6 +157,54 @@ export default function Campaigns() {
 
       <main className="relative z-10 px-6 py-12">
         <div className="max-w-6xl mx-auto">
+          
+          {/* Global Stats Dashboard */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-blue-500/20 rounded-lg">
+                  <FolderOpen className="w-5 h-5 text-blue-400" />
+                </div>
+                <span className="text-white/60 text-sm">Aktif Kampanya</span>
+              </div>
+              <p className="text-2xl font-bold">{activeCampaignsCount}</p>
+            </div>
+            
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-pink-500/20 rounded-lg">
+                  <Users className="w-5 h-5 text-pink-400" />
+                </div>
+                <span className="text-white/60 text-sm">Toplam Erişim</span>
+              </div>
+              <p className="text-2xl font-bold">{globalStats.totalReach.toLocaleString()}</p>
+            </div>
+
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-amber-500/20 rounded-lg">
+                  <Target className="w-5 h-5 text-amber-400" />
+                </div>
+                <span className="text-white/60 text-sm">Toplam Etkileşim</span>
+              </div>
+              <p className="text-2xl font-bold">{globalStats.totalEngagement.toLocaleString()}</p>
+            </div>
+
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-emerald-500/20 rounded-lg">
+                  <TrendingUp className="w-5 h-5 text-emerald-400" />
+                </div>
+                <span className="text-white/60 text-sm">Ortalama Beğeni</span>
+              </div>
+              <p className="text-2xl font-bold">
+                {allContents.length > 0 
+                  ? Math.round(globalStats.totalLikes / allContents.length) 
+                  : 0}
+              </p>
+            </div>
+          </div>
+
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">Kampanyalarım</h1>
