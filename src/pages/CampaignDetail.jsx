@@ -45,6 +45,7 @@ export default function CampaignDetail() {
   const [showABTestDialog, setShowABTestDialog] = useState(false);
   const [showAutoScheduleDialog, setShowAutoScheduleDialog] = useState(false);
   const [imageGeneratingState, setImageGeneratingState] = useState({});
+  const [generationProgress, setGenerationProgress] = useState({});
 
   const { data: campaign, isLoading: campaignLoading } = useQuery({
     queryKey: ["campaign", campaignId],
@@ -373,66 +374,84 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
   };
 
   const animateContent = async (content) => {
-    if (!content.image_url) return;
+  if (!content.image_url) return;
 
-    try {
-      // Set loading state for this content
-      setImageGeneratingState(prev => ({ ...prev, [content.id]: "animating" }));
+  try {
+    // Set loading state for this content
+    setImageGeneratingState(prev => ({ ...prev, [content.id]: "animating" }));
+    setGenerationProgress(prev => ({ ...prev, [content.id]: 5 })); // Start at 5%
 
-      const response = await base44.functions.invoke('generateAnimation', {
-        image_url: content.image_url,
-        prompt: `Animate this ${content.platform} post for ${brand?.brand_name}. ${content.caption}. Smooth, professional animation.`
-      });
+    const response = await base44.functions.invoke('generateAnimation', {
+      image_url: content.image_url,
+      prompt: `Animate this ${content.platform} post for ${brand?.brand_name}. ${content.caption}. Smooth, professional animation.`
+    });
 
-      if (response.data?.error) {
-        alert(`Hata: ${response.data.error}`);
-        return;
-      }
-
-      alert('Video üretimi başlatıldı! İşlem 2-3 dakika sürebilir. Lütfen bekleyin.');
-      
-      // Poll for completion (simple version)
-      if (response.data?.prediction_id) {
-         pollAnimationStatus(response.data.prediction_id, content.id);
-      }
-
-    } catch (error) {
-      console.error("Animation error:", error);
-      alert("Video üretimi başlatılamadı.");
-    } finally {
+    if (response.data?.error) {
+      alert(`Hata: ${response.data.error}`);
       setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
+      return;
     }
+
+    // Poll for completion
+    if (response.data?.prediction_id) {
+       pollAnimationStatus(response.data.prediction_id, content.id);
+    } else {
+       setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
+    }
+
+  } catch (error) {
+    console.error("Animation error:", error);
+    alert("Video üretimi başlatılamadı.");
+    setImageGeneratingState(prev => ({ ...prev, [content.id]: false }));
+  }
   };
 
   const pollAnimationStatus = async (predictionId, contentId) => {
-    const checkStatus = async () => {
-      try {
-        const response = await base44.functions.invoke('checkAnimationStatus', { prediction_id: predictionId });
-        const status = response.data?.status;
-        
-        if (status === 'succeeded') {
-          const videoUrl = response.data.output;
-          // Save video URL to content (assuming we have a field or just alerting for now)
-          // We can update the content entity with the video url
-          await base44.entities.Content.update(contentId, {
-            video_url: videoUrl,
-            content_type: 'video'
+  const checkStatus = async () => {
+    try {
+      const response = await base44.functions.invoke('checkAnimationStatus', { prediction_id: predictionId });
+      const status = response.data?.status;
+
+      if (status === 'succeeded') {
+        setGenerationProgress(prev => ({ ...prev, [contentId]: 100 }));
+
+        const videoUrl = response.data.output;
+        await base44.entities.Content.update(contentId, {
+          video_url: videoUrl,
+          content_type: 'video'
+        });
+
+        refetchContents();
+        // Clear state after a moment
+        setTimeout(() => {
+          setImageGeneratingState(prev => ({ ...prev, [contentId]: false }));
+          setGenerationProgress(prev => {
+            const newState = { ...prev };
+            delete newState[contentId];
+            return newState;
           });
-          
-          alert(`Video üretimi tamamlandı!`);
-          refetchContents();
-        } else if (status === 'failed' || status === 'canceled') {
-          alert('Video üretimi başarısız oldu.');
-        } else {
-          // Keep polling
-          setTimeout(checkStatus, 3000);
-        }
-      } catch (error) {
-        console.error("Polling error:", error);
+        }, 1000);
+
+      } else if (status === 'failed' || status === 'canceled') {
+        alert('Video üretimi başarısız oldu.');
+        setImageGeneratingState(prev => ({ ...prev, [contentId]: false }));
+      } else {
+        // Update progress simulation (slowly increment up to 90%)
+        setGenerationProgress(prev => {
+          const current = prev[contentId] || 0;
+          const increment = Math.max(1, (90 - current) / 10); // Slow down as it gets closer to 90
+          return { ...prev, [contentId]: Math.min(current + increment, 90) };
+        });
+
+        // Keep polling
+        setTimeout(checkStatus, 2000);
       }
-    };
-    
-    checkStatus();
+    } catch (error) {
+      console.error("Polling error:", error);
+    }
+  };
+
+  checkStatus();
   };
 
   const downloadImage = async (url, filename) => {
@@ -606,6 +625,20 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                            poster={content.image_url}
                         />
                      </div>
+                  )}
+
+                  {/* Progress Bar Overlay */}
+                  {imageGeneratingState[content.id] === "animating" && (
+                    <div className="absolute inset-0 bg-black/60 z-20 flex flex-col items-center justify-center p-6 backdrop-blur-sm">
+                      <Loader2 className="w-8 h-8 text-green-400 animate-spin mb-3" />
+                      <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-green-500 transition-all duration-300 ease-out"
+                          style={{ width: `${generationProgress[content.id] || 0}%` }}
+                        />
+                      </div>
+                      <p className="text-white/80 text-xs mt-2 font-medium">Video hazırlanıyor... %{Math.round(generationProgress[content.id] || 0)}</p>
+                    </div>
                   )}
 
                   {/* Content Info */}
