@@ -504,8 +504,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   }}
                   disabled={downloadingAll || brandImages.length === 0}
                   size="sm"
-                  variant="outline"
-                  className="border-white/20 text-white hover:bg-white/10"
+                  className="bg-[#a3e635] text-black hover:bg-[#92d629] border-none"
                 >
                   {downloadingAll ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
