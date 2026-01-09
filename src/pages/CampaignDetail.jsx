@@ -23,7 +23,6 @@ FlaskConical,
 CalendarClock
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SafeImage from "../components/SafeImage";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import CreateABTestDialog from "../components/ab-testing/CreateABTestDialog";
@@ -47,7 +46,6 @@ export default function CampaignDetail() {
   const [showABTestDialog, setShowABTestDialog] = useState(false);
   const [showAutoScheduleDialog, setShowAutoScheduleDialog] = useState(false);
   const [showReportDialog, setShowReportDialog] = useState(false);
-  const [zoomedImage, setZoomedImage] = useState(null);
   const [imageGeneratingState, setImageGeneratingState] = useState({});
   const [generationProgress, setGenerationProgress] = useState({});
 
@@ -88,7 +86,7 @@ export default function CampaignDetail() {
 
     setGenerating(true);
 
-    const { count, platforms, targetAudience, abTestElement, customPrompt, visualStyle, referenceStrategy, customImage } = options;
+    const { count, platforms, targetAudience, abTestElement, customPrompt } = options;
     const selectedPlatforms = platforms.length > 0 ? platforms : ["instagram", "facebook", "linkedin", "twitter"];
 
     // Build dynamic prompt based on options
@@ -103,21 +101,11 @@ export default function CampaignDetail() {
       abTestInstructions = "Her varyasyonu FARKLI HEDEF KİTLE için optimize et";
     }
 
-    // Generate in parallel batches of 5 to avoid overwhelming the system
-    const batchSize = 5;
-    const batches = [];
-    for (let i = 0; i < count; i += batchSize) {
-        batches.push(Array.from({ length: Math.min(batchSize, count - i) }, (_, index) => i + index));
-    }
-
-    let successCount = 0;
-    for (const batch of batches) {
-        await Promise.all(batch.map(async (i) => {
-            const platform = selectedPlatforms[i % selectedPlatforms.length];
-            
-            try {
-                const response = await base44.functions.invoke('generateContentGemini', {
-                    prompt: `${platform} için sosyal medya içeriği oluştur.
+    for (let i = 0; i < count; i++) {
+      const platform = selectedPlatforms[i % selectedPlatforms.length];
+      
+      const response = await base44.functions.invoke('generateContentGemini', {
+        prompt: `${platform} için sosyal medya içeriği oluştur.
 
 Marka: ${brand.brand_name}
 Kampanya: ${campaign.name}
@@ -125,7 +113,6 @@ Konu: ${campaign.topic}
 Marka Tonu: ${brand.tone}
 Marka Renkleri: ${brand.colors?.join(", ")}
 ${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
-İstenen Görsel Stili: ${visualStyle || 'Gerçekçi'} (image_prompt bu stile uygun olmalı)
 
 Varyasyon #${i + 1}/${count}
 ${abTestInstructions}
@@ -145,38 +132,27 @@ image_prompt alanına MUTLAKA "Split screen comparison" ile başlayan detaylı b
 - Sağ taraf (After): Sonucu net göster (örn: "perfect white straight veneers", "clear glowing skin", "pristine clean rug").
 - Örnek: "Split screen comparison. Left side: Close up of mouth with crooked yellow stained teeth, realistic dental photography. Right side: Same mouth with perfect hollywood smile, bright white straight teeth, veneers, high quality."
 
-Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.
-EĞER GÖRSEL İÇİNDE METİN/YAZI GÖRÜNECEKSE (tabela, etiket, ekran vb.): Bu yazının KESİNLİKLE TÜRKÇE olmasını prompt içinde belirt (örn: a sign that says "Merhaba").`
-                });
-                
-                if (response.data.error) throw new Error(response.data.error);
-                const result = response.data;
+Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
+      });
+      
+      if (response.data.error) throw new Error(response.data.error);
+      const result = response.data;
 
-                await base44.entities.Content.create({
-                    brand_id: brand.id,
-                    campaign_id: campaignId,
-                    platform: platform,
-                    content_type: "post",
-                    caption: result.caption,
-                    hashtags: result.hashtags,
-                    image_prompt: result.image_prompt,
-                    campaign_topic: campaign.topic,
-                    status: "draft",
-                    version: contents.length + i + 1,
-                    visual_style: visualStyle,
-                    reference_image_url: referenceStrategy === "custom" ? customImage : null
-                });
-                successCount++;
-            } catch (err) {
-                console.error(`Variation ${i+1} generation failed:`, err);
-            }
-        }));
+      await base44.entities.Content.create({
+        brand_id: brand.id,
+        campaign_id: campaignId,
+        platform: platform,
+        content_type: "post",
+        caption: result.caption,
+        hashtags: result.hashtags,
+        image_prompt: result.image_prompt,
+        campaign_topic: campaign.topic,
+        status: "draft",
+        version: contents.length + i + 1,
+      });
     }
 
     setGenerating(false);
-    if (successCount === 0) {
-        alert("Varyasyon üretimi sırasında bir hata oluştu. Lütfen tekrar deneyin.");
-    }
     refetchContents();
   };
 
@@ -351,30 +327,21 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       // Set initial loading state
       setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
-      // Use stored visual style or fallback
-      const extractedStyle = content.visual_style || brand?.visual_style || "Professional photography";
-
-      // Construct prompt
+      // Construct prompt - if it's already English (likely from new generation), keep it cleaner.
+      // Append minimal brand guidelines to not mess up specific scene descriptions like "bad teeth"
       const prompt = `${content.image_prompt} 
       
-      Style: ${extractedStyle}. 
+      Style: ${brand?.visual_style || "Professional photography"}. 
       Brand Colors to incorporate subtly: ${brand?.colors?.join(", ") || ""}. 
       Platform: ${content.platform}. 
-      High quality, 4k.`;
+      High quality, 4k, realistic.`;
 
-      // Determine existing images
-      let existingImages = [];
-      
-      if (content.reference_image_url) {
-          // If a specific custom reference image was set for this content
-          existingImages = [content.reference_image_url];
-      } else {
-          // Default: Use brand logo + brand images
-          existingImages = [
-            ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-            ...(brand?.brand_images?.slice(0, 2) || []) 
-          ].filter(Boolean); 
-      } 
+      // Use brand logo and reduced number of images to prevent timeout
+      // Reduced to max 1 additional image besides logo to ensure faster processing
+      const existingImages = [
+        ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
+        ...(brand?.brand_images?.slice(0, 1) || []) 
+      ].filter(Boolean); 
 
       let result = null;
 
@@ -672,11 +639,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                   {/* Image */}
                   <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
                     {content.image_url ? (
-                      <SafeImage 
-                        src={content.image_url} 
-                        className="w-full h-full object-cover cursor-zoom-in hover:opacity-90 transition-opacity" 
-                        onClick={() => setZoomedImage(content.image_url)}
-                      />
+                      <SafeImage src={content.image_url} className="w-full h-full object-cover" />
                     ) : (
                       <Button
                         onClick={() => generateImageForContent(content)}
@@ -897,18 +860,6 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
         brand={brand}
         contents={contents}
       />
-
-      <Dialog open={!!zoomedImage} onOpenChange={() => setZoomedImage(null)}>
-        <DialogContent className="max-w-5xl bg-transparent border-none shadow-none p-0 flex items-center justify-center focus:outline-none">
-          {zoomedImage && (
-            <img 
-              src={zoomedImage} 
-              alt="Zoomed" 
-              className="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" 
-            />
-          )}
-        </DialogContent>
-      </Dialog>
       </div>
       );
       }

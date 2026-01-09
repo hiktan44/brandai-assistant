@@ -70,7 +70,7 @@ export default function Home() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#926AA6] to-[#7885b5] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
@@ -104,7 +104,7 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 mb-8">
-              <Sparkles className="w-4 h-4 text-[#926AA6]" />
+              <Sparkles className="w-4 h-4 text-violet-400" />
               <span className="text-sm text-white/80">Yapay Zeka Destekli Marka Yönetimi</span>
             </div>
           </motion.div>
@@ -116,7 +116,7 @@ export default function Home() {
             className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
           >
             Markanızın{" "}
-            <span className="bg-gradient-to-r from-[#926AA6] via-[#7885b5] to-[#bdc0d4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">
               DNA'sını
             </span>
             <br />
@@ -155,7 +155,7 @@ export default function Home() {
                 <Button
                   onClick={handleAnalyze}
                   disabled={!url}
-                  className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-6 h-12 font-medium"
+                  className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-6 h-12 font-medium"
                 >
                   Analiz Et
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -282,15 +282,15 @@ export default function Home() {
               <Button 
                 onClick={() => handleCheckout("lite")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-[#926AA6] to-[#7885b5] rounded-xl"
+                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
               >
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-gradient-to-br from-violet-600/20 to-indigo-600/20 backdrop-blur-xl rounded-3xl border border-[#926AA6]/30 p-8 flex flex-col relative">
-              <div className="absolute top-0 right-0 bg-gradient-to-l from-[#926AA6] to-[#7885b5] text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
+            <div className="bg-gradient-to-br from-violet-600/20 to-indigo-600/20 backdrop-blur-xl rounded-3xl border border-violet-500/30 p-8 flex flex-col relative">
+              <div className="absolute top-0 right-0 bg-gradient-to-l from-violet-500 to-indigo-600 text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
                 POPÜLER
               </div>
               <div className="mb-4">
@@ -321,7 +321,7 @@ export default function Home() {
               <Button 
                 onClick={() => handleCheckout("pro")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-[#926AA6] to-[#7885b5] rounded-xl"
+                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
               >
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
@@ -370,7 +370,7 @@ function FeatureCard({ icon, title, description }) {
     <div className="group relative">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
       <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 hover:border-white/20 transition duration-300">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center text-[#926AA6] mb-4">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center text-violet-400 mb-4">
           {icon}
         </div>
         <h3 className="text-lg font-semibold mb-2">{title}</h3>

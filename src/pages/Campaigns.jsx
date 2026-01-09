@@ -125,7 +125,7 @@ export default function Campaigns() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to={createPageUrl("Home")} className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#926AA6] to-[#7885b5] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
@@ -162,8 +162,8 @@ export default function Campaigns() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
             <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-[#00676a]/20 rounded-lg">
-                  <FolderOpen className="w-5 h-5 text-[#00676a]" />
+                <div className="p-2 bg-blue-500/20 rounded-lg">
+                  <FolderOpen className="w-5 h-5 text-blue-400" />
                 </div>
                 <span className="text-white/60 text-sm">Aktif Kampanya</span>
               </div>
@@ -212,7 +212,7 @@ export default function Campaigns() {
             </div>
             <Button 
               onClick={() => setShowCreateDialog(true)}
-              className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 rounded-xl"
+              className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" />
               Yeni Kampanya
@@ -221,7 +221,7 @@ export default function Campaigns() {
 
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-[#926AA6]" />
+              <Loader2 className="w-8 h-8 animate-spin text-violet-400" />
             </div>
           ) : campaigns.length === 0 ? (
             <div className="text-center py-20">
@@ -232,7 +232,7 @@ export default function Campaigns() {
               <p className="text-white/50 mb-6">İlk kampanyanızı oluşturarak başlayın</p>
               <Button 
                 onClick={() => setShowCreateDialog(true)}
-                className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] rounded-xl"
+                className="bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Kampanya Oluştur
@@ -249,7 +249,7 @@ export default function Campaigns() {
                 >
                   <Link to={createPageUrl("CampaignDetail") + `?id=${campaign.id}`}>
                     <div className="group relative">
-                      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#926AA6]/30 to-[#7885b5]/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
+                      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/30 to-indigo-500/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
                       <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-white/20 p-6 transition-all duration-300">
                         <div className="flex gap-1 mb-4">
                           {getBrandColors(campaign.brand_id)?.slice(0, 5).map((color, i) => (
@@ -270,8 +270,8 @@ export default function Campaigns() {
 
                         <div className="flex items-center justify-between pt-4 border-t border-white/10">
                           <span className={`text-xs px-2 py-1 rounded-full ${
-                            campaign.status === 'active' ? 'bg-[#dcc95d]/20 text-[#dcc95d]' :
-                            campaign.status === 'completed' ? 'bg-[#00676a]/20 text-[#00676a]' :
+                            campaign.status === 'active' ? 'bg-green-500/20 text-green-400' :
+                            campaign.status === 'completed' ? 'bg-blue-500/20 text-blue-400' :
                             'bg-yellow-500/20 text-yellow-400'
                           }`}>
                             {campaign.status === 'active' ? 'Aktif' : 
@@ -286,7 +286,7 @@ export default function Campaigns() {
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
-                            <ArrowRight className="w-4 h-4 text-[#926AA6] group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight className="w-4 h-4 text-violet-400 group-hover:translate-x-1 transition-transform" />
                           </div>
                         </div>
                       </div>
@@ -346,7 +346,7 @@ export default function Campaigns() {
             <Button
               onClick={createCampaign}
               disabled={!selectedBrand || !campaignName}
-              className="w-full bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
+              className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
             >
               Kampanya Oluştur
             </Button>
