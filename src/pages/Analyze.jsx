@@ -32,107 +32,127 @@ export default function Analyze() {
     setStage(0);
     setError(null);
 
+    // Simulate progress but slower
     const stageInterval = setInterval(() => {
-      setStage((prev) => Math.min(prev + 1, 4));
+      setStage((prev) => Math.min(prev + 1, 3)); // Stop at 3 until we really finish scraping
     }, 2000);
 
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt: `Bu web sitesi URL'sini detaylı analiz et ve kapsamlı marka DNA bilgilerini çıkar: ${websiteUrl}
+    try {
+      // Step 1: Scrape Website (HTML & Images)
+      const scrapeResponse = await base44.functions.invoke('scrapeWebsite', { url: websiteUrl });
+      
+      if (scrapeResponse.data.error) throw new Error(scrapeResponse.data.error);
+      const scrapedData = scrapeResponse.data;
 
-    Web sitesini ziyaret ederek GERÇEK renkleri, tarzı, logoyu ve görselleri analiz et. 
-    ÖZELLİKLE GÖRSELLERİ BULMAYA ODAKLAN. HTML yapısını incele ve <img> etiketlerini, 'og:image' meta etiketlerini bul.
+      setStage(4); // "Marka DNA'sı oluşturuluyor..."
 
-    JSON formatında döndür:
-
-    - brand_name: Şirket/marka adı (web sitesinden al)
-    - logo_url: Web sitesindeki logo resim URL'si (GERÇEK URL, tam path). Genellikle header'da bulunur.
-    - brand_images: Web sitesindeki en iyi 25-30 adet ürün/marka/içerik görseli URL'leri (array, GERÇEK URL'ler). 
-      - Ürün görsellerini, bannerları, slider görsellerini al. 
-      - Küçük ikonları veya spacer gifleri ALMA. 
-      - .jpg, .png, .webp uzantılı dosyaları tercih et.
-    - colors: Web sitesindeki GERÇEK renkler - 6-8 hex renk kodu dizisi (en çok kullanılan renkler, sırayla)
-    - primary_color: Web sitesinin ANA rengi (en baskın renk)
-- secondary_color: İkincil renk (ikinci en çok kullanılan)
-- tone: Marka tonu - "Profesyonel", "Samimi", "Enerjik", "Lüks", "Minimal", "Eğlenceli" (TÜRKÇE)
-- industry: Sektör/endüstri (Türkçe, detaylı)
-- tagline: Markanın sloganı veya uygun bir slogan (Türkçe)
-- description: Detaylı marka açıklaması (4-5 cümle, Türkçe)
-- brand_values: 3-4 marka değeri dizisi (Türkçe, örn: ["İnovasyon", "Güvenilirlik", "Müşteri Odaklılık"])
-- target_audience: Hedef kitle açıklaması (Türkçe, detaylı)
-- visual_style: Görsel stil açıklaması (Türkçe, örn: "Modern ve minimalist")
-- brand_personality: Marka kişiliği (Türkçe, 2-3 kelime, örn: "Genç, dinamik, yenilikçi")
-
-KRITIK: 
-- colors dizisi web sitesinin GERÇEK renklerini içermeli (arka plan, butonlar, başlıklar vb.)
-- logo_url ve brand_images web sitesindeki GERÇEK görsellerin tam URL'leri olmalı
-- brand_images yüksek kaliteli, markanın görsel kimliğini yansıtan görseller seç
-TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          brand_name: { type: "string" },
-          logo_url: { type: "string" },
-          brand_images: { type: "array", items: { type: "string" } },
-          colors: { type: "array", items: { type: "string" } },
-          primary_color: { type: "string" },
-          secondary_color: { type: "string" },
-          tone: { type: "string" },
-          industry: { type: "string" },
-          tagline: { type: "string" },
-          description: { type: "string" },
-          brand_values: { type: "array", items: { type: "string" } },
-          target_audience: { type: "string" },
-          visual_style: { type: "string" },
-          brand_personality: { type: "string" },
+      // Step 2: Analyze with LLM using scraped data
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `Bu web sitesini analiz et ve marka DNA'sını çıkar.
+        
+        Web Sitesi Başlığı: ${scrapedData.title}
+        Web Sitesi Açıklaması: ${scrapedData.description}
+        
+        Web Sitesi İçeriği (Text):
+        ${scrapedData.text_content}
+        
+        Web Sitesinde Bulunan Görsel URL'leri:
+        ${JSON.stringify(scrapedData.image_urls)}
+        
+        Lütfen yukarıdaki verilere dayanarak aşağıdaki JSON formatında marka bilgilerini çıkar.
+        
+        KRİTİK TALİMATLAR:
+        1. "logo_url": Yukarıdaki görsel URL listesinden LOGO olmaya en uygun olanı seç. Genellikle 'logo' kelimesini içeren veya header'da bulunan görseldir.
+        2. "brand_images": Yukarıdaki görsel URL listesinden markayı en iyi yansıtan, yüksek kaliteli 10-15 görseli seç. Sadece verilen listeden seçim yap, URL uydurma.
+        3. "colors": Web sitesi metninden veya tasarımından renkleri tahmin et.
+        
+        JSON Şeması:
+        - brand_name: Şirket/marka adı
+        - logo_url: Seçilen logo URL'si
+        - brand_images: Seçilen marka görsel URL'leri (array)
+        - colors: 6-8 hex renk kodu dizisi
+        - primary_color: Ana renk
+        - secondary_color: İkincil renk
+        - tone: Marka tonu (Profesyonel, Samimi, vb.)
+        - industry: Sektör
+        - tagline: Slogan
+        - description: Marka açıklaması (4-5 cümle)
+        - brand_values: Marka değerleri (array)
+        - target_audience: Hedef kitle
+        - visual_style: Görsel stil
+        - brand_personality: Marka kişiliği
+        
+        HER ŞEY TÜRKÇE OLMALI.`,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            brand_name: { type: "string" },
+            logo_url: { type: "string" },
+            brand_images: { type: "array", items: { type: "string" } },
+            colors: { type: "array", items: { type: "string" } },
+            primary_color: { type: "string" },
+            secondary_color: { type: "string" },
+            tone: { type: "string" },
+            industry: { type: "string" },
+            tagline: { type: "string" },
+            description: { type: "string" },
+            brand_values: { type: "array", items: { type: "string" } },
+            target_audience: { type: "string" },
+            visual_style: { type: "string" },
+            brand_personality: { type: "string" },
+          },
         },
-      },
-      add_context_from_internet: true,
-    });
+      });
 
-    clearInterval(stageInterval);
-    setStage(4);
+      clearInterval(stageInterval);
 
-    // Download and upload brand assets to Base44 storage
-    const assetsToDownload = [];
-    if (result.logo_url) assetsToDownload.push(result.logo_url);
-    if (result.brand_images?.length > 0) assetsToDownload.push(...result.brand_images);
+      // Download and upload brand assets to Base44 storage
+      const assetsToDownload = [];
+      if (result.logo_url) assetsToDownload.push(result.logo_url);
+      if (result.brand_images?.length > 0) assetsToDownload.push(...result.brand_images);
 
-    let uploadedLogoUrl = result.logo_url;
-    let uploadedBrandImages = result.brand_images || [];
+      let uploadedLogoUrl = result.logo_url;
+      let uploadedBrandImages = result.brand_images || [];
 
-    if (assetsToDownload.length > 0) {
-      try {
-        const uploadResponse = await base44.functions.invoke('downloadBrandAssets', {
-          urls: assetsToDownload,
-          baseUrl: websiteUrl
-        });
+      if (assetsToDownload.length > 0) {
+        try {
+          const uploadResponse = await base44.functions.invoke('downloadBrandAssets', {
+            urls: assetsToDownload
+          });
 
-        if (uploadResponse.data.uploaded_urls?.length > 0) {
-          // First uploaded URL is the logo (if logo was in the list)
-          if (result.logo_url) {
-            uploadedLogoUrl = uploadResponse.data.uploaded_urls[0];
-            uploadedBrandImages = uploadResponse.data.uploaded_urls.slice(1);
-          } else {
-            uploadedBrandImages = uploadResponse.data.uploaded_urls;
+          if (uploadResponse.data.uploaded_urls?.length > 0) {
+            const allUploaded = uploadResponse.data.uploaded_urls;
+            
+            if (result.logo_url && allUploaded.length > 0) {
+               uploadedLogoUrl = allUploaded[0];
+               uploadedBrandImages = allUploaded.slice(1);
+            } else {
+               uploadedBrandImages = allUploaded;
+            }
           }
+        } catch (error) {
+          console.log('Asset download failed, using original URLs', error);
         }
-      } catch (error) {
-        console.log('Asset download failed, using original URLs', error);
       }
+
+      setStage(5);
+
+      // Save brand to database with uploaded assets
+      const brand = await base44.entities.Brand.create({
+        website_url: websiteUrl,
+        ...result,
+        logo_url: uploadedLogoUrl,
+        brand_images: uploadedBrandImages,
+      });
+
+      // Redirect directly to BrandDNA page
+      window.location.href = createPageUrl("BrandDNA") + `?id=${brand.id}`;
+      
+    } catch (err) {
+      console.error("Analysis failed:", err);
+      clearInterval(stageInterval);
+      setError("Analiz sırasında bir hata oluştu: " + err.message);
     }
-
-    setStage(5);
-
-    // Save brand to database with uploaded assets
-    const brand = await base44.entities.Brand.create({
-      website_url: websiteUrl,
-      ...result,
-      logo_url: uploadedLogoUrl,
-      brand_images: uploadedBrandImages,
-    });
-
-    // Redirect directly to BrandDNA page
-    window.location.href = createPageUrl("BrandDNA") + `?id=${brand.id}`;
   };
 
 
