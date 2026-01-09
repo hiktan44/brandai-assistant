@@ -142,7 +142,7 @@ export default function Home() {
           >
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-orange-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
-              <div className="relative flex items-center bg-gradient-to-r from-slate-900/80 to-indigo-900/80 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-2">
+              <div className="relative flex items-center bg-yellow-100 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-2">
                 <Globe className="w-5 h-5 text-black/40 ml-4" />
                 <Input
                   type="url"
