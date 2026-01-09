@@ -116,10 +116,10 @@ export default function Campaigns() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#926AA6]/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[#006C71]/20 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#F4E87A]/30 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[#AFCB80]/30 rounded-full blur-3xl" />
       </div>
 
       <header className="relative z-10 px-6 py-6">
@@ -160,7 +160,7 @@ export default function Campaigns() {
           
           {/* Global Stats Dashboard */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-blue-500/20 rounded-lg">
                   <FolderOpen className="w-5 h-5 text-blue-400" />
@@ -170,7 +170,7 @@ export default function Campaigns() {
               <p className="text-2xl font-bold">{activeCampaignsCount}</p>
             </div>
             
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-pink-500/20 rounded-lg">
                   <Users className="w-5 h-5 text-pink-400" />
@@ -180,7 +180,7 @@ export default function Campaigns() {
               <p className="text-2xl font-bold">{globalStats.totalReach.toLocaleString()}</p>
             </div>
 
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-amber-500/20 rounded-lg">
                   <Target className="w-5 h-5 text-amber-400" />
@@ -190,7 +190,7 @@ export default function Campaigns() {
               <p className="text-2xl font-bold">{globalStats.totalEngagement.toLocaleString()}</p>
             </div>
 
-            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-emerald-500/20 rounded-lg">
                   <TrendingUp className="w-5 h-5 text-emerald-400" />
