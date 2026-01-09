@@ -90,11 +90,11 @@ export default function ABTestDetail() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
       {/* Navbar */}
-      <div className="border-b border-white/10 bg-[#707BB4]/50 backdrop-blur-md sticky top-0 z-50">
+      <div className="border-b border-slate-900/10 bg-[#707BB4]/50 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("ABTesting")}>
-              <Button variant="ghost" size="icon" className="text-white/70 hover:text-white">
+              <Button variant="ghost" size="icon" className="text-slate-900/70 hover:text-slate-900">
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
@@ -148,7 +148,7 @@ export default function ABTestDetail() {
               </div>
               <div className="flex-1">
                 <h2 className="text-xl font-bold text-yellow-400 mb-2">Kazanan Varyasyon Belirlendi!</h2>
-                <p className="text-white/80 mb-4 text-sm leading-relaxed max-w-2xl">
+                <p className="text-slate-900/80 mb-4 text-sm leading-relaxed max-w-2xl">
                   Yapay zeka analizine göre, <strong>V{winner.version}</strong> diğer varyasyonlardan daha iyi performans gösterdi.
                   Daha yüksek etkileşim oranı ve tıklama başarısı yakaladı.
                 </p>
@@ -160,7 +160,7 @@ export default function ABTestDetail() {
                       <Lightbulb className="w-4 h-4" />
                       <span className="text-sm font-semibold">AI İçgörüsü</span>
                     </div>
-                    <p className="text-sm text-white/70 whitespace-pre-wrap leading-relaxed">
+                    <p className="text-sm text-slate-900/70 whitespace-pre-wrap leading-relaxed">
                       {test.ai_analysis}
                     </p>
                   </div>
@@ -174,7 +174,7 @@ export default function ABTestDetail() {
           {/* Charts Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Performance Chart */}
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-6 flex items-center gap-2">
                 <BarChart2 className="w-5 h-5 text-violet-400" />
                 Performans Karşılaştırması
@@ -202,10 +202,10 @@ export default function ABTestDetail() {
               {contents.map((content) => (
                 <div 
                   key={content.id} 
-                  className={`bg-white/5 border rounded-xl p-6 transition-all ${
+                  className={`bg-white/60 border rounded-xl p-6 transition-all ${
                     content.id === test.winner_content_id 
                       ? 'border-yellow-500/50 bg-yellow-500/5' 
-                      : 'border-white/10 hover:border-white/20'
+                      : 'border-slate-900/10 hover:border-white/20'
                   }`}
                 >
                   <div className="flex flex-col md:flex-row gap-6">
@@ -214,14 +214,14 @@ export default function ABTestDetail() {
                       {content.image_url ? (
                         <SafeImage src={content.image_url} className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-xs text-white/30 px-4 text-center">{content.image_prompt}</span>
+                        <span className="text-xs text-slate-900/30 px-4 text-center">{content.image_prompt}</span>
                       )}
                     </div>
 
                     {/* Content & Stats */}
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-sm text-white/50">Varyasyon {content.version}</span>
+                        <span className="font-mono text-sm text-slate-900/50">Varyasyon {content.version}</span>
                         {content.id === test.winner_content_id && (
                           <span className="px-3 py-1 rounded-full bg-yellow-500 text-black text-xs font-bold flex items-center gap-1">
                             <Trophy className="w-3 h-3" /> KAZANAN
@@ -229,32 +229,32 @@ export default function ABTestDetail() {
                         )}
                       </div>
 
-                      <p className="text-white/90 mb-4 text-sm leading-relaxed">{content.caption}</p>
+                      <p className="text-slate-900/90 mb-4 text-sm leading-relaxed">{content.caption}</p>
 
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-white/5">
                         <div>
-                          <span className="text-xs text-white/40 block mb-1">Beğeni</span>
+                          <span className="text-xs text-slate-900/40 block mb-1">Beğeni</span>
                           <div className="flex items-center gap-1.5 text-pink-400">
                             <Heart className="w-3.5 h-3.5" />
                             <span className="font-semibold">{content.metrics?.likes || 0}</span>
                           </div>
                         </div>
                         <div>
-                          <span className="text-xs text-white/40 block mb-1">Tıklama</span>
+                          <span className="text-xs text-slate-900/40 block mb-1">Tıklama</span>
                           <div className="flex items-center gap-1.5 text-blue-400">
                             <MousePointer2 className="w-3.5 h-3.5" />
                             <span className="font-semibold">{content.metrics?.clicks || 0}</span>
                           </div>
                         </div>
                         <div>
-                          <span className="text-xs text-white/40 block mb-1">Erişim</span>
+                          <span className="text-xs text-slate-900/40 block mb-1">Erişim</span>
                           <div className="flex items-center gap-1.5 text-emerald-400">
                             <Eye className="w-3.5 h-3.5" />
                             <span className="font-semibold">{content.metrics?.reach || 0}</span>
                           </div>
                         </div>
                         <div>
-                          <span className="text-xs text-white/40 block mb-1">Puan</span>
+                          <span className="text-xs text-slate-900/40 block mb-1">Puan</span>
                           <div className="flex items-center gap-1.5 text-violet-400">
                             <Target className="w-3.5 h-3.5" />
                             <span className="font-semibold">{content.performance_score?.toFixed(0) || 0}</span>
@@ -270,23 +270,23 @@ export default function ABTestDetail() {
 
           {/* Sidebar - Details */}
           <div className="space-y-6">
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
+            <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-4">Test Bilgileri</h3>
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-white/50 text-sm">Platform</span>
+                  <span className="text-slate-900/50 text-sm">Platform</span>
                   <span className="capitalize">{test.platform}</span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-white/50 text-sm">Değişken</span>
+                  <span className="text-slate-900/50 text-sm">Değişken</span>
                   <span className="capitalize">{test.variable_type}</span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-white/5">
-                  <span className="text-white/50 text-sm">Başlangıç</span>
+                  <span className="text-slate-900/50 text-sm">Başlangıç</span>
                   <span>{new Date(test.start_date).toLocaleDateString()}</span>
                 </div>
                 <div className="flex justify-between items-center py-2">
-                  <span className="text-white/50 text-sm">Varyasyon Sayısı</span>
+                  <span className="text-slate-900/50 text-sm">Varyasyon Sayısı</span>
                   <span>{contents.length}</span>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function ABTestDetail() {
                   <TrendingUp className="w-5 h-5 text-violet-400" />
                   Sırada Ne Var?
                 </h3>
-                <p className="text-sm text-white/70 mb-6">
+                <p className="text-sm text-slate-900/70 mb-6">
                   Kazanan içeriği şimdi yayınlayın veya bu içgörüleri kullanarak yeni bir kampanya oluşturun.
                 </p>
                 <div className="space-y-3">

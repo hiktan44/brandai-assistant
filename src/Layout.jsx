@@ -39,7 +39,7 @@ export default function Layout({ children }) {
   return (
     <div className="flex min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 font-sans">
       {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-white/10 bg-[#707BB4]/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
+      <aside className="w-64 border-r border-slate-900/10 bg-[#AFCB80]/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
         <div className="p-6">
           <Link to={createPageUrl("Home")} className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
@@ -56,7 +56,7 @@ export default function Layout({ children }) {
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive(item.name)
                     ? "bg-violet-600 text-white shadow-lg shadow-violet-500/20"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    : "text-slate-400 hover:text-slate-900 hover:bg-white/60"
                 }`}
               >
                 <item.icon className={`w-5 h-5 ${isActive(item.name) ? "text-white" : "text-slate-500"}`} />
@@ -66,7 +66,7 @@ export default function Layout({ children }) {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-white/10">
+        <div className="p-4 border-t border-slate-900/10">
           <button 
             onClick={handleLogout}
             className="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all"

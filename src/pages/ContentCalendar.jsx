@@ -114,12 +114,12 @@ export default function ContentCalendar() {
           </Link>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Galeri
               </Button>
             </Link>
@@ -132,9 +132,9 @@ export default function ContentCalendar() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">İçerik Takvimi</h1>
-              <p className="text-white/50">Planlanmış ve taslak içeriklerinizi yönetin</p>
+              <p className="text-slate-900/50">Planlanmış ve taslak içeriklerinizi yönetin</p>
             </div>
-            <div className="flex items-center gap-4 bg-white/5 rounded-xl p-1 border border-white/10">
+            <div className="flex items-center gap-4 bg-white/60 rounded-xl p-1 border border-slate-900/10">
               <Button variant="ghost" size="icon" onClick={prevMonth}>
                 <ChevronLeft className="w-5 h-5" />
               </Button>
@@ -149,10 +149,10 @@ export default function ContentCalendar() {
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Calendar Grid */}
-            <div className="lg:col-span-3 bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+            <div className="lg:col-span-3 bg-white/60 border border-slate-900/10 rounded-3xl p-6 backdrop-blur-xl">
               <div className="grid grid-cols-7 gap-px mb-4">
                 {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map(day => (
-                  <div key={day} className="text-center text-white/40 text-sm py-2">
+                  <div key={day} className="text-center text-slate-900/40 text-sm py-2">
                     {day}
                   </div>
                 ))}
@@ -173,15 +173,15 @@ export default function ContentCalendar() {
                       className={`min-h-[120px] rounded-2xl p-3 cursor-pointer transition-all ${
                         isToday(day) ? 'bg-violet-500/10 border border-violet-500/30' : 
                         isSelected ? 'bg-white/10 border border-white/20' : 
-                        'bg-white/5 border border-white/5 hover:bg-white/10'
+                        'bg-white/60 border border-white/5 hover:bg-white/10'
                       }`}
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <span className={`text-sm font-medium ${isToday(day) ? 'text-violet-400' : 'text-white/60'}`}>
+                        <span className={`text-sm font-medium ${isToday(day) ? 'text-violet-400' : 'text-slate-900/60'}`}>
                           {format(day, "d")}
                         </span>
                         {dayContents.length > 0 && (
-                          <span className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-white/40">
+                          <span className="text-xs bg-white/10 px-1.5 py-0.5 rounded text-slate-900/40">
                             {dayContents.length}
                           </span>
                         )}
@@ -209,7 +209,7 @@ export default function ContentCalendar() {
                           );
                         })}
                         {dayContents.length > 3 && (
-                          <div className="text-[10px] text-center text-white/30 pt-1">
+                          <div className="text-[10px] text-center text-slate-900/30 pt-1">
                             +{dayContents.length - 3} daha
                           </div>
                         )}
@@ -222,23 +222,23 @@ export default function ContentCalendar() {
 
             {/* Sidebar Stats */}
             <div className="space-y-6">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
+              <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
                 <h3 className="text-lg font-semibold mb-4">Özet</h3>
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="text-white/50">Planlanmış</span>
+                    <span className="text-slate-900/50">Planlanmış</span>
                     <span className="font-bold text-green-400">
                         {contents.filter(c => c.status === 'scheduled').length}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-white/50">Taslak (Onay Bekleyen)</span>
+                    <span className="text-slate-900/50">Taslak (Onay Bekleyen)</span>
                     <span className="font-bold text-amber-400">
                         {contents.filter(c => c.status === 'draft' && c.scheduled_date).length}
                     </span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-white/50">Yayınlanmış</span>
+                    <span className="text-slate-900/50">Yayınlanmış</span>
                     <span className="font-bold text-violet-400">
                         {contents.filter(c => c.status === 'published').length}
                     </span>
@@ -252,7 +252,7 @@ export default function ContentCalendar() {
 
       {/* Content Detail Modal */}
       <Dialog open={!!selectedContent} onOpenChange={() => setSelectedContent(null)}>
-        <DialogContent className="max-w-md bg-slate-900 border-white/10 text-white">
+        <DialogContent className="max-w-md bg-slate-900 border-slate-900/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {selectedContent && React.createElement(platformIcons[selectedContent.platform] || Instagram, { className: "w-5 h-5" })}
@@ -267,8 +267,8 @@ export default function ContentCalendar() {
                   <SafeImage src={selectedContent.image_url} className="w-full h-full object-cover" />
                 ) : (
                    <div className="text-center p-4">
-                     <p className="text-white/40 text-sm mb-2">Görsel Henüz Oluşturulmadı</p>
-                     <p className="text-white/20 text-xs italic">{selectedContent.image_prompt}</p>
+                     <p className="text-slate-900/40 text-sm mb-2">Görsel Henüz Oluşturulmadı</p>
+                     <p className="text-slate-900/20 text-xs italic">{selectedContent.image_prompt}</p>
                    </div>
                 )}
                 <div className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-bold ${
@@ -281,8 +281,8 @@ export default function ContentCalendar() {
               </div>
 
               <div>
-                <h4 className="text-sm text-white/50 mb-2">Metin</h4>
-                <div className="bg-white/5 p-4 rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto">
+                <h4 className="text-sm text-slate-900/50 mb-2">Metin</h4>
+                <div className="bg-white/60 p-4 rounded-xl text-sm leading-relaxed max-h-40 overflow-y-auto">
                     {selectedContent.caption}
                 </div>
               </div>
@@ -314,7 +314,7 @@ export default function ContentCalendar() {
                   </div>
               )}
               
-              <div className="flex items-center gap-2 text-white/30 text-xs">
+              <div className="flex items-center gap-2 text-slate-900/30 text-xs">
                 <Clock className="w-3 h-3" />
                 <span>AI tarafından en uygun saat olarak belirlendi.</span>
               </div>

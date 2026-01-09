@@ -132,22 +132,22 @@ export default function Campaigns() {
           </Link>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("ContentCalendar")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Brands")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Markalarım
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Galeri
               </Button>
             </Link>
             <Link to={createPageUrl("ABTesting")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 A/B Testleri
               </Button>
             </Link>
@@ -160,42 +160,42 @@ export default function Campaigns() {
           
           {/* Global Stats Dashboard */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
-            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-slate-900/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-blue-500/20 rounded-lg">
                   <FolderOpen className="w-5 h-5 text-blue-400" />
                 </div>
-                <span className="text-white/60 text-sm">Aktif Kampanya</span>
+                <span className="text-slate-900/60 text-sm">Aktif Kampanya</span>
               </div>
               <p className="text-2xl font-bold">{activeCampaignsCount}</p>
             </div>
             
-            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-slate-900/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-pink-500/20 rounded-lg">
                   <Users className="w-5 h-5 text-pink-400" />
                 </div>
-                <span className="text-white/60 text-sm">Toplam Erişim</span>
+                <span className="text-slate-900/60 text-sm">Toplam Erişim</span>
               </div>
               <p className="text-2xl font-bold">{globalStats.totalReach.toLocaleString()}</p>
             </div>
 
-            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-slate-900/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-amber-500/20 rounded-lg">
                   <Target className="w-5 h-5 text-amber-400" />
                 </div>
-                <span className="text-white/60 text-sm">Toplam Etkileşim</span>
+                <span className="text-slate-900/60 text-sm">Toplam Etkileşim</span>
               </div>
               <p className="text-2xl font-bold">{globalStats.totalEngagement.toLocaleString()}</p>
             </div>
 
-            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-5">
+            <div className="bg-[#707BB4]/50 backdrop-blur-xl border border-slate-900/10 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-2">
                 <div className="p-2 bg-emerald-500/20 rounded-lg">
                   <TrendingUp className="w-5 h-5 text-emerald-400" />
                 </div>
-                <span className="text-white/60 text-sm">Ortalama Beğeni</span>
+                <span className="text-slate-900/60 text-sm">Ortalama Beğeni</span>
               </div>
               <p className="text-2xl font-bold">
                 {allContents.length > 0 
@@ -208,7 +208,7 @@ export default function Campaigns() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">Kampanyalarım</h1>
-              <p className="text-white/50">Pazarlama kampanyalarınızı yönetin</p>
+              <p className="text-slate-900/50">Pazarlama kampanyalarınızı yönetin</p>
             </div>
             <Button 
               onClick={() => setShowCreateDialog(true)}
@@ -225,11 +225,11 @@ export default function Campaigns() {
             </div>
           ) : campaigns.length === 0 ? (
             <div className="text-center py-20">
-              <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-6">
-                <FolderOpen className="w-10 h-10 text-white/30" />
+              <div className="w-20 h-20 rounded-2xl bg-white/60 flex items-center justify-center mx-auto mb-6">
+                <FolderOpen className="w-10 h-10 text-slate-900/30" />
               </div>
               <h3 className="text-xl font-medium mb-2">Henüz kampanya yok</h3>
-              <p className="text-white/50 mb-6">İlk kampanyanızı oluşturarak başlayın</p>
+              <p className="text-slate-900/50 mb-6">İlk kampanyanızı oluşturarak başlayın</p>
               <Button 
                 onClick={() => setShowCreateDialog(true)}
                 className="bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
@@ -250,7 +250,7 @@ export default function Campaigns() {
                   <Link to={createPageUrl("CampaignDetail") + `?id=${campaign.id}`}>
                     <div className="group relative">
                       <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/30 to-indigo-500/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
-                      <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-white/20 p-6 transition-all duration-300">
+                      <div className="relative bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 hover:border-white/20 p-6 transition-all duration-300">
                         <div className="flex gap-1 mb-4">
                           {getBrandColors(campaign.brand_id)?.slice(0, 5).map((color, i) => (
                             <div
@@ -262,13 +262,13 @@ export default function Campaigns() {
                         </div>
 
                         <h3 className="text-lg font-semibold mb-1">{campaign.name}</h3>
-                        <p className="text-white/40 text-sm mb-4">{getBrandName(campaign.brand_id)}</p>
+                        <p className="text-slate-900/40 text-sm mb-4">{getBrandName(campaign.brand_id)}</p>
 
                         {campaign.topic && (
-                          <p className="text-white/60 text-sm mb-4 line-clamp-2">{campaign.topic}</p>
+                          <p className="text-slate-900/60 text-sm mb-4 line-clamp-2">{campaign.topic}</p>
                         )}
 
-                        <div className="flex items-center justify-between pt-4 border-t border-white/10">
+                        <div className="flex items-center justify-between pt-4 border-t border-slate-900/10">
                           <span className={`text-xs px-2 py-1 rounded-full ${
                             campaign.status === 'active' ? 'bg-green-500/20 text-green-400' :
                             campaign.status === 'completed' ? 'bg-blue-500/20 text-blue-400' :
@@ -282,7 +282,7 @@ export default function Campaigns() {
                               variant="ghost"
                               size="icon"
                               onClick={(e) => deleteCampaign(campaign.id, e)}
-                              className="w-8 h-8 text-white/30 hover:text-red-400 hover:bg-red-500/10"
+                              className="w-8 h-8 text-slate-900/30 hover:text-red-400 hover:bg-red-500/10"
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
@@ -301,18 +301,18 @@ export default function Campaigns() {
 
       {/* Create Campaign Dialog */}
       <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-        <DialogContent className="max-w-md bg-slate-900 border-white/10 text-white">
+        <DialogContent className="max-w-md bg-slate-900 border-slate-900/10 text-white">
           <DialogHeader>
             <DialogTitle>Yeni Kampanya Oluştur</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4">
             <div>
-              <label className="text-sm text-white/60 mb-2 block">Marka Seçin</label>
+              <label className="text-sm text-slate-900/60 mb-2 block">Marka Seçin</label>
               <select
                 value={selectedBrand || ""}
                 onChange={(e) => setSelectedBrand(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white"
+                className="w-full bg-white/60 border border-slate-900/10 rounded-xl px-4 py-3 text-white"
               >
                 <option value="">Marka seçin...</option>
                 {brands.map((brand) => (
@@ -324,22 +324,22 @@ export default function Campaigns() {
             </div>
 
             <div>
-              <label className="text-sm text-white/60 mb-2 block">Kampanya Adı</label>
+              <label className="text-sm text-slate-900/60 mb-2 block">Kampanya Adı</label>
               <Input
                 value={campaignName}
                 onChange={(e) => setCampaignName(e.target.value)}
                 placeholder="Örn: Yaz İndirimi 2026"
-                className="bg-white/5 border-white/10 text-white placeholder:text-white/30"
+                className="bg-white/60 border-slate-900/10 text-white placeholder:text-slate-900/30"
               />
             </div>
 
             <div>
-              <label className="text-sm text-white/60 mb-2 block">Konu / Açıklama</label>
+              <label className="text-sm text-slate-900/60 mb-2 block">Konu / Açıklama</label>
               <Textarea
                 value={campaignTopic}
                 onChange={(e) => setCampaignTopic(e.target.value)}
                 placeholder="Bu kampanya neyle ilgili?"
-                className="bg-white/5 border-white/10 text-white placeholder:text-white/30 min-h-[100px]"
+                className="bg-white/60 border-slate-900/10 text-white placeholder:text-slate-900/30 min-h-[100px]"
               />
             </div>
 

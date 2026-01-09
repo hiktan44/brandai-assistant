@@ -131,17 +131,17 @@ export default function Gallery() {
           </Link>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("ContentCalendar")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Brands")}>
-              <Button variant="ghost" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 Markalarım
               </Button>
             </Link>
@@ -154,19 +154,19 @@ export default function Gallery() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">İçerik Galerisi</h1>
-              <p className="text-white/50">Ürettiğiniz tüm içerikler burada</p>
+              <p className="text-slate-900/50">Ürettiğiniz tüm içerikler burada</p>
             </div>
             
             {/* Platform Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-white/40" />
+              <Filter className="w-4 h-4 text-slate-900/40" />
               <div className="flex gap-2">
                 <button
                   onClick={() => setPlatformFilter("all")}
                   className={`px-4 py-2 rounded-lg text-sm transition-all ${
                     platformFilter === "all"
                       ? "bg-violet-500 text-white"
-                      : "bg-white/5 text-white/60 hover:bg-white/10"
+                      : "bg-white/60 text-slate-900/60 hover:bg-white/10"
                   }`}
                 >
                   Tümü
@@ -178,7 +178,7 @@ export default function Gallery() {
                     className={`p-2 rounded-lg transition-all ${
                       platformFilter === key
                         ? "bg-violet-500 text-white"
-                        : "bg-white/5 text-white/60 hover:bg-white/10"
+                        : "bg-white/60 text-slate-900/60 hover:bg-white/10"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -194,11 +194,11 @@ export default function Gallery() {
             </div>
           ) : filteredContents.length === 0 ? (
             <div className="text-center py-20">
-              <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-6">
-                <Sparkles className="w-10 h-10 text-white/30" />
+              <div className="w-20 h-20 rounded-2xl bg-white/60 flex items-center justify-center mx-auto mb-6">
+                <Sparkles className="w-10 h-10 text-slate-900/30" />
               </div>
               <h3 className="text-xl font-medium mb-2">Henüz içerik yok</h3>
-              <p className="text-white/50 mb-6">Marka analizi yaparak içerik üretmeye başlayın</p>
+              <p className="text-slate-900/50 mb-6">Marka analizi yaparak içerik üretmeye başlayın</p>
               <Link to={createPageUrl("Brands")}>
                 <Button className="bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
                   Markalara Git
@@ -227,7 +227,7 @@ export default function Gallery() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
-                          <Sparkles className="w-8 h-8 text-white/20" />
+                          <Sparkles className="w-8 h-8 text-slate-900/20" />
                         </div>
                       )}
                       
@@ -237,7 +237,7 @@ export default function Gallery() {
                           <p className="text-white text-sm line-clamp-2 mb-2">
                             {content.caption}
                           </p>
-                          <span className="text-xs text-white/60">{getBrandName(content.brand_id)}</span>
+                          <span className="text-xs text-slate-900/60">{getBrandName(content.brand_id)}</span>
                         </div>
                       </div>
 
@@ -268,7 +268,7 @@ export default function Gallery() {
 
       {/* Content Detail Modal */}
       <Dialog open={!!selectedContent} onOpenChange={() => setSelectedContent(null)}>
-        <DialogContent className="max-w-2xl bg-slate-900 border-white/10 text-white">
+        <DialogContent className="max-w-2xl bg-slate-900 border-slate-900/10 text-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3">
               {selectedContent && (
@@ -296,10 +296,10 @@ export default function Gallery() {
               )}
 
               {/* Caption */}
-              <div className="bg-white/5 rounded-xl p-4">
-                <p className="text-white/90 whitespace-pre-wrap">{selectedContent.caption}</p>
+              <div className="bg-white/60 rounded-xl p-4">
+                <p className="text-slate-900/90 whitespace-pre-wrap">{selectedContent.caption}</p>
                 {selectedContent.hashtags?.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10">
+                  <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-900/10">
                     {selectedContent.hashtags.map((tag, i) => (
                       <span key={i} className="text-violet-400 text-sm">#{tag}</span>
                     ))}

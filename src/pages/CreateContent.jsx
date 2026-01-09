@@ -180,13 +180,13 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
             variant="ghost"
             size="icon"
             onClick={() => window.history.back()}
-            className="text-white/70 hover:text-white hover:bg-white/10"
+            className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10"
           >
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
             <h1 className="text-2xl font-bold">İçerik Üret</h1>
-            <p className="text-white/50 text-sm">{brand?.brand_name}</p>
+            <p className="text-slate-900/50 text-sm">{brand?.brand_name}</p>
           </div>
           {/* Brand Colors Preview */}
           <div className="ml-auto flex gap-1">
@@ -204,8 +204,8 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
           {/* Left Panel - Options */}
           <div className="space-y-6">
             {/* Platform Selection */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <label className="text-sm text-white/60 mb-4 block">Platform Seçin</label>
+            <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
+              <label className="text-sm text-slate-900/60 mb-4 block">Platform Seçin</label>
               <div className="grid grid-cols-2 gap-3">
                 {platforms.map((p) => {
                   const isMeta = p.id === 'instagram' || p.id === 'facebook';
@@ -224,7 +224,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                       className={`flex items-center gap-3 p-4 rounded-xl border transition-all ${
                         platform === p.id
                           ? "bg-gradient-to-r " + p.color + " border-transparent"
-                          : "bg-white/5 border-white/10 hover:border-white/20"
+                          : "bg-white/60 border-slate-900/10 hover:border-white/20"
                       } ${isRestricted ? "opacity-50 cursor-not-allowed grayscale" : ""}`}
                     >
                       <p.icon className="w-5 h-5" />
@@ -239,8 +239,8 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
             </div>
 
             {/* Content Type */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <label className="text-sm text-white/60 mb-4 block">İçerik Türü</label>
+            <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
+              <label className="text-sm text-slate-900/60 mb-4 block">İçerik Türü</label>
               <div className="flex flex-wrap gap-2">
                 {contentTypes.map((ct) => (
                   <button
@@ -249,7 +249,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                     className={`px-4 py-2 rounded-lg border transition-all ${
                       contentType === ct.id
                         ? "bg-violet-500 border-violet-400"
-                        : "bg-white/5 border-white/10 hover:border-white/20"
+                        : "bg-white/60 border-slate-900/10 hover:border-white/20"
                     }`}
                   >
                     {ct.name}
@@ -259,13 +259,13 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
             </div>
 
             {/* Topic Input */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
-              <label className="text-sm text-white/60 mb-4 block">Kampanya / Konu</label>
+            <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
+              <label className="text-sm text-slate-900/60 mb-4 block">Kampanya / Konu</label>
               <Textarea
                 placeholder="Örn: Yaz indirimi, Yeni ürün lansmanı, Müşteri hikayeleri..."
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="bg-white/5 border-white/10 text-white placeholder:text-white/30 min-h-[100px] rounded-xl"
+                className="bg-white/60 border-slate-900/10 text-white placeholder:text-slate-900/30 min-h-[100px] rounded-xl"
               />
               <Button
                 onClick={generateContent}
@@ -299,7 +299,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   className="space-y-6"
                 >
                   {/* Image Preview */}
-                  <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden">
+                  <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 overflow-hidden">
                     <div className={`aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative ${contentType === "story" ? "aspect-[9/16] max-h-[500px]" : ""}`}>
                       {generatedContent.image_url ? (
                         <SafeImage
@@ -309,7 +309,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                         />
                       ) : (
                         <div className="text-center p-8">
-                          <ImageIcon className="w-12 h-12 text-white/20 mx-auto mb-4" />
+                          <ImageIcon className="w-12 h-12 text-slate-900/20 mx-auto mb-4" />
                           <Button
                             onClick={generateImage}
                             disabled={generatingImage}
@@ -333,19 +333,19 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   </div>
 
                   {/* Caption */}
-                  <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
+                  <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <label className="text-sm text-white/60">Metin</label>
+                      <label className="text-sm text-slate-900/60">Metin</label>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={copyCaption}
-                        className="text-white/60 hover:text-white"
+                        className="text-slate-900/60 hover:text-slate-900"
                       >
                         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       </Button>
                     </div>
-                    <p className="text-white/90 leading-relaxed whitespace-pre-wrap">
+                    <p className="text-slate-900/90 leading-relaxed whitespace-pre-wrap">
                       {generatedContent.caption}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-4">
@@ -380,12 +380,12 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-12 text-center"
+                  className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-12 text-center"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-4">
-                    <Sparkles className="w-8 h-8 text-white/30" />
+                  <div className="w-16 h-16 rounded-2xl bg-white/60 flex items-center justify-center mx-auto mb-4">
+                    <Sparkles className="w-8 h-8 text-slate-900/30" />
                   </div>
-                  <p className="text-white/40">
+                  <p className="text-slate-900/40">
                     Kampanya konusunu girin ve <br />
                     içerik üretmeye başlayın
                   </p>

@@ -190,11 +190,11 @@ export default function Analyze() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="text-center"
             >
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-white/10">
+              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-slate-900/10">
                 <Loader2 className="w-10 h-10 text-violet-400 animate-spin" />
               </div>
 
-              <p className="text-white/50 text-sm mb-8 font-mono">{websiteUrl}</p>
+              <p className="text-slate-900/50 text-sm mb-8 font-mono">{websiteUrl}</p>
 
               <div className="space-y-4 max-w-sm mx-auto">
                 {stages.map((s, i) => (
@@ -208,11 +208,11 @@ export default function Analyze() {
                         ? "bg-green-500/10 border border-green-500/20"
                         : i === stage
                         ? "bg-violet-500/10 border border-violet-500/30"
-                        : "bg-white/5 border border-white/5"
+                        : "bg-white/60 border border-white/5"
                     }`}
                   >
                     <span className="text-2xl">{s.icon}</span>
-                    <span className={i <= stage ? "text-white" : "text-white/40"}>
+                    <span className={i <= stage ? "text-white" : "text-slate-900/40"}>
                       {s.title}
                     </span>
                     {i < stage && <CheckCircle className="w-5 h-5 text-green-400 ml-auto" />}
@@ -239,11 +239,11 @@ export default function Analyze() {
                   <Sparkles className="w-10 h-10 text-white" />
                 </motion.div>
                 <h1 className="text-3xl font-bold mb-2">Marka DNA'sı Hazır!</h1>
-                <p className="text-white/50">{brandData?.brand_name}</p>
+                <p className="text-slate-900/50">{brandData?.brand_name}</p>
               </div>
 
               {/* Brand Card */}
-              <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 overflow-hidden mb-8">
+              <div className="bg-white/60 backdrop-blur-xl rounded-3xl border border-slate-900/10 overflow-hidden mb-8">
               {/* Logo & Banner */}
               <div className="h-32 bg-black/20 relative">
                 {/* Color Banner */}
@@ -282,27 +282,27 @@ export default function Analyze() {
                     <div className="space-y-6">
                       <div>
                         <h2 className="text-3xl font-bold mb-2">{brandData?.brand_name}</h2>
-                        <p className="text-white/60 text-lg italic">{brandData?.tagline}</p>
+                        <p className="text-slate-900/60 text-lg italic">{brandData?.tagline}</p>
                       </div>
 
                       <div>
-                        <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                           Marka Açıklaması
                         </label>
-                        <p className="text-white/80 leading-relaxed">
+                        <p className="text-slate-900/80 leading-relaxed">
                           {brandData?.description}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                             Sektör
                           </label>
                           <p className="text-white font-medium">{brandData?.industry}</p>
                         </div>
                         <div>
-                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                             Ton
                           </label>
                           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300">
@@ -316,7 +316,7 @@ export default function Analyze() {
                     {/* Right Column */}
                     <div className="space-y-6">
                       <div>
-                        <label className="text-xs text-white/40 uppercase tracking-wider mb-3 block">
+                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-3 block">
                           Marka Değerleri
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -332,34 +332,34 @@ export default function Analyze() {
                       </div>
 
                       <div>
-                        <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                           Hedef Kitle
                         </label>
-                        <p className="text-white/70 text-sm leading-relaxed">
+                        <p className="text-slate-900/70 text-sm leading-relaxed">
                           {brandData?.target_audience}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                             Görsel Stil
                           </label>
-                          <p className="text-white/70 text-sm">{brandData?.visual_style}</p>
+                          <p className="text-slate-900/70 text-sm">{brandData?.visual_style}</p>
                         </div>
                         <div>
-                          <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
                             Kişilik
                           </label>
-                          <p className="text-white/70 text-sm">{brandData?.brand_personality}</p>
+                          <p className="text-slate-900/70 text-sm">{brandData?.brand_personality}</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Color Palette Detail */}
-                  <div className="mt-8 pt-8 border-t border-white/10">
-                    <label className="text-xs text-white/40 uppercase tracking-wider mb-4 block">
+                  <div className="mt-8 pt-8 border-t border-slate-900/10">
+                    <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-4 block">
                       Renk Paleti Detayı
                     </label>
                     <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -369,7 +369,7 @@ export default function Analyze() {
                             className="w-full aspect-square rounded-xl shadow-lg mb-2 border-2 border-white/20"
                             style={{ backgroundColor: color }}
                           />
-                          <p className="font-mono text-xs text-white/80">{color}</p>
+                          <p className="font-mono text-xs text-slate-900/80">{color}</p>
                         </div>
                       ))}
                     </div>

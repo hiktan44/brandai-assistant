@@ -522,13 +522,13 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" size="icon" className="text-white/70 hover:text-white hover:bg-white/10">
+              <Button variant="ghost" size="icon" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
             <div>
               <h1 className="text-2xl font-bold">{campaign?.name}</h1>
-              <p className="text-white/50 text-sm">{brand?.brand_name}</p>
+              <p className="text-slate-900/50 text-sm">{brand?.brand_name}</p>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -594,8 +594,8 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
 
         {/* Campaign Info */}
         {campaign?.topic && (
-          <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-6 mb-8">
-            <p className="text-white/70">{campaign.topic}</p>
+          <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6 mb-8">
+            <p className="text-slate-900/70">{campaign.topic}</p>
           </div>
         )}
 
@@ -635,7 +635,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                 className="group relative"
               >
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/30 to-indigo-500/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
-                <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 overflow-hidden">
+                <div className="relative bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 overflow-hidden">
                   {/* Image */}
                   <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
                     {content.image_url ? (
@@ -685,13 +685,13 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                           style={{ width: `${generationProgress[content.id] || 0}%` }}
                         />
                       </div>
-                      <p className="text-white/80 text-xs mt-2 font-medium">Video hazırlanıyor... %{Math.round(generationProgress[content.id] || 0)}</p>
+                      <p className="text-slate-900/80 text-xs mt-2 font-medium">Video hazırlanıyor... %{Math.round(generationProgress[content.id] || 0)}</p>
                     </div>
                   )}
 
                   {/* Content Info */}
                   <div className="p-4 space-y-3">
-                    <p className="text-sm text-white/70 line-clamp-3">{content.caption}</p>
+                    <p className="text-sm text-slate-900/70 line-clamp-3">{content.caption}</p>
                     
                     <div className="flex flex-wrap gap-1">
                       {content.hashtags?.slice(0, 3).map((tag, i) => (
@@ -704,7 +704,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                         variant="ghost"
                         size="sm"
                         onClick={() => copyCaption(content)}
-                        className="text-white/60 hover:text-white"
+                        className="text-slate-900/60 hover:text-slate-900"
                         title="Kopyala"
                       >
                         {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -713,7 +713,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                         variant="ghost"
                         size="sm"
                         onClick={() => setOptimizingContent(content)}
-                        className="text-white/60 hover:text-violet-400"
+                        className="text-slate-900/60 hover:text-violet-400"
                         title="Optimize Et"
                       >
                         <Wand2 className="w-3 h-3" />
@@ -723,7 +723,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                         size="sm"
                         onClick={() => regenerateContent(content.id)}
                         disabled={regeneratingContent === content.id}
-                        className="text-white/60 hover:text-amber-400"
+                        className="text-slate-900/60 hover:text-amber-400"
                         title="Yeniden Üret"
                       >
                         {regeneratingContent === content.id ? (
@@ -736,7 +736,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                         variant="ghost"
                         size="sm"
                         onClick={() => setSchedulingContent(content)}
-                        className="text-white/60 hover:text-blue-400"
+                        className="text-slate-900/60 hover:text-blue-400"
                         title="Zamanla"
                       >
                         <Calendar className="w-3 h-3" />
@@ -747,7 +747,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-white/60 hover:text-indigo-400"
+                              className="text-slate-900/60 hover:text-indigo-400"
                               title="Düzenle"
                             >
                               <Edit className="w-3 h-3" />
@@ -757,7 +757,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             variant="ghost"
                             size="sm"
                             onClick={() => animateContent(content)}
-                            className="text-white/60 hover:text-green-400"
+                            className="text-slate-900/60 hover:text-green-400"
                             title="Animasyon"
                           >
                             <Film className="w-3 h-3" />
@@ -766,7 +766,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                             variant="ghost"
                             size="sm"
                             onClick={() => downloadImage(content.image_url, `brandai-${content.id}.png`)}
-                            className="text-white/60 hover:text-cyan-400"
+                            className="text-slate-900/60 hover:text-cyan-400"
                             title="İndir"
                           >
                             <Download className="w-3 h-3" />
@@ -777,7 +777,7 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                         variant="ghost"
                         size="sm"
                         onClick={() => deleteContent(content.id)}
-                        className="text-white/60 hover:text-red-400"
+                        className="text-slate-900/60 hover:text-red-400"
                         title="Sil"
                       >
                         <Trash2 className="w-3 h-3" />
@@ -798,8 +798,8 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
               onClick={() => setShowVariationsDialog(true)}
             >
               <div className="text-center">
-                <Plus className="w-8 h-8 text-white/40 mx-auto mb-2" />
-                <p className="text-sm text-white/60">Daha Fazla Üret</p>
+                <Plus className="w-8 h-8 text-slate-900/40 mx-auto mb-2" />
+                <p className="text-sm text-slate-900/60">Daha Fazla Üret</p>
               </div>
             </motion.div>
           )}

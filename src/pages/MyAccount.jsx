@@ -54,18 +54,18 @@ export default function MyAccount() {
 
         <div className="grid gap-8">
           {/* User Profile Card */}
-          <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8">
+          <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-8">
             <h2 className="text-xl font-semibold mb-6">Profil Bilgileri</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="text-sm text-white/50 block mb-2">Ad Soyad</label>
-                <div className="bg-white/5 rounded-lg p-4 border border-white/5">
+                <label className="text-sm text-slate-900/50 block mb-2">Ad Soyad</label>
+                <div className="bg-white/60 rounded-lg p-4 border border-white/5">
                   {user?.full_name || "İsimsiz Kullanıcı"}
                 </div>
               </div>
               <div>
-                <label className="text-sm text-white/50 block mb-2">E-posta</label>
-                <div className="bg-white/5 rounded-lg p-4 border border-white/5">
+                <label className="text-sm text-slate-900/50 block mb-2">E-posta</label>
+                <div className="bg-white/60 rounded-lg p-4 border border-white/5">
                   {user?.email}
                 </div>
               </div>
@@ -73,7 +73,7 @@ export default function MyAccount() {
           </div>
 
           {/* Subscription Card */}
-          <div className="bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 p-8">
+          <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-semibold flex items-center gap-2">
                 <CreditCard className="w-5 h-5 text-violet-400" />
@@ -85,10 +85,10 @@ export default function MyAccount() {
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
+              <div className="flex items-center justify-between p-4 bg-white/60 rounded-xl border border-white/5">
                 <div>
                   <p className="font-medium">Mevcut Plan</p>
-                  <p className="text-sm text-white/50">
+                  <p className="text-sm text-slate-900/50">
                     {user?.plan === 'basic' 
                       ? "Ücretsiz başlangıç planını kullanıyorsunuz." 
                       : `${planLabels[user?.plan]} aboneliğiniz aktif.`}
@@ -117,7 +117,7 @@ export default function MyAccount() {
                   <Shield className="w-6 h-6 text-blue-400 flex-shrink-0" />
                   <div>
                     <h4 className="font-medium text-blue-400 mb-1">Pro Özellikleri Keşfedin</h4>
-                    <p className="text-sm text-white/70">
+                    <p className="text-sm text-slate-900/70">
                       Sınırsız kampanya, Meta entegrasyonu ve gelişmiş AI modelleri için Pro plana geçin.
                     </p>
                   </div>
