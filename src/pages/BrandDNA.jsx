@@ -15,7 +15,8 @@ import {
   Palette,
   Edit,
   Check,
-  X
+  X,
+  Trash2
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import SafeImage from "../components/SafeImage";
@@ -33,6 +34,7 @@ export default function BrandDNA() {
   const [selectedSuggestions, setSelectedSuggestions] = useState([]);
   const [creatingCampaigns, setCreatingCampaigns] = useState(false);
   const [downloadingAll, setDownloadingAll] = useState(false);
+  const [selectedImages, setSelectedImages] = useState([]);
 
   const { data: brand, isLoading, isError, refetch } = useQuery({
     queryKey: ["brand", brandId],
@@ -110,9 +112,23 @@ export default function BrandDNA() {
   };
 
   const deleteImage = async (index, e) => {
-    e.stopPropagation(); // Prevent opening modal if we add one later
+    e?.stopPropagation(); 
     const newImages = [...brandImages];
     newImages.splice(index, 1);
+    
+    // Also remove from selection if present
+    if (selectedImages.includes(index)) {
+      setSelectedImages(prev => prev.filter(i => i !== index));
+    }
+    
+    // Adjust indices in selection that are greater than the deleted index
+    // actually, simpler to just clear selection or re-map, but for now let's just update the list
+    // If we delete index 2, index 3 becomes 2. 
+    // To avoid complex index math bugs, let's just clear selection if we delete single image to be safe
+    // or better: filter out the deleted one and shift others.
+    // Simpler approach for now:
+    setSelectedImages(prev => prev.filter(i => i !== index).map(i => i > index ? i - 1 : i));
+
     setBrandImages(newImages);
     
     await base44.entities.Brand.update(brandId, {
@@ -120,27 +136,44 @@ export default function BrandDNA() {
     });
   };
 
-  const downloadAllImages = async () => {
-    if (brandImages.length === 0) return;
+  const toggleImageSelection = (index) => {
+    if (selectedImages.includes(index)) {
+      setSelectedImages(selectedImages.filter(i => i !== index));
+    } else {
+      setSelectedImages([...selectedImages, index]);
+    }
+  };
+
+  const deleteSelectedImages = async () => {
+    if (selectedImages.length === 0) return;
+    
+    const newImages = brandImages.filter((_, index) => !selectedImages.includes(index));
+    setBrandImages(newImages);
+    setSelectedImages([]); 
+    
+    await base44.entities.Brand.update(brandId, {
+      brand_images: newImages
+    });
+  };
+
+  const downloadImages = async (indicesToDownload = null) => {
+    const indices = indicesToDownload || brandImages.map((_, i) => i);
+    if (indices.length === 0) return;
     
     let downloadedCount = 0;
-    const total = brandImages.length;
     
-    // Toast notification could be good here but sticking to simple alert or nothing
-    
-    for (let i = 0; i < total; i++) {
+    for (const i of indices) {
       const url = brandImages[i];
       if (!url) continue;
       
       try {
         const link = document.createElement('a');
         link.href = url;
-        link.download = `brand-image-${i + 1}`;
+        link.download = `${brand?.brand_name?.replace(/\s+/g, '-').toLowerCase()}-image-${i + 1}`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         
-        // Small delay to prevent browser blocking multiple downloads
         await new Promise(r => setTimeout(r, 300));
         downloadedCount++;
       } catch (e) {
@@ -149,7 +182,7 @@ export default function BrandDNA() {
     }
     
     if (downloadedCount === 0) {
-      alert("İndirilecek görsel bulunamadı veya bir hata oluştu.");
+      alert("İndirilecek görsel bulunamadı.");
     }
   };
 
@@ -495,86 +528,139 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
           {/* Right Panel - Images */}
           <div className="bg-[#252525] rounded-2xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-sm text-white/50">Images</h3>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm text-white/50">Marka Görselleri</h3>
+                {selectedImages.length > 0 && (
+                  <span className="text-xs bg-[#a3e635]/20 text-[#a3e635] px-2 py-0.5 rounded-full">
+                    {selectedImages.length} seçildi
+                  </span>
+                )}
+              </div>
+              
               <div className="flex gap-2">
-                <Button
-                  onClick={() => {
-                    setDownloadingAll(true);
-                    downloadAllImages().then(() => setDownloadingAll(false));
-                  }}
-                  disabled={downloadingAll || brandImages.length === 0}
-                  size="sm"
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629]"
-                >
-                  {downloadingAll ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <Download className="w-3 h-3" />
-                  )}
-                </Button>
-                <Button
-                  onClick={() => document.getElementById("imageUploadInput").click()}
-                  size="sm"
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629] cursor-pointer"
-                >
-                  <Upload className="w-3 h-3 mr-2" />
-                  Yükle
-                </Button>
-                <input
-                  id="imageUploadInput"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="hidden"
-                />
-                <Button
-                  onClick={generateBrandImages}
-                  disabled={generatingImages}
-                  size="sm"
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629]"
-                >
-                  {generatingImages ? (
-                    <>
-                      <Loader2 className="w-3 h-3 mr-2 animate-spin" />
-                      Generating...
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="w-3 h-3 mr-2" />
-                      Generate Images
-                    </>
-                  )}
-                </Button>
+                {selectedImages.length > 0 ? (
+                  <>
+                    <Button
+                      onClick={() => {
+                        setDownloadingAll(true);
+                        downloadImages(selectedImages).then(() => setDownloadingAll(false));
+                      }}
+                      disabled={downloadingAll}
+                      size="sm"
+                      className="bg-white/10 text-white hover:bg-white/20 border border-white/10"
+                    >
+                      {downloadingAll ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <>
+                          <Download className="w-3 h-3 mr-2" />
+                          Seçilenleri İndir
+                        </>
+                      )}
+                    </Button>
+                    <Button
+                      onClick={deleteSelectedImages}
+                      size="sm"
+                      className="bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20"
+                    >
+                      <Trash2 className="w-3 h-3 mr-2" />
+                      Sil
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    {brandImages.length > 0 && (
+                      <Button
+                        onClick={() => {
+                          setDownloadingAll(true);
+                          downloadImages().then(() => setDownloadingAll(false));
+                        }}
+                        disabled={downloadingAll}
+                        size="sm"
+                        variant="outline"
+                        className="border-white/20 text-white hover:bg-white/10"
+                      >
+                        {downloadingAll ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : (
+                          <Download className="w-3 h-3" />
+                        )}
+                      </Button>
+                    )}
+                    <Button
+                      onClick={() => document.getElementById("imageUploadInput").click()}
+                      size="sm"
+                      variant="outline"
+                      className="border-white/20 text-white hover:bg-white/10"
+                    >
+                      <Upload className="w-3 h-3 mr-2" />
+                      Yükle
+                    </Button>
+                    <input
+                      id="imageUploadInput"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                    <Button
+                      onClick={generateBrandImages}
+                      disabled={generatingImages}
+                      size="sm"
+                      className="bg-gradient-to-r from-[#a3e635] to-[#8ad620] text-black hover:opacity-90 border-0 shadow-lg shadow-[#a3e635]/20"
+                    >
+                      {generatingImages ? (
+                        <>
+                          <Loader2 className="w-3 h-3 mr-2 animate-spin" />
+                          Üretiliyor...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="w-3 h-3 mr-2" />
+                          Yeni Üret
+                        </>
+                      )}
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
 
             {brandImages.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-white/40 mb-4">Henüz görsel yok</p>
+              <div className="text-center py-20 bg-black/20 rounded-xl border border-dashed border-white/10">
+                <div className="w-16 h-16 rounded-full bg-[#a3e635]/10 flex items-center justify-center mx-auto mb-4">
+                   <Sparkles className="w-8 h-8 text-[#a3e635]" />
+                </div>
+                <p className="text-white/40 mb-6">Henüz marka görseli bulunmuyor</p>
                 <Button
                   onClick={generateBrandImages}
                   disabled={generatingImages}
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629]"
+                  className="bg-[#a3e635] text-black hover:bg-[#92d629] px-8"
                 >
                   <Sparkles className="w-4 h-4 mr-2" />
-                  Marka Görselleri Oluştur
+                  Görsel Üretmeye Başla
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-3 max-h-[800px] overflow-y-auto">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-h-[800px] overflow-y-auto pr-2">
                 {brandImages.map((url, i) => (
                   <motion.div
-                    key={i}
+                    key={`${url}-${i}`}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.05 }}
-                    className="aspect-square rounded-lg overflow-hidden bg-white/5 border border-white/10 relative"
+                    onClick={() => toggleImageSelection(i)}
+                    className={`aspect-square rounded-xl overflow-hidden bg-black/40 border relative group cursor-pointer transition-all duration-200 ${
+                      selectedImages.includes(i) 
+                        ? "border-[#a3e635] ring-1 ring-[#a3e635]" 
+                        : "border-white/10 hover:border-white/30"
+                    }`}
                   >
                     {url ? (
                       <SafeImage 
                         src={url}
                         alt={`Brand visual ${i + 1}`} 
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full object-cover transition-transform duration-500 ${selectedImages.includes(i) ? 'scale-95' : 'group-hover:scale-105'}`}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-white/20">
@@ -582,16 +668,32 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                       </div>
                     )}
                     
-                    {/* Delete Overlay */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <Button
-                        variant="destructive"
-                        size="icon"
-                        onClick={(e) => deleteImage(i, e)}
-                        className="h-8 w-8 rounded-full bg-red-500 hover:bg-red-600 text-white"
-                      >
-                        <X className="w-4 h-4" />
-                      </Button>
+                    {/* Overlay Actions */}
+                    <div className={`absolute inset-0 transition-all duration-200 flex flex-col justify-between p-3 ${
+                      selectedImages.includes(i) 
+                        ? "bg-black/40 opacity-100" 
+                        : "bg-black/0 opacity-0 group-hover:opacity-100 hover:bg-black/20"
+                    }`}>
+                      <div className="flex justify-between items-start w-full">
+                        <div 
+                          className={`w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${
+                            selectedImages.includes(i)
+                              ? "bg-[#a3e635] border-[#a3e635]"
+                              : "bg-black/50 border-white/50 hover:bg-black/70"
+                          }`}
+                        >
+                          {selectedImages.includes(i) && <Check className="w-4 h-4 text-black" />}
+                        </div>
+                        
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          onClick={(e) => deleteImage(i, e)}
+                          className="h-8 w-8 rounded-full bg-red-500/80 hover:bg-red-600 text-white backdrop-blur-sm"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
                   </motion.div>
                 ))}
