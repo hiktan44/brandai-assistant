@@ -1,0 +1,124 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { action, brand_id, type, topic, current_text, instructions } = await req.json();
+
+    if (!brand_id) {
+      return Response.json({ error: 'Brand ID is required' }, { status: 400 });
+    }
+
+    // Fetch Brand Data
+    const brands = await base44.entities.Brand.filter({ id: brand_id });
+    const brand = brands[0];
+
+    if (!brand) {
+      return Response.json({ error: 'Brand not found' }, { status: 404 });
+    }
+
+    const brandContext = `
+      Marka Adı: ${brand.brand_name}
+      Sektör: ${brand.industry}
+      Ton: ${brand.tone}
+      Açıklama: ${brand.description}
+      Hedef Kitle: ${brand.target_audience}
+      Marka Kişiliği: ${brand.brand_personality}
+    `;
+
+    let prompt = "";
+    let systemInstruction = "Sen profesyonel bir içerik yazarısın ve marka stratejistisin. Verilen marka DNA'sına birebir sadık kalarak içerik üretir veya analiz edersin. TÜM CEVAPLAR TÜRKÇE OLMALIDIR.";
+
+    if (action === "generate") {
+      if (type === "blog_post") {
+        prompt = `
+          ${brandContext}
+          
+          GÖREV: Yukarıdaki marka için SEO uyumlu, ilgi çekici bir Blog Yazısı Taslağı oluştur.
+          KONU: ${topic}
+          
+          İstenen Çıktı Formatı (HTML):
+          Başlık (h1), Giriş, Alt Başlıklar (h2), Paragraflar ve Sonuç.
+          
+          Kurallar:
+          1. Markanın tonunu (${brand.tone}) yansıt.
+          2. Hedef kitleye (${brand.target_audience}) hitap et.
+          3. Okunaklı, akıcı ve profesyonel olsun.
+        `;
+      } else if (type === "ad_copy") {
+        prompt = `
+          ${brandContext}
+          
+          GÖREV: Yukarıdaki marka için yüksek dönüşüm odaklı Reklam Metinleri (Ad Copy) oluştur.
+          KONU/ÜRÜN: ${topic}
+          
+          İstenen Çıktı Formatı (HTML):
+          Her biri farklı bir açıdan yaklaşan 3 farklı reklam varyasyonu oluştur.
+          Varyasyon 1: Dikkat Çekici
+          Varyasyon 2: Fayda Odaklı
+          Varyasyon 3: Hikaye Odaklı
+          
+          Her varyasyon için Başlık ve Reklam Metni yaz.
+        `;
+      } else if (type === "social") {
+        prompt = `
+          ${brandContext}
+          
+          GÖREV: Yukarıdaki marka için sosyal medya gönderi taslağı oluştur.
+          DURUM/KONU: ${topic}
+          
+          İstenen Çıktı Formatı (HTML):
+          Gönderi Metni (Caption) ve Hashtagler.
+        `;
+      }
+    } else if (action === "analyze") {
+      prompt = `
+        ${brandContext}
+        
+        GÖREV: Aşağıdaki metni Marka DNA'sına uygunluk açısından analiz et.
+        
+        ANALİZ EDİLECEK METİN:
+        ${current_text}
+        
+        Lütfen şunları değerlendir:
+        1. Marka Tonuna Uygunluk (0-10 puan ve açıklama)
+        2. Hedef Kitleye Uygunluk (0-10 puan ve açıklama)
+        3. Gelişim Önerileri (Maddeler halinde)
+        
+        Cevabı HTML formatında (maddeli liste, bold başlıklar vb.) ver.
+      `;
+    } else if (action === "refine") {
+      prompt = `
+        ${brandContext}
+        
+        GÖREV: Aşağıdaki metni verilen talimata göre yeniden düzenle/iyileştir.
+        
+        MEVCUT METİN:
+        ${current_text}
+        
+        TALİMAT: ${instructions}
+        
+        Kurallar:
+        1. Marka tonunu koru.
+        2. Sadece revize edilmiş metni döndür (HTML formatında).
+      `;
+    }
+
+    // Call LLM
+    const response = await base44.integrations.Core.InvokeLLM({
+      prompt: prompt,
+      // We don't force JSON here because we want HTML content for the editor mainly, unless it's analysis
+    });
+
+    return Response.json({ output: response });
+
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});

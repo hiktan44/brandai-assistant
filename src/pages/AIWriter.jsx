@@ -1,9 +1,8 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -13,52 +12,37 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  Mail,
-  MessageCircle,
-  Headphones,
-  Sparkles,
-  Copy,
-  Check,
-  Loader2,
-  AlertCircle,
-  Megaphone,
-  FileText,
   PenTool,
-  Wand2,
+  Megaphone,
+  Share2,
+  Sparkles,
+  Loader2,
   CheckCircle2,
-  AlignLeft
+  Wand2,
+  SearchCheck,
+  RotateCcw,
+  Save,
+  Copy
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
-
-// Custom toolbar options
-const modules = {
-  toolbar: [
-    [{ 'header': [1, 2, 3, false] }],
-    ['bold', 'italic', 'underline', 'strike'],
-    [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-    ['clean']
-  ],
-};
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 export default function AIWriter() {
   const [selectedBrandId, setSelectedBrandId] = useState("");
-  const [generatedText, setGeneratedText] = useState("");
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const quillRef = useRef(null);
-
-  // Inputs
-  const [activeTab, setActiveTab] = useState("social_post");
-  const [socialTopic, setSocialTopic] = useState("");
-  const [socialPlatform, setSocialPlatform] = useState("instagram");
-  const [blogTopic, setBlogTopic] = useState("");
-  const [adGoal, setAdGoal] = useState("");
+  const [activeTab, setActiveTab] = useState("blog_post");
   
-  // Refinement states
-  const [refining, setRefining] = useState(false);
+  // Content State
+  const [topic, setTopic] = useState("");
+  const [editorContent, setEditorContent] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  
+  // Analysis & Refine State
+  const [analysisResult, setAnalysisResult] = useState(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [refineInstruction, setRefineInstruction] = useState("");
+  const [isRefining, setIsRefining] = useState(false);
 
   const { data: brands = [] } = useQuery({
     queryKey: ["brands"],
@@ -67,320 +51,307 @@ export default function AIWriter() {
 
   const selectedBrand = brands.find((b) => b.id === selectedBrandId);
 
-  const handleCopy = () => {
-    // Strip HTML for clipboard copy if needed, or copy as HTML
-    // For now, let's copy plain text from the editor
-    if (quillRef.current) {
-        const plainText = quillRef.current.getEditor().getText();
-        navigator.clipboard.writeText(plainText);
-        setCopied(true);
-        toast.success("Metin kopyalandı!");
-        setTimeout(() => setCopied(false), 2000);
+  const handleGenerate = async () => {
+    if (!selectedBrandId) {
+      toast.error("Lütfen bir marka seçin");
+      return;
     }
-  };
-
-  const generateText = async () => {
-    if (!selectedBrand) {
-      toast.error("Lütfen önce bir marka seçin.");
+    if (!topic) {
+      toast.error("Lütfen bir konu girin");
       return;
     }
 
     setIsGenerating(true);
-    // Keep existing content if user wants to append? For now, replace.
-    // Or maybe we should append if editor is not empty? Let's just set for now.
-    
-    let prompt = "";
-    const brandContext = `
-      Marka Bilgileri:
-      - İsim: ${selectedBrand.brand_name}
-      - Sektör: ${selectedBrand.industry || "Belirtilmemiş"}
-      - Ton: ${selectedBrand.tone || "Profesyonel"}
-      - Hedef Kitle: ${selectedBrand.target_audience || "Genel"}
-      - Marka Değerleri: ${selectedBrand.brand_values?.join(", ") || ""}
-      - Açıklama: ${selectedBrand.description || ""}
-    `;
-
-    if (activeTab === "social_post") {
-      prompt = `
-        ${brandContext}
-        
-        GÖREV: ${socialPlatform} için bir sosyal medya gönderisi hazırla.
-        Konu: ${socialTopic}
-        
-        KURALLAR:
-        1. Markanın tonuna (${selectedBrand.tone}) %100 sadık kal.
-        2. Platformun dinamiklerine uygun ol (${socialPlatform}).
-        3. Emojileri doğru ve kararında kullan.
-        4. Hashtag önerileri ekle (5-6 adet).
-        5. HTML formatında (paragraflar, listeler) çıktı ver.
-        6. DİL: Türkçe.
-      `;
-    } else if (activeTab === "blog_post") {
-      prompt = `
-        ${brandContext}
-        
-        GÖREV: SEO uyumlu, ilgi çekici bir blog yazısı taslağı oluştur.
-        Konu: ${blogTopic}
-        
-        KURALLAR:
-        1. İlgi çekici bir H1 başlık yaz.
-        2. Giriş, Gelişme (H2 alt başlıklar ile) ve Sonuç bölümleri olsun.
-        3. Markanın uzmanlığını göster.
-        4. Okuması kolay, akıcı bir dil kullan.
-        5. HTML formatında çıktı ver (h1, h2, p, ul/li etiketlerini kullan).
-        6. DİL: Türkçe.
-      `;
-    } else if (activeTab === "ad_copy") {
-      prompt = `
-        ${brandContext}
-        
-        GÖREV: Yüksek dönüşüm hedefleyen bir reklam metni yaz.
-        Hedef/Kampanya: ${adGoal}
-        
-        KURALLAR:
-        1. Çarpıcı bir ana başlık (Headline).
-        2. Sorun-Çözüm veya Fayda odaklı gövde metni.
-        3. Güçlü bir Call-to-Action (Harekete Geçirici Mesaj).
-        4. Marka tonuna uygun.
-        5. HTML formatında çıktı ver.
-        6. DİL: Türkçe.
-      `;
-    }
-
+    setAnalysisResult(null);
     try {
-      const result = await base44.integrations.Core.InvokeLLM({
-        prompt: prompt,
+      const { data } = await base44.functions.invoke("aiWriter", {
+        action: "generate",
+        brand_id: selectedBrandId,
+        type: activeTab,
+        topic: topic
       });
-      setGeneratedText(result); // ReactQuill will render this HTML
+      
+      setEditorContent(data.output);
     } catch (error) {
-      console.error("Generation error:", error);
-      toast.error("İçerik oluşturulurken bir hata oluştu.");
+      console.error(error);
+      toast.error("İçerik oluşturulamadı");
     } finally {
       setIsGenerating(false);
     }
   };
 
-  const refineText = async (instruction) => {
-    if (!generatedText) return;
-    setRefining(true);
-
-    const currentContent = generatedText;
-    
-    const prompt = `
-      Aşağıdaki metni belirtilen yönergeye göre yeniden düzenle.
-      
-      MARKA BAĞLAMI:
-      Ton: ${selectedBrand?.tone || "Profesyonel"}
-      Hedef Kitle: ${selectedBrand?.target_audience || "Genel"}
-      
-      YÖNERGE: ${instruction}
-      
-      MEVCUT METİN:
-      ${currentContent}
-      
-      Sadece revize edilmiş metni HTML formatında döndür.
-    `;
-
+  const handleAnalyze = async () => {
+    if (!editorContent || editorContent === "<p><br></p>") {
+      toast.error("Analiz edilecek içerik yok");
+      return;
+    }
+    setIsAnalyzing(true);
     try {
-        const result = await base44.integrations.Core.InvokeLLM({
-          prompt: prompt,
-        });
-        setGeneratedText(result);
-        toast.success("Metin güncellendi!");
-      } catch (error) {
-        toast.error("Düzenleme başarısız oldu.");
-      } finally {
-        setRefining(false);
-      }
+      const { data } = await base44.functions.invoke("aiWriter", {
+        action: "analyze",
+        brand_id: selectedBrandId,
+        current_text: editorContent
+      });
+      setAnalysisResult(data.output);
+    } catch (error) {
+      console.error(error);
+      toast.error("Analiz başarısız");
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  const handleRefine = async () => {
+    if (!refineInstruction) return;
+    setIsRefining(true);
+    try {
+      const { data } = await base44.functions.invoke("aiWriter", {
+        action: "refine",
+        brand_id: selectedBrandId,
+        current_text: editorContent,
+        instructions: refineInstruction
+      });
+      setEditorContent(data.output);
+      setRefineInstruction("");
+      toast.success("İçerik güncellendi");
+    } catch (error) {
+      console.error(error);
+      toast.error("İyileştirme başarısız");
+    } finally {
+      setIsRefining(false);
+    }
+  };
+
+  const handleSaveDraft = async () => {
+     // Optional: Save to Content entity logic could go here
+     toast.success("Taslak kaydedildi (simülasyon)");
+  };
+
+  const modules = {
+    toolbar: [
+      [{ 'header': [1, 2, 3, false] }],
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+      ['clean']
+    ],
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white p-4 md:p-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8 flex justify-between items-end">
+    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="mb-8 flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-              <Sparkles className="text-[#a3e635]" />
-              AI İçerik Stüdyosu
+              <PenTool className="w-8 h-8 text-[#a3e635]" />
+              AI Yazar & Editör
             </h1>
             <p className="text-white/60">
-              Markanızın DNA'sıyla uyumlu, profesyonel içerikler üretin ve düzenleyin.
+              Marka DNA'nıza uygun blog yazıları, reklamlar ve sosyal medya içerikleri üretin.
             </p>
           </div>
           
-          <div className="flex items-center gap-2">
-            <div className="bg-white/10 rounded-lg p-1 flex items-center gap-2 px-3 border border-white/10">
-                <span className="text-xs text-white/50">Seçili Marka:</span>
-                <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
-                    <SelectTrigger className="w-[180px] bg-transparent border-0 text-white h-8 focus:ring-0">
-                        <SelectValue placeholder="Marka Seçin" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {brands.map((brand) => (
-                        <SelectItem key={brand.id} value={brand.id}>
-                            {brand.brand_name}
-                        </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-            </div>
+          <div className="w-64">
+            <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
+              <SelectTrigger className="bg-white/10 border-white/20 text-white backdrop-blur-xl">
+                <SelectValue placeholder="Marka Seçin" />
+              </SelectTrigger>
+              <SelectContent>
+                {brands.map((brand) => (
+                  <SelectItem key={brand.id} value={brand.id}>
+                    {brand.brand_name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
-        {!selectedBrand ? (
-             <div className="flex flex-col items-center justify-center py-20 bg-black/20 rounded-2xl border border-dashed border-white/10">
-                <Megaphone className="w-12 h-12 text-white/20 mb-4" />
-                <h3 className="text-xl font-medium mb-2">Başlamak için Marka Seçin</h3>
-                <p className="text-white/50 mb-6 text-center max-w-md">
-                    İçerik üretmek için sağ üst köşeden çalışmak istediğiniz markayı seçin.
-                </p>
-             </div>
-        ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column: Input Controls (4 cols) */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="bg-[#252525] border border-white/10 rounded-2xl p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Editor Area */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="w-full bg-black/20 border border-white/5 p-1 rounded-xl mb-6 grid grid-cols-3">
-                  <TabsTrigger value="social_post" className="text-xs data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
-                    Sosyal
+                <TabsList className="w-full bg-black/20 p-1 mb-6">
+                  <TabsTrigger value="blog_post" className="flex-1 data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
+                    <PenTool className="w-4 h-4 mr-2" /> Blog Yazısı
                   </TabsTrigger>
-                  <TabsTrigger value="blog_post" className="text-xs data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
-                    Blog
+                  <TabsTrigger value="ad_copy" className="flex-1 data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
+                    <Megaphone className="w-4 h-4 mr-2" /> Reklam Metni
                   </TabsTrigger>
-                  <TabsTrigger value="ad_copy" className="text-xs data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
-                    Reklam
+                  <TabsTrigger value="social" className="flex-1 data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
+                    <Share2 className="w-4 h-4 mr-2" /> Sosyal Medya
                   </TabsTrigger>
                 </TabsList>
 
                 <div className="space-y-4">
-                  <TabsContent value="social_post" className="mt-0 space-y-4">
-                    <div>
-                        <label className="text-sm text-white/80 mb-2 block">Platform</label>
-                        <Select value={socialPlatform} onValueChange={setSocialPlatform}>
-                            <SelectTrigger className="w-full bg-white/5 border-white/10 text-white">
-                                <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="instagram">Instagram</SelectItem>
-                                <SelectItem value="twitter">X (Twitter)</SelectItem>
-                                <SelectItem value="linkedin">LinkedIn</SelectItem>
-                                <SelectItem value="facebook">Facebook</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                    <div>
-                      <label className="text-sm text-white/80 mb-2 block">Gönderi Konusu</label>
-                      <Textarea 
-                        placeholder="Örn: Yeni yaz koleksiyonumuzun lansmanı..."
-                        className="min-h-[120px] bg-white/5 border-white/10 text-white placeholder:text-white/30"
-                        value={socialTopic}
-                        onChange={(e) => setSocialTopic(e.target.value)}
+                  <div>
+                    <label className="text-sm text-white/60 mb-2 block">
+                      {activeTab === "blog_post" ? "Blog Konusu / Başlığı" : 
+                       activeTab === "ad_copy" ? "Ürün / Kampanya Konusu" : 
+                       "Gönderi Konusu"}
+                    </label>
+                    <div className="flex gap-2">
+                      <Input 
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                        placeholder="Örn: Sürdürülebilir modanın geleceği..."
+                        className="bg-white/5 border-white/10 text-white"
                       />
+                      <Button 
+                        onClick={handleGenerate} 
+                        disabled={isGenerating || !selectedBrandId}
+                        className="bg-[#a3e635] text-black hover:bg-[#92d629] min-w-[140px]"
+                      >
+                        {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
+                        Oluştur
+                      </Button>
                     </div>
-                  </TabsContent>
+                  </div>
 
-                  <TabsContent value="blog_post" className="mt-0 space-y-4">
-                    <div>
-                      <label className="text-sm text-white/80 mb-2 block">Blog Konusu</label>
-                      <Textarea 
-                        placeholder="Örn: 2026 Sürdürülebilir Moda Trendleri..."
-                        className="min-h-[120px] bg-white/5 border-white/10 text-white placeholder:text-white/30"
-                        value={blogTopic}
-                        onChange={(e) => setBlogTopic(e.target.value)}
-                      />
-                    </div>
-                  </TabsContent>
-
-                  <TabsContent value="ad_copy" className="mt-0 space-y-4">
-                    <div>
-                      <label className="text-sm text-white/80 mb-2 block">Reklam Hedefi / Ürün</label>
-                      <Textarea 
-                        placeholder="Örn: Premium üyelik için %20 indirim kampanyası..."
-                        className="min-h-[120px] bg-white/5 border-white/10 text-white placeholder:text-white/30"
-                        value={adGoal}
-                        onChange={(e) => setAdGoal(e.target.value)}
-                      />
-                    </div>
-                  </TabsContent>
-
-                  <Button 
-                    onClick={generateText}
-                    disabled={isGenerating}
-                    className="w-full bg-[#a3e635] text-black hover:bg-[#92d629] mt-4 h-12"
-                  >
-                    {isGenerating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <Sparkles className="w-4 h-4 mr-2" />}
-                    Taslak Oluştur
-                  </Button>
+                  <div className="bg-white rounded-xl overflow-hidden text-black min-h-[500px]">
+                    <ReactQuill 
+                      theme="snow"
+                      value={editorContent}
+                      onChange={setEditorContent}
+                      modules={modules}
+                      className="h-[450px]"
+                    />
+                  </div>
+                  
+                  <div className="flex justify-between pt-4">
+                    <Button 
+                      variant="ghost" 
+                      onClick={() => {navigator.clipboard.writeText(editorContent.replace(/<[^>]*>?/gm, '')); toast.success("Metin kopyalandı")}}
+                      className="text-white/60 hover:text-white"
+                    >
+                      <Copy className="w-4 h-4 mr-2" />
+                      Metni Kopyala
+                    </Button>
+                    {/* <Button 
+                      onClick={handleSaveDraft}
+                      className="bg-blue-600 hover:bg-blue-700"
+                    >
+                      <Save className="w-4 h-4 mr-2" />
+                      Taslağı Kaydet
+                    </Button> */}
+                  </div>
                 </div>
               </Tabs>
             </div>
-
-            {/* AI Assistant Tools - Only visible if we have text */}
-            {generatedText && (
-                <div className="bg-[#252525] border border-white/10 rounded-2xl p-6">
-                    <h3 className="text-sm font-medium text-white/80 mb-4 flex items-center gap-2">
-                        <Wand2 className="w-4 h-4 text-[#a3e635]" />
-                        AI Asistanı
-                    </h3>
-                    <div className="grid grid-cols-2 gap-2">
-                        <Button variant="outline" size="sm" onClick={() => refineText("Daha samimi ve konuşma diline yakın hale getir")} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start">
-                           😊 Samimi Yap
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => refineText("Daha profesyonel ve kurumsal bir dil kullan")} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start">
-                           👔 Profesyonel Yap
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => refineText("Metni kısalt ve özetle")} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start">
-                           ✂️ Kısalt
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => refineText("Daha detaylı ve açıklayıcı hale getir")} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start">
-                           📝 Genişlet
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => refineText("Yazım ve dilbilgisi hatalarını düzelt")} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start col-span-2">
-                           ✨ Dilbilgisi Kontrolü
-                        </Button>
-                        <Button variant="outline" size="sm" onClick={() => refineText(`Markanın tonuna (${selectedBrand.tone}) tam olarak uygun hale getir`)} disabled={refining} className="border-white/10 hover:bg-white/5 text-xs h-auto py-2 whitespace-normal text-left justify-start col-span-2">
-                           🎯 Marka Tonuna Eşitle
-                        </Button>
-                    </div>
-                </div>
-            )}
           </div>
 
-          {/* Right Column: Collaborative Editor (8 cols) */}
-          <div className="lg:col-span-8">
-            <div className="bg-white rounded-2xl overflow-hidden h-full min-h-[600px] flex flex-col text-slate-900 shadow-xl">
-                <div className="border-b border-slate-200 bg-slate-50 p-3 flex justify-between items-center">
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
-                        <PenTool className="w-4 h-4" />
-                        Editör
-                    </div>
-                    <div className="flex gap-2">
-                        <Button variant="ghost" size="sm" onClick={handleCopy} className="text-slate-600 hover:text-slate-900 hover:bg-slate-200">
-                            {copied ? <Check className="w-4 h-4 mr-1" /> : <Copy className="w-4 h-4 mr-1" />}
-                            {copied ? "Kopyalandı" : "Kopyala"}
-                        </Button>
-                    </div>
-                </div>
-                
-                <ReactQuill 
-                    ref={quillRef}
-                    theme="snow"
-                    value={generatedText}
-                    onChange={setGeneratedText}
-                    modules={modules}
-                    className="flex-1 flex flex-col h-full [&>.ql-container]:flex-1 [&>.ql-container]:text-lg [&>.ql-container]:font-sans"
-                    placeholder="AI ile içerik üretmek için soldaki paneli kullanın veya buraya yazmaya başlayın..."
+          {/* Sidebar: AI Tools */}
+          <div className="space-y-6">
+            {/* Tone Analysis Card */}
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold flex items-center gap-2">
+                  <SearchCheck className="w-5 h-5 text-blue-400" />
+                  Marka Uyumluluk Analizi
+                </h3>
+              </div>
+              
+              <p className="text-sm text-white/60 mb-4">
+                İçeriğin marka tonuna ve hedef kitlenize uygunluğunu kontrol edin.
+              </p>
+
+              <Button 
+                onClick={handleAnalyze}
+                disabled={isAnalyzing || !editorContent}
+                variant="outline" 
+                className="w-full border-blue-500/30 text-blue-300 hover:bg-blue-500/10 mb-4"
+              >
+                {isAnalyzing ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <SearchCheck className="w-4 h-4 mr-2" />}
+                Analiz Et
+              </Button>
+
+              <AnimatePresence>
+                {analysisResult && (
+                  <motion.div 
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 text-sm text-white/90 overflow-hidden"
+                  >
+                    <div className="prose prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: analysisResult }} />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Refine / Edit Card */}
+            <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+              <h3 className="font-semibold flex items-center gap-2 mb-4">
+                <Wand2 className="w-5 h-5 text-purple-400" />
+                AI ile Düzenle
+              </h3>
+              
+              <div className="space-y-3">
+                <Input 
+                  value={refineInstruction}
+                  onChange={(e) => setRefineInstruction(e.target.value)}
+                  placeholder="Örn: Daha samimi bir dil kullan, kısalt..."
+                  className="bg-white/5 border-white/10 text-white text-sm"
                 />
                 
-                <div className="bg-slate-50 p-3 border-t border-slate-200 text-xs text-slate-400 flex justify-between">
-                    <span>{generatedText.replace(/<[^>]*>/g, '').length} karakter</span>
-                    <span>AI Co-Pilot Aktif</span>
+                <div className="grid grid-cols-2 gap-2">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setRefineInstruction("Daha samimi ve eğlenceli yap")}
+                    className="text-xs border-white/10 text-white/60 hover:text-white"
+                  >
+                    Daha Samimi
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setRefineInstruction("Daha kısa ve öz yap")}
+                    className="text-xs border-white/10 text-white/60 hover:text-white"
+                  >
+                    Daha Kısa
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setRefineInstruction("SEO uyumlu hale getir")}
+                    className="text-xs border-white/10 text-white/60 hover:text-white"
+                  >
+                    SEO Uyumlu
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setRefineInstruction("Harekete geçirici mesaj ekle")}
+                    className="text-xs border-white/10 text-white/60 hover:text-white"
+                  >
+                    CTA Ekle
+                  </Button>
                 </div>
+
+                <Button 
+                  onClick={handleRefine}
+                  disabled={isRefining || !refineInstruction}
+                  className="w-full bg-purple-600 hover:bg-purple-700 text-white mt-2"
+                >
+                  {isRefining ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <RotateCcw className="w-4 h-4 mr-2" />}
+                  Uygula
+                </Button>
+              </div>
             </div>
+
+            {selectedBrand && (
+              <div className="bg-[#2D4044]/50 backdrop-blur-xl border border-white/10 rounded-2xl p-6 opacity-60">
+                 <h4 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-3">Aktif Marka DNA'sı</h4>
+                 <div className="space-y-2 text-sm">
+                    <p><span className="text-white/40">Ton:</span> {selectedBrand.tone}</p>
+                    <p><span className="text-white/40">Kişilik:</span> {selectedBrand.brand_personality}</p>
+                    <p><span className="text-white/40">Hedef:</span> {selectedBrand.target_audience}</p>
+                 </div>
+              </div>
+            )}
           </div>
         </div>
-        )}
       </div>
     </div>
   );
