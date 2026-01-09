@@ -10,58 +10,27 @@ Deno.serve(async (req) => {
     }
 
     const { prompt, schema } = await req.json();
-    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
 
-    if (!GEMINI_API_KEY) {
-      return Response.json({ error: 'GEMINI_API_KEY is not set' }, { status: 500 });
-    }
-
-    // Using Gemini 1.5 Flash (Specific version)
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-001:generateContent?key=${GEMINI_API_KEY}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{ text: "You are a helpful AI. " + prompt }]
-          }],
-          generationConfig: {
-            // response_mime_type: "application/json", // gemini-pro 1.0 might not support this field reliably, better to let it generate text and parse
-            temperature: 0.7,
-          }
-        })
+    // Use built-in integration instead of direct fetch
+    // This handles model selection and authentication automatically
+    const response = await base44.integrations.Core.InvokeLLM({
+      prompt: prompt,
+      response_json_schema: {
+          type: "object",
+          properties: {
+              caption: { type: "string" },
+              hashtags: { type: "array", items: { type: "string" } },
+              image_prompt: { type: "string" }
+          },
+          required: ["caption", "hashtags", "image_prompt"]
       }
-    );
+    });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      return Response.json({ error: `Gemini API error: ${errorText}` }, { status: 500 });
-    }
-
-    const data = await response.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    
-    if (!text) {
-       return Response.json({ error: 'No content generated' }, { status: 500 });
-    }
-
-    let parsed;
-    try {
-      // Robust JSON extraction: find the first '{' and the last '}'
-      const jsonMatch = text.match(/\{[\s\S]*\}/);
-      const jsonString = jsonMatch ? jsonMatch[0] : text;
-      
-      parsed = JSON.parse(jsonString);
-    } catch (e) {
-      console.error("JSON Parse Error:", e);
-      console.error("Raw Text from Gemini:", text);
-      return Response.json({ error: 'Failed to parse JSON response: ' + e.message, raw_text: text }, { status: 500 });
-    }
-
-    return Response.json(parsed);
+    // InvokeLLM with response_json_schema returns an object, not string
+    return Response.json(response);
 
   } catch (error) {
+    console.error("Generate Content Error:", error);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });
