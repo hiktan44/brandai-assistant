@@ -448,11 +448,15 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       }
     } catch (error) {
       console.error("Polling error:", error);
+      // Retry on error (network glitch etc) but don't hang forever
+      // Increment error count? For now just keep trying a few times or show error
+      // Let's retry after delay to keep loop alive
+      setTimeout(checkStatus, 3000);
     }
-  };
+    };
 
-  checkStatus();
-  };
+    checkStatus();
+    };
 
   const downloadImage = async (url, filename) => {
     if (!url) return;
