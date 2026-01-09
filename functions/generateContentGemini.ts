@@ -51,12 +51,15 @@ Deno.serve(async (req) => {
 
     let parsed;
     try {
-      // Clean up potential markdown code blocks
-      const cleanedText = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/g, '');
-      parsed = JSON.parse(cleanedText);
+      // Robust JSON extraction: find the first '{' and the last '}'
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      const jsonString = jsonMatch ? jsonMatch[0] : text;
+      
+      parsed = JSON.parse(jsonString);
     } catch (e) {
-      console.error("JSON Parse Error:", e, "Text:", text);
-      return Response.json({ error: 'Failed to parse JSON response: ' + e.message }, { status: 500 });
+      console.error("JSON Parse Error:", e);
+      console.error("Raw Text from Gemini:", text);
+      return Response.json({ error: 'Failed to parse JSON response: ' + e.message, raw_text: text }, { status: 500 });
     }
 
     return Response.json(parsed);
