@@ -177,7 +177,7 @@ export default function BrandAssets() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#1a1a1a] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
       </div>
     );
@@ -185,7 +185,7 @@ export default function BrandAssets() {
 
   if (isError || !brand) {
     return (
-      <div className="min-h-screen bg-[#1a1a1a] text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white flex flex-col items-center justify-center p-6 text-center">
         <h1 className="text-2xl font-bold mb-4">Marka Bulunamadı</h1>
         <p className="text-white/50 mb-6">Aradığınız marka mevcut değil.</p>
         <Link to={createPageUrl("Brands")}>
@@ -198,7 +198,7 @@ export default function BrandAssets() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white">
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -216,7 +216,7 @@ export default function BrandAssets() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-[#252525] border border-white/10">
+          <TabsList className="bg-black/20 border border-white/10">
             <TabsTrigger value="logos" className="data-[state=active]:bg-[#a3e635] data-[state=active]:text-black">
               <ImageIcon className="w-4 h-4 mr-2" />
               Logolar
@@ -241,11 +241,11 @@ export default function BrandAssets() {
 
           {/* Logos Tab */}
           <TabsContent value="logos" className="space-y-6">
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-4">Logo Varyasyonları</h3>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                 {["primary", "secondary", "icon", "white", "black"].map((variation) => (
-                  <div key={variation} className="bg-[#1a1a1a] rounded-xl p-4 border border-white/10">
+                  <div key={variation} className="bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] rounded-xl p-4 border border-white/10">
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-sm text-white/60 capitalize">
                         {variation === "primary" ? "Ana Logo" :
@@ -316,7 +316,7 @@ export default function BrandAssets() {
             </div>
 
             {/* Logo Usage Guidelines */}
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-4">Kullanım Kuralları</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -349,7 +349,7 @@ export default function BrandAssets() {
 
           {/* Colors Tab */}
           <TabsContent value="colors" className="space-y-6">
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-lg font-semibold">Renk Paleti</h3>
                 <Button
@@ -410,7 +410,7 @@ export default function BrandAssets() {
 
           {/* Fonts Tab */}
           <TabsContent value="fonts" className="space-y-6">
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <h3 className="text-lg font-semibold mb-4">Yazı Tipi Bilgileri</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
@@ -493,7 +493,7 @@ export default function BrandAssets() {
 
           {/* Images Tab */}
           <TabsContent value="images" className="space-y-6">
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg font-semibold">Marka Görselleri</h3>
@@ -523,7 +523,7 @@ export default function BrandAssets() {
                       transition={{ delay: i * 0.05 }}
                       className="group relative"
                     >
-                      <div className="aspect-square rounded-xl overflow-hidden bg-[#1a1a1a]">
+                      <div className="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9]">
                         <SafeImage
                           src={imageUrl}
                           alt=""
@@ -562,7 +562,7 @@ export default function BrandAssets() {
 
           {/* Guidelines Tab */}
           <TabsContent value="guidelines" className="space-y-6">
-            <div className="bg-[#252525] rounded-2xl p-6">
+            <div className="bg-black/20 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg font-semibold">Marka Kılavuzu</h3>
@@ -585,7 +585,7 @@ export default function BrandAssets() {
               </div>
 
               {brand.brand_guidelines_url ? (
-                <div className="bg-[#1a1a1a] rounded-xl p-8 border border-white/10">
+                <div className="bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] rounded-xl p-8 border border-white/10">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-16 h-16 rounded-xl bg-red-500/20 flex items-center justify-center">
                       <FileText className="w-8 h-8 text-red-400" />
@@ -650,7 +650,7 @@ export default function BrandAssets() {
 
       {/* Add Color Dialog */}
       <Dialog open={showAddColorDialog} onOpenChange={setShowAddColorDialog}>
-        <DialogContent className="max-w-sm bg-[#252525] border-white/10 text-white">
+        <DialogContent className="max-w-sm bg-black/20 border-white/10 text-white">
           <DialogHeader>
             <DialogTitle>Yeni Renk Ekle</DialogTitle>
           </DialogHeader>
@@ -692,7 +692,7 @@ export default function BrandAssets() {
 
       {uploading && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-[#252525] rounded-2xl p-8 text-center">
+          <div className="bg-black/20 rounded-2xl p-8 text-center">
             <Loader2 className="w-12 h-12 animate-spin text-[#a3e635] mx-auto mb-4" />
             <p className="text-white">Yükleniyor...</p>
           </div>
