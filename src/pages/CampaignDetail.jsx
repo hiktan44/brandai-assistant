@@ -108,6 +108,7 @@ export default function CampaignDetail() {
         batches.push(Array.from({ length: Math.min(batchSize, count - i) }, (_, index) => i + index));
     }
 
+    let successCount = 0;
     for (const batch of batches) {
         await Promise.all(batch.map(async (i) => {
             const platform = selectedPlatforms[i % selectedPlatforms.length];
@@ -162,6 +163,7 @@ Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
                     visual_style: visualStyle,
                     reference_image_url: referenceStrategy === "custom" ? customImage : null
                 });
+                successCount++;
             } catch (err) {
                 console.error(`Variation ${i+1} generation failed:`, err);
             }
@@ -169,6 +171,9 @@ Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
     }
 
     setGenerating(false);
+    if (successCount === 0) {
+        alert("Varyasyon üretimi sırasında bir hata oluştu. Lütfen tekrar deneyin.");
+    }
     refetchContents();
   };
 

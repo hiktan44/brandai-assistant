@@ -51,9 +51,12 @@ Deno.serve(async (req) => {
 
     let parsed;
     try {
-      parsed = JSON.parse(text);
+      // Clean up potential markdown code blocks
+      const cleanedText = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/g, '');
+      parsed = JSON.parse(cleanedText);
     } catch (e) {
-      return Response.json({ error: 'Failed to parse JSON response' }, { status: 500 });
+      console.error("JSON Parse Error:", e, "Text:", text);
+      return Response.json({ error: 'Failed to parse JSON response: ' + e.message }, { status: 500 });
     }
 
     return Response.json(parsed);
