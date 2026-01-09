@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
 
     // Check status of the request
     // Using the requests endpoint for status
-    const response = await fetch(`https://queue.fal.run/fal-ai/stable-video-diffusion-xt/requests/${prediction_id}`, {
+    const response = await fetch(`https://queue.fal.run/fal-ai/fast-svd/requests/${prediction_id}`, {
       headers: {
         "Authorization": `Key ${FAL_KEY}`,
         "Content-Type": "application/json",

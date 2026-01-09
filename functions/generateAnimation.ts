@@ -20,8 +20,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'FAL_KEY not configured' }, { status: 500 });
     }
 
-    // Using Fal.ai Stable Video Diffusion XT
-    const response = await fetch("https://queue.fal.run/fal-ai/stable-video-diffusion-xt", {
+    // Using Fal.ai Fast SVD
+    const response = await fetch("https://queue.fal.run/fal-ai/fast-svd", {
       method: "POST",
       headers: {
         "Authorization": `Key ${FAL_KEY}`,
