@@ -113,7 +113,7 @@ export default function Gallery() {
     : contents.filter(c => c.platform === platformFilter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#F4E87A]/30 rounded-full blur-3xl" />
@@ -124,24 +124,24 @@ export default function Gallery() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to={createPageUrl("Home")} className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
           </Link>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("ContentCalendar")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Brands")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Markalarım
               </Button>
             </Link>
@@ -154,19 +154,19 @@ export default function Gallery() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold mb-2">İçerik Galerisi</h1>
-              <p className="text-slate-900/50">Ürettiğiniz tüm içerikler burada</p>
+              <p className="text-black/50">Ürettiğiniz tüm içerikler burada</p>
             </div>
             
             {/* Platform Filter */}
             <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-slate-900/40" />
+              <Filter className="w-4 h-4 text-black/40" />
               <div className="flex gap-2">
                 <button
                   onClick={() => setPlatformFilter("all")}
                   className={`px-4 py-2 rounded-lg text-sm transition-all ${
                     platformFilter === "all"
-                      ? "bg-violet-500 text-white"
-                      : "bg-white/60 text-slate-900/60 hover:bg-white/10"
+                      ? "bg-orange-500 text-white"
+                      : "bg-white/60 text-black/60 hover:bg-white/10"
                   }`}
                 >
                   Tümü
@@ -177,8 +177,8 @@ export default function Gallery() {
                     onClick={() => setPlatformFilter(key)}
                     className={`p-2 rounded-lg transition-all ${
                       platformFilter === key
-                        ? "bg-violet-500 text-white"
-                        : "bg-white/60 text-slate-900/60 hover:bg-white/10"
+                        ? "bg-orange-500 text-white"
+                        : "bg-white/60 text-black/60 hover:bg-white/10"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -190,17 +190,17 @@ export default function Gallery() {
 
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-violet-400" />
+              <Loader2 className="w-8 h-8 animate-spin text-orange-600" />
             </div>
           ) : filteredContents.length === 0 ? (
             <div className="text-center py-20">
               <div className="w-20 h-20 rounded-2xl bg-white/60 flex items-center justify-center mx-auto mb-6">
-                <Sparkles className="w-10 h-10 text-slate-900/30" />
+                <Sparkles className="w-10 h-10 text-black/30" />
               </div>
               <h3 className="text-xl font-medium mb-2">Henüz içerik yok</h3>
-              <p className="text-slate-900/50 mb-6">Marka analizi yaparak içerik üretmeye başlayın</p>
+              <p className="text-black/50 mb-6">Marka analizi yaparak içerik üretmeye başlayın</p>
               <Link to={createPageUrl("Brands")}>
-                <Button className="bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl">
+                <Button className="bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl">
                   Markalara Git
                 </Button>
               </Link>
@@ -227,7 +227,7 @@ export default function Gallery() {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
-                          <Sparkles className="w-8 h-8 text-slate-900/20" />
+                          <Sparkles className="w-8 h-8 text-black/20" />
                         </div>
                       )}
                       
@@ -237,7 +237,7 @@ export default function Gallery() {
                           <p className="text-white text-sm line-clamp-2 mb-2">
                             {content.caption}
                           </p>
-                          <span className="text-xs text-slate-900/60">{getBrandName(content.brand_id)}</span>
+                          <span className="text-xs text-black/60">{getBrandName(content.brand_id)}</span>
                         </div>
                       </div>
 
@@ -297,11 +297,11 @@ export default function Gallery() {
 
               {/* Caption */}
               <div className="bg-white/60 rounded-xl p-4">
-                <p className="text-slate-900/90 whitespace-pre-wrap">{selectedContent.caption}</p>
+                <p className="text-black/90 whitespace-pre-wrap">{selectedContent.caption}</p>
                 {selectedContent.hashtags?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-3 pt-3 border-t border-slate-900/10">
                     {selectedContent.hashtags.map((tag, i) => (
-                      <span key={i} className="text-violet-400 text-sm">#{tag}</span>
+                      <span key={i} className="text-orange-600 text-sm">#{tag}</span>
                     ))}
                   </div>
                 )}
@@ -320,7 +320,7 @@ export default function Gallery() {
                 {selectedContent.image_url && (
                   <>
                     <Link to={createPageUrl("ImageEditor") + `?id=${selectedContent.id}`}>
-                      <Button className="bg-violet-500 hover:bg-violet-600">
+                      <Button className="bg-orange-500 hover:bg-orange-600">
                         <Edit className="w-4 h-4 mr-2" />
                         Düzenle
                       </Button>
@@ -334,7 +334,7 @@ export default function Gallery() {
                     </Button>
                     <Button
                       onClick={downloadImage}
-                      className="bg-gradient-to-r from-violet-500 to-indigo-600"
+                      className="bg-gradient-to-r from-orange-500 to-orange-600"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       İndir

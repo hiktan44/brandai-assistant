@@ -137,7 +137,7 @@ export default function AIWriter() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 flex items-center justify-between">
           <div>
@@ -145,7 +145,7 @@ export default function AIWriter() {
               <PenTool className="w-8 h-8 text-[#a3e635]" />
               AI Yazar & Editör
             </h1>
-            <p className="text-slate-900/60">
+            <p className="text-black/60">
               Marka DNA'nıza uygun blog yazıları, reklamlar ve sosyal medya içerikleri üretin.
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function AIWriter() {
 
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm text-slate-900/60 mb-2 block">
+                    <label className="text-sm text-black/60 mb-2 block">
                       {activeTab === "blog_post" ? "Blog Konusu / Başlığı" : 
                        activeTab === "ad_copy" ? "Ürün / Kampanya Konusu" : 
                        "Gönderi Konusu"}
@@ -195,7 +195,7 @@ export default function AIWriter() {
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         placeholder="Örn: Sürdürülebilir modanın geleceği..."
-                        className="bg-gradient-to-br from-violet-500/10 to-indigo-500/10 border-slate-900/10 text-white"
+                        className="bg-gradient-to-br from-orange-500/10 to-indigo-500/10 border-slate-900/10 text-white"
                       />
                       <Button 
                         onClick={handleGenerate} 
@@ -222,7 +222,7 @@ export default function AIWriter() {
                     <Button 
                       variant="ghost" 
                       onClick={() => {navigator.clipboard.writeText(editorContent.replace(/<[^>]*>?/gm, '')); toast.success("Metin kopyalandı")}}
-                      className="text-slate-900/60 hover:text-slate-900"
+                      className="text-black/60 hover:text-black"
                     >
                       <Copy className="w-4 h-4 mr-2" />
                       Metni Kopyala
@@ -251,7 +251,7 @@ export default function AIWriter() {
                 </h3>
               </div>
               
-              <p className="text-sm text-slate-900/60 mb-4">
+              <p className="text-sm text-black/60 mb-4">
                 İçeriğin marka tonuna ve hedef kitlenize uygunluğunu kontrol edin.
               </p>
 
@@ -271,7 +271,7 @@ export default function AIWriter() {
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    className="bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 text-sm text-slate-900/90 overflow-hidden"
+                    className="bg-blue-900/20 border border-blue-500/20 rounded-xl p-4 text-sm text-black/90 overflow-hidden"
                   >
                     <div className="prose prose-invert prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: analysisResult }} />
                   </motion.div>
@@ -291,7 +291,7 @@ export default function AIWriter() {
                   value={refineInstruction}
                   onChange={(e) => setRefineInstruction(e.target.value)}
                   placeholder="Örn: Daha samimi bir dil kullan, kısalt..."
-                  className="bg-gradient-to-br from-violet-500/10 to-indigo-500/10 border-slate-900/10 text-white text-sm"
+                  className="bg-gradient-to-br from-orange-500/10 to-indigo-500/10 border-slate-900/10 text-white text-sm"
                 />
                 
                 <div className="grid grid-cols-2 gap-2">
@@ -299,7 +299,7 @@ export default function AIWriter() {
                     variant="outline" 
                     size="sm"
                     onClick={() => setRefineInstruction("Daha samimi ve eğlenceli yap")}
-                    className="text-xs border-slate-900/10 text-slate-900/60 hover:text-slate-900"
+                    className="text-xs border-slate-900/10 text-black/60 hover:text-black"
                   >
                     Daha Samimi
                   </Button>
@@ -307,7 +307,7 @@ export default function AIWriter() {
                     variant="outline" 
                     size="sm"
                     onClick={() => setRefineInstruction("Daha kısa ve öz yap")}
-                    className="text-xs border-slate-900/10 text-slate-900/60 hover:text-slate-900"
+                    className="text-xs border-slate-900/10 text-black/60 hover:text-black"
                   >
                     Daha Kısa
                   </Button>
@@ -315,7 +315,7 @@ export default function AIWriter() {
                     variant="outline" 
                     size="sm"
                     onClick={() => setRefineInstruction("SEO uyumlu hale getir")}
-                    className="text-xs border-slate-900/10 text-slate-900/60 hover:text-slate-900"
+                    className="text-xs border-slate-900/10 text-black/60 hover:text-black"
                   >
                     SEO Uyumlu
                   </Button>
@@ -323,7 +323,7 @@ export default function AIWriter() {
                     variant="outline" 
                     size="sm"
                     onClick={() => setRefineInstruction("Harekete geçirici mesaj ekle")}
-                    className="text-xs border-slate-900/10 text-slate-900/60 hover:text-slate-900"
+                    className="text-xs border-slate-900/10 text-black/60 hover:text-black"
                   >
                     CTA Ekle
                   </Button>
@@ -342,11 +342,11 @@ export default function AIWriter() {
 
             {selectedBrand && (
               <div className="bg-gradient-to-br from-[#2D4044]/70 to-[#2D4044]/30 backdrop-blur-xl border border-slate-900/10 rounded-2xl p-6 opacity-60">
-                 <h4 className="text-xs font-bold uppercase tracking-widest text-slate-900/40 mb-3">Aktif Marka DNA'sı</h4>
+                 <h4 className="text-xs font-bold uppercase tracking-widest text-black/40 mb-3">Aktif Marka DNA'sı</h4>
                  <div className="space-y-2 text-sm">
-                    <p><span className="text-slate-900/40">Ton:</span> {selectedBrand.tone}</p>
-                    <p><span className="text-slate-900/40">Kişilik:</span> {selectedBrand.brand_personality}</p>
-                    <p><span className="text-slate-900/40">Hedef:</span> {selectedBrand.target_audience}</p>
+                    <p><span className="text-black/40">Ton:</span> {selectedBrand.tone}</p>
+                    <p><span className="text-black/40">Kişilik:</span> {selectedBrand.brand_personality}</p>
+                    <p><span className="text-black/40">Hedef:</span> {selectedBrand.target_audience}</p>
                  </div>
               </div>
             )}

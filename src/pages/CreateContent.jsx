@@ -159,14 +159,14 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
 
   if (brandLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-violet-400" />
+      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-orange-600" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#F4E87A]/30 rounded-full blur-3xl" />
@@ -180,13 +180,13 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
             variant="ghost"
             size="icon"
             onClick={() => window.history.back()}
-            className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10"
+            className="text-black/70 hover:text-black hover:bg-white/10"
           >
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
             <h1 className="text-2xl font-bold">İçerik Üret</h1>
-            <p className="text-slate-900/50 text-sm">{brand?.brand_name}</p>
+            <p className="text-black/50 text-sm">{brand?.brand_name}</p>
           </div>
           {/* Brand Colors Preview */}
           <div className="ml-auto flex gap-1">
@@ -205,7 +205,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
           <div className="space-y-6">
             {/* Platform Selection */}
             <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
-              <label className="text-sm text-slate-900/60 mb-4 block">Platform Seçin</label>
+              <label className="text-sm text-black/60 mb-4 block">Platform Seçin</label>
               <div className="grid grid-cols-2 gap-3">
                 {platforms.map((p) => {
                   const isMeta = p.id === 'instagram' || p.id === 'facebook';
@@ -240,7 +240,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
 
             {/* Content Type */}
             <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
-              <label className="text-sm text-slate-900/60 mb-4 block">İçerik Türü</label>
+              <label className="text-sm text-black/60 mb-4 block">İçerik Türü</label>
               <div className="flex flex-wrap gap-2">
                 {contentTypes.map((ct) => (
                   <button
@@ -260,17 +260,17 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
 
             {/* Topic Input */}
             <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
-              <label className="text-sm text-slate-900/60 mb-4 block">Kampanya / Konu</label>
+              <label className="text-sm text-black/60 mb-4 block">Kampanya / Konu</label>
               <Textarea
                 placeholder="Örn: Yaz indirimi, Yeni ürün lansmanı, Müşteri hikayeleri..."
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                className="bg-white/60 border-slate-900/10 text-white placeholder:text-slate-900/30 min-h-[100px] rounded-xl"
+                className="bg-white/60 border-slate-900/10 text-white placeholder:text-black/30 min-h-[100px] rounded-xl"
               />
               <Button
                 onClick={generateContent}
                 disabled={!topic || generating}
-                className="w-full mt-4 bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
+                className="w-full mt-4 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
               >
                 {generating ? (
                   <>
@@ -309,7 +309,7 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                         />
                       ) : (
                         <div className="text-center p-8">
-                          <ImageIcon className="w-12 h-12 text-slate-900/20 mx-auto mb-4" />
+                          <ImageIcon className="w-12 h-12 text-black/20 mx-auto mb-4" />
                           <Button
                             onClick={generateImage}
                             disabled={generatingImage}
@@ -335,22 +335,22 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   {/* Caption */}
                   <div className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6">
                     <div className="flex items-center justify-between mb-4">
-                      <label className="text-sm text-slate-900/60">Metin</label>
+                      <label className="text-sm text-black/60">Metin</label>
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={copyCaption}
-                        className="text-slate-900/60 hover:text-slate-900"
+                        className="text-black/60 hover:text-black"
                       >
                         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       </Button>
                     </div>
-                    <p className="text-slate-900/90 leading-relaxed whitespace-pre-wrap">
+                    <p className="text-black/90 leading-relaxed whitespace-pre-wrap">
                       {generatedContent.caption}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-4">
                       {generatedContent.hashtags?.map((tag, i) => (
-                        <span key={i} className="text-violet-400 text-sm">#{tag}</span>
+                        <span key={i} className="text-orange-600 text-sm">#{tag}</span>
                       ))}
                     </div>
                   </div>
@@ -383,9 +383,9 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
                   className="bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-12 text-center"
                 >
                   <div className="w-16 h-16 rounded-2xl bg-white/60 flex items-center justify-center mx-auto mb-4">
-                    <Sparkles className="w-8 h-8 text-slate-900/30" />
+                    <Sparkles className="w-8 h-8 text-black/30" />
                   </div>
-                  <p className="text-slate-900/40">
+                  <p className="text-black/40">
                     Kampanya konusunu girin ve <br />
                     içerik üretmeye başlayın
                   </p>

@@ -163,7 +163,7 @@ export default function Analyze() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black flex items-center justify-center p-6">
         <div className="text-center">
           <p className="text-red-400 mb-4">{error}</p>
           <Button onClick={() => window.history.back()}>Geri Dön</Button>
@@ -173,7 +173,7 @@ export default function Analyze() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
@@ -190,11 +190,11 @@ export default function Analyze() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="text-center"
             >
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-slate-900/10">
-                <Loader2 className="w-10 h-10 text-violet-400 animate-spin" />
+              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500/20 to-indigo-500/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-slate-900/10">
+                <Loader2 className="w-10 h-10 text-orange-600 animate-spin" />
               </div>
 
-              <p className="text-slate-900/50 text-sm mb-8 font-mono">{websiteUrl}</p>
+              <p className="text-black/50 text-sm mb-8 font-mono">{websiteUrl}</p>
 
               <div className="space-y-4 max-w-sm mx-auto">
                 {stages.map((s, i) => (
@@ -212,11 +212,11 @@ export default function Analyze() {
                     }`}
                   >
                     <span className="text-2xl">{s.icon}</span>
-                    <span className={i <= stage ? "text-white" : "text-slate-900/40"}>
+                    <span className={i <= stage ? "text-white" : "text-black/40"}>
                       {s.title}
                     </span>
                     {i < stage && <CheckCircle className="w-5 h-5 text-green-400 ml-auto" />}
-                    {i === stage && <Loader2 className="w-5 h-5 text-violet-400 ml-auto animate-spin" />}
+                    {i === stage && <Loader2 className="w-5 h-5 text-orange-600 ml-auto animate-spin" />}
                   </motion.div>
                 ))}
               </div>
@@ -239,7 +239,7 @@ export default function Analyze() {
                   <Sparkles className="w-10 h-10 text-white" />
                 </motion.div>
                 <h1 className="text-3xl font-bold mb-2">Marka DNA'sı Hazır!</h1>
-                <p className="text-slate-900/50">{brandData?.brand_name}</p>
+                <p className="text-black/50">{brandData?.brand_name}</p>
               </div>
 
               {/* Brand Card */}
@@ -282,27 +282,27 @@ export default function Analyze() {
                     <div className="space-y-6">
                       <div>
                         <h2 className="text-3xl font-bold mb-2">{brandData?.brand_name}</h2>
-                        <p className="text-slate-900/60 text-lg italic">{brandData?.tagline}</p>
+                        <p className="text-black/60 text-lg italic">{brandData?.tagline}</p>
                       </div>
 
                       <div>
-                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                        <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                           Marka Açıklaması
                         </label>
-                        <p className="text-slate-900/80 leading-relaxed">
+                        <p className="text-black/80 leading-relaxed">
                           {brandData?.description}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                             Sektör
                           </label>
                           <p className="text-white font-medium">{brandData?.industry}</p>
                         </div>
                         <div>
-                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                             Ton
                           </label>
                           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300">
@@ -316,7 +316,7 @@ export default function Analyze() {
                     {/* Right Column */}
                     <div className="space-y-6">
                       <div>
-                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-3 block">
+                        <label className="text-xs text-black/40 uppercase tracking-wider mb-3 block">
                           Marka Değerleri
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -332,26 +332,26 @@ export default function Analyze() {
                       </div>
 
                       <div>
-                        <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                        <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                           Hedef Kitle
                         </label>
-                        <p className="text-slate-900/70 text-sm leading-relaxed">
+                        <p className="text-black/70 text-sm leading-relaxed">
                           {brandData?.target_audience}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                             Görsel Stil
                           </label>
-                          <p className="text-slate-900/70 text-sm">{brandData?.visual_style}</p>
+                          <p className="text-black/70 text-sm">{brandData?.visual_style}</p>
                         </div>
                         <div>
-                          <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-2 block">
+                          <label className="text-xs text-black/40 uppercase tracking-wider mb-2 block">
                             Kişilik
                           </label>
-                          <p className="text-slate-900/70 text-sm">{brandData?.brand_personality}</p>
+                          <p className="text-black/70 text-sm">{brandData?.brand_personality}</p>
                         </div>
                       </div>
                     </div>
@@ -359,7 +359,7 @@ export default function Analyze() {
 
                   {/* Color Palette Detail */}
                   <div className="mt-8 pt-8 border-t border-slate-900/10">
-                    <label className="text-xs text-slate-900/40 uppercase tracking-wider mb-4 block">
+                    <label className="text-xs text-black/40 uppercase tracking-wider mb-4 block">
                       Renk Paleti Detayı
                     </label>
                     <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -369,7 +369,7 @@ export default function Analyze() {
                             className="w-full aspect-square rounded-xl shadow-lg mb-2 border-2 border-white/20"
                             style={{ backgroundColor: color }}
                           />
-                          <p className="font-mono text-xs text-slate-900/80">{color}</p>
+                          <p className="font-mono text-xs text-black/80">{color}</p>
                         </div>
                       ))}
                     </div>
@@ -381,7 +381,7 @@ export default function Analyze() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
                   onClick={() => window.location.href = createPageUrl("BrandDNA") + `?id=${brandData?.id}`}
-                  className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-8 h-14 text-lg"
+                  className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-8 h-14 text-lg"
                 >
                   Detaylı DNA Görünümü
                   <ArrowRight className="w-5 h-5 ml-2" />

@@ -58,7 +58,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#F4E87A]/30 rounded-full blur-3xl" />
@@ -70,24 +70,24 @@ export default function Home() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
           </div>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("ContentCalendar")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Takvim
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Galeri
               </Button>
             </Link>
@@ -104,8 +104,8 @@ export default function Home() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-slate-900/10 mb-8">
-              <Sparkles className="w-4 h-4 text-violet-400" />
-              <span className="text-sm text-slate-900/80">Yapay Zeka Destekli Marka Yönetimi</span>
+              <Sparkles className="w-4 h-4 text-orange-600" />
+              <span className="text-sm text-black/80">Yapay Zeka Destekli Marka Yönetimi</span>
             </div>
           </motion.div>
 
@@ -116,7 +116,7 @@ export default function Home() {
             className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
           >
             Markanızın{" "}
-            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-orange-400  to-orange-600 bg-clip-text text-transparent">
               DNA'sını
             </span>
             <br />
@@ -127,7 +127,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-900/60 mb-12 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-black/60 mb-12 max-w-2xl mx-auto leading-relaxed"
           >
             Web sitenizi analiz ederek marka kimliğinizi çıkarın ve 
             saniyeler içinde sosyal medya içerikleri üretin.
@@ -141,21 +141,21 @@ export default function Home() {
             className="max-w-xl mx-auto"
           >
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
+              <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-orange-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
               <div className="relative flex items-center bg-gradient-to-r from-slate-900/80 to-indigo-900/80 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-2">
-                <Globe className="w-5 h-5 text-slate-900/40 ml-4" />
+                <Globe className="w-5 h-5 text-black/40 ml-4" />
                 <Input
                   type="url"
                   placeholder="Web sitenizin adresini girin..."
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleAnalyze()}
-                  className="flex-1 bg-transparent border-0 text-white placeholder:text-slate-900/40 focus-visible:ring-0 focus-visible:ring-offset-0 text-lg px-4"
+                  className="flex-1 bg-transparent border-0 text-white placeholder:text-black/40 focus-visible:ring-0 focus-visible:ring-offset-0 text-lg px-4"
                 />
                 <Button
                   onClick={handleAnalyze}
                   disabled={!url}
-                  className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-6 h-12 font-medium"
+                  className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white rounded-xl px-6 h-12 font-medium"
                 >
                   Analiz Et
                   <ArrowRight className="w-4 h-4 ml-2" />
@@ -171,12 +171,12 @@ export default function Home() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="flex items-center justify-center gap-6 mt-12"
           >
-            <span className="text-sm text-slate-900/40">Desteklenen platformlar:</span>
+            <span className="text-sm text-black/40">Desteklenen platformlar:</span>
             <div className="flex items-center gap-4">
-              <Instagram className="w-5 h-5 text-slate-900/50" />
-              <Facebook className="w-5 h-5 text-slate-900/50" />
-              <Twitter className="w-5 h-5 text-slate-900/50" />
-              <Linkedin className="w-5 h-5 text-slate-900/50" />
+              <Instagram className="w-5 h-5 text-black/50" />
+              <Facebook className="w-5 h-5 text-black/50" />
+              <Twitter className="w-5 h-5 text-black/50" />
+              <Linkedin className="w-5 h-5 text-black/50" />
             </div>
           </motion.div>
         </div>
@@ -216,7 +216,7 @@ export default function Home() {
         >
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Planlar ve Fiyatlandırma</h2>
-            <p className="text-slate-900/50">İhtiyacınıza uygun planı seçin</p>
+            <p className="text-black/50">İhtiyacınıza uygun planı seçin</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -226,7 +226,7 @@ export default function Home() {
                 <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">BASIC</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Ücretsiz</h3>
-              <p className="text-slate-900/50 text-sm mb-6">Yeni başlayanlar için</p>
+              <p className="text-black/50 text-sm mb-6">Yeni başlayanlar için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -240,7 +240,7 @@ export default function Home() {
                   </div>
                   Temel Marka Analizi
                 </li>
-                <li className="flex items-center gap-3 text-sm text-slate-900/40">
+                <li className="flex items-center gap-3 text-sm text-black/40">
                   <div className="w-5 h-5 rounded-full bg-red-500/10 flex items-center justify-center">
                     <X className="w-3 h-3 text-red-400" />
                   </div>
@@ -255,10 +255,10 @@ export default function Home() {
             {/* Lite Plan */}
             <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-slate-900/10 p-8 flex flex-col relative overflow-hidden">
               <div className="mb-4">
-                <span className="bg-[#F4E87A]/30 text-violet-300 px-3 py-1 rounded-full text-xs font-medium">LITE</span>
+                <span className="bg-[#F4E87A]/30 text-orange-800 px-3 py-1 rounded-full text-xs font-medium">LITE</span>
               </div>
-              <h3 className="text-2xl font-bold mb-2">₺299<span className="text-sm text-slate-900/50 font-normal">/ay</span></h3>
-              <p className="text-slate-900/50 text-sm mb-6">Büyüyen hesaplar için</p>
+              <h3 className="text-2xl font-bold mb-2">₺299<span className="text-sm text-black/50 font-normal">/ay</span></h3>
+              <p className="text-black/50 text-sm mb-6">Büyüyen hesaplar için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -282,22 +282,22 @@ export default function Home() {
               <Button 
                 onClick={() => handleCheckout("lite")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl"
               >
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-gradient-to-br from-violet-600/20 to-indigo-600/20 backdrop-blur-xl rounded-3xl border border-violet-500/30 p-8 flex flex-col relative">
-              <div className="absolute top-0 right-0 bg-gradient-to-l from-violet-500 to-indigo-600 text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
+            <div className="bg-gradient-to-br from-violet-600/20 to-orange-600/20 backdrop-blur-xl rounded-3xl border border-orange-500/30 p-8 flex flex-col relative">
+              <div className="absolute top-0 right-0 bg-gradient-to-l from-orange-500 to-orange-600 text-white text-[10px] px-3 py-1 rounded-bl-xl font-bold">
                 POPÜLER
               </div>
               <div className="mb-4">
-                <span className="bg-[#AFCB80]/30 text-indigo-300 px-3 py-1 rounded-full text-xs font-medium">PRO</span>
+                <span className="bg-[#AFCB80]/30 text-orange-800 px-3 py-1 rounded-full text-xs font-medium">PRO</span>
               </div>
-              <h3 className="text-2xl font-bold mb-2">₺599<span className="text-sm text-slate-900/50 font-normal">/ay</span></h3>
-              <p className="text-slate-900/50 text-sm mb-6">Profesyoneller için</p>
+              <h3 className="text-2xl font-bold mb-2">₺599<span className="text-sm text-black/50 font-normal">/ay</span></h3>
+              <p className="text-black/50 text-sm mb-6">Profesyoneller için</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -321,7 +321,7 @@ export default function Home() {
               <Button 
                 onClick={() => handleCheckout("pro")}
                 disabled={loadingCheckout}
-                className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
+                className="w-full bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl"
               >
                 {loadingCheckout ? "İşleniyor..." : "Yükselt"}
               </Button>
@@ -333,7 +333,7 @@ export default function Home() {
                 <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">KURUMSAL</span>
               </div>
               <h3 className="text-2xl font-bold mb-2">Özel</h3>
-              <p className="text-slate-900/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
+              <p className="text-black/50 text-sm mb-6">Ajanslar ve büyük ekipler</p>
               <ul className="space-y-4 mb-8 flex-1">
                 <li className="flex items-center gap-3 text-sm">
                   <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -368,13 +368,13 @@ export default function Home() {
 function FeatureCard({ icon, title, description }) {
   return (
     <div className="group relative">
-      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-500/20 to-orange-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
       <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-slate-900/10 hover:border-white/20 transition duration-300">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center text-violet-400 mb-4">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-500/20 flex items-center justify-center text-orange-600 mb-4">
           {icon}
         </div>
         <h3 className="text-lg font-semibold mb-2">{title}</h3>
-        <p className="text-slate-900/50 text-sm leading-relaxed">{description}</p>
+        <p className="text-black/50 text-sm leading-relaxed">{description}</p>
       </div>
     </div>
   );

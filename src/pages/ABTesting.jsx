@@ -40,7 +40,7 @@ export default function ABTesting() {
     : tests.filter(t => t.status === filter);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#926AA6]/20 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-[#006C71]/20 rounded-full blur-3xl" />
@@ -49,19 +49,19 @@ export default function ABTesting() {
       <header className="relative z-10 px-6 py-6">
         <nav className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to={createPageUrl("Home")} className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-semibold tracking-tight">BrandAI</span>
           </Link>
           <div className="flex items-center gap-4">
             <Link to={createPageUrl("Campaigns")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Kampanyalar
               </Button>
             </Link>
             <Link to={createPageUrl("Gallery")}>
-              <Button variant="ghost" className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10">
+              <Button variant="ghost" className="text-black/70 hover:text-black hover:bg-white/10">
                 Galeri
               </Button>
             </Link>
@@ -74,14 +74,14 @@ export default function ABTesting() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
             <div>
               <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
-                <FlaskConical className="w-8 h-8 text-violet-400" />
+                <FlaskConical className="w-8 h-8 text-orange-600" />
                 A/B Test Laboratuvarı
               </h1>
-              <p className="text-slate-900/50">İçeriklerinizi verilerle optimize edin ve en iyi performansı yakalayın</p>
+              <p className="text-black/50">İçeriklerinizi verilerle optimize edin ve en iyi performansı yakalayın</p>
             </div>
             <Button 
               onClick={() => setShowCreateDialog(true)}
-              className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 px-6 rounded-xl"
+              className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 h-12 px-6 rounded-xl"
             >
               <Plus className="w-5 h-5 mr-2" />
               Yeni Test Başlat
@@ -92,21 +92,21 @@ export default function ABTesting() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-slate-900/60">Toplam Test</h3>
-                <FlaskConical className="w-5 h-5 text-violet-400" />
+                <h3 className="text-black/60">Toplam Test</h3>
+                <FlaskConical className="w-5 h-5 text-orange-600" />
               </div>
               <p className="text-3xl font-bold">{tests.length}</p>
             </div>
             <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-slate-900/60">Tamamlanan</h3>
+                <h3 className="text-black/60">Tamamlanan</h3>
                 <Trophy className="w-5 h-5 text-yellow-400" />
               </div>
               <p className="text-3xl font-bold">{tests.filter(t => t.status === 'completed').length}</p>
             </div>
             <div className="bg-white/60 border border-slate-900/10 rounded-2xl p-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-slate-900/60">Aktif Testler</h3>
+                <h3 className="text-black/60">Aktif Testler</h3>
                 <BarChart2 className="w-5 h-5 text-green-400" />
               </div>
               <p className="text-3xl font-bold">{tests.filter(t => t.status === 'running').length}</p>
@@ -118,7 +118,7 @@ export default function ABTesting() {
             <button
               onClick={() => setFilter("all")}
               className={`px-4 py-2 rounded-lg text-sm transition-all ${
-                filter === "all" ? "bg-violet-500 text-white" : "bg-white/60 text-slate-900/60 hover:bg-white/10"
+                filter === "all" ? "bg-violet-500 text-white" : "bg-white/60 text-black/60 hover:bg-white/10"
               }`}
             >
               Tümü
@@ -126,7 +126,7 @@ export default function ABTesting() {
             <button
               onClick={() => setFilter("running")}
               className={`px-4 py-2 rounded-lg text-sm transition-all ${
-                filter === "running" ? "bg-violet-500 text-white" : "bg-white/60 text-slate-900/60 hover:bg-white/10"
+                filter === "running" ? "bg-violet-500 text-white" : "bg-white/60 text-black/60 hover:bg-white/10"
               }`}
             >
               Devam Edenler
@@ -134,7 +134,7 @@ export default function ABTesting() {
             <button
               onClick={() => setFilter("completed")}
               className={`px-4 py-2 rounded-lg text-sm transition-all ${
-                filter === "completed" ? "bg-violet-500 text-white" : "bg-white/60 text-slate-900/60 hover:bg-white/10"
+                filter === "completed" ? "bg-violet-500 text-white" : "bg-white/60 text-black/60 hover:bg-white/10"
               }`}
             >
               Tamamlananlar
@@ -143,16 +143,16 @@ export default function ABTesting() {
 
           {isLoading ? (
             <div className="flex justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-violet-400" />
+              <Loader2 className="w-8 h-8 animate-spin text-orange-600" />
             </div>
           ) : filteredTests.length === 0 ? (
             <div className="text-center py-20 bg-white/60 rounded-3xl border border-slate-900/10">
-              <FlaskConical className="w-16 h-16 text-slate-900/20 mx-auto mb-4" />
+              <FlaskConical className="w-16 h-16 text-black/20 mx-auto mb-4" />
               <h3 className="text-xl font-medium mb-2">Henüz test bulunmuyor</h3>
-              <p className="text-slate-900/50 mb-6">İlk A/B testinizi oluşturarak içeriklerinizi yarıştırın</p>
+              <p className="text-black/50 mb-6">İlk A/B testinizi oluşturarak içeriklerinizi yarıştırın</p>
               <Button 
                 onClick={() => setShowCreateDialog(true)}
-                className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 border-0 text-white"
+                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 border-0 text-white"
               >
                 Test Oluştur
               </Button>
@@ -176,11 +176,11 @@ export default function ABTesting() {
                         <div>
                           <div className="flex items-center gap-2 mb-1">
                             <span className="font-semibold text-lg">{test.variable_type.toUpperCase()} Testi</span>
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-900/60 capitalize">
+                            <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-black/60 capitalize">
                               {test.platform}
                             </span>
                           </div>
-                          <p className="text-slate-900/50 text-sm">
+                          <p className="text-black/50 text-sm">
                             {getBrandName(test.brand_id)} • Başlangıç: {new Date(test.start_date).toLocaleDateString()}
                           </p>
                         </div>
@@ -189,20 +189,20 @@ export default function ABTesting() {
                       <div className="flex items-center gap-6">
                         {test.status === 'completed' ? (
                           <div className="text-right hidden md:block">
-                            <span className="text-xs text-slate-900/40 block mb-1">KAZANAN</span>
+                            <span className="text-xs text-black/40 block mb-1">KAZANAN</span>
                             <span className="text-green-400 text-sm font-medium flex items-center gap-1">
                               AI Analizi Hazır <Sparkles className="w-3 h-3" />
                             </span>
                           </div>
                         ) : (
                           <div className="text-right hidden md:block">
-                            <span className="text-xs text-slate-900/40 block mb-1">DURUM</span>
+                            <span className="text-xs text-black/40 block mb-1">DURUM</span>
                             <span className="text-blue-400 text-sm font-medium animate-pulse">
                               Veri Toplanıyor...
                             </span>
                           </div>
                         )}
-                        <ArrowRight className="w-5 h-5 text-slate-900/30 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-5 h-5 text-black/30 group-hover:text-black group-hover:translate-x-1 transition-all" />
                       </div>
                     </div>
                   </motion.div>

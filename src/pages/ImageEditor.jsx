@@ -103,7 +103,7 @@ JSON formatında döndür:
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-black">
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
@@ -116,25 +116,25 @@ JSON formatında döndür:
             variant="ghost"
             size="icon"
             onClick={() => window.history.back()}
-            className="text-slate-900/70 hover:text-slate-900 hover:bg-white/10"
+            className="text-black/70 hover:text-black hover:bg-white/10"
           >
             <ArrowLeft className="w-5 h-5" />
           </Button>
           <div>
             <h1 className="text-2xl font-bold">Görsel Düzenle</h1>
-            <p className="text-slate-900/50 text-sm">Yapay zeka ile görseli düzenleyin</p>
+            <p className="text-black/50 text-sm">Yapay zeka ile görseli düzenleyin</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left - Original */}
           <div>
-            <label className="text-sm text-slate-900/60 mb-3 block">Orijinal Görsel</label>
+            <label className="text-sm text-black/60 mb-3 block">Orijinal Görsel</label>
             <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800">
               {content?.image_url ? (
                 <SafeImage src={content.image_url} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-slate-900/30">
+                <div className="w-full h-full flex items-center justify-center text-black/30">
                   Görsel yok
                 </div>
               )}
@@ -143,12 +143,12 @@ JSON formatında döndür:
 
           {/* Right - Preview */}
           <div>
-            <label className="text-sm text-slate-900/60 mb-3 block">Önizleme</label>
+            <label className="text-sm text-black/60 mb-3 block">Önizleme</label>
             <div className="aspect-square rounded-2xl overflow-hidden bg-slate-800">
               {previewUrl ? (
                 <SafeImage src={previewUrl} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-slate-900/30">
+                <div className="w-full h-full flex items-center justify-center text-black/30">
                   Düzenleme yapın
                 </div>
               )}
@@ -159,19 +159,19 @@ JSON formatında döndür:
         {/* Edit Controls */}
         <div className="mt-8 bg-white/60 backdrop-blur-xl rounded-2xl border border-slate-900/10 p-6 space-y-4">
           <div>
-            <label className="text-sm text-slate-900/60 mb-2 block">Ne değiştirmek istiyorsunuz?</label>
+            <label className="text-sm text-black/60 mb-2 block">Ne değiştirmek istiyorsunuz?</label>
             <div className="flex gap-3">
               <Input
                 value={editPrompt}
                 onChange={(e) => setEditPrompt(e.target.value)}
                 placeholder='Örn: "Arka planı deniz manzarasına çevir" veya "Renkli gradient ekle"'
-                className="flex-1 bg-white/60 border-slate-900/10 text-white placeholder:text-slate-900/30 h-12"
+                className="flex-1 bg-white/60 border-slate-900/10 text-white placeholder:text-black/30 h-12"
                 onKeyDown={(e) => e.key === "Enter" && applyEdit()}
               />
               <Button
                 onClick={applyEdit}
                 disabled={!editPrompt || editing}
-                className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 px-6"
+                className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-violet-600 hover:to-indigo-700 h-12 px-6"
               >
                 {editing ? (
                   <>
@@ -190,7 +190,7 @@ JSON formatında döndür:
 
           {/* Quick Suggestions */}
           <div>
-            <label className="text-xs text-slate-900/40 mb-2 block">Hızlı Öneriler:</label>
+            <label className="text-xs text-black/40 mb-2 block">Hızlı Öneriler:</label>
             <div className="flex flex-wrap gap-2">
               {[
                 "Arka planı bulanıklaştır",
@@ -203,7 +203,7 @@ JSON formatında döndür:
                 <button
                   key={suggestion}
                   onClick={() => setEditPrompt(suggestion)}
-                  className="px-3 py-1.5 rounded-lg bg-white/60 hover:bg-white/10 text-xs text-slate-900/60 hover:text-slate-900 transition-all"
+                  className="px-3 py-1.5 rounded-lg bg-white/60 hover:bg-white/10 text-xs text-black/60 hover:text-black transition-all"
                 >
                   {suggestion}
                 </button>
