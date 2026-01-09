@@ -343,9 +343,8 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       // Set initial loading state
       setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
-      // Extract style from prompt if present or use default
-      const styleMatch = content.image_prompt?.match(/Style: ([^,.]+)/i);
-      const extractedStyle = styleMatch ? styleMatch[1] : (brand?.visual_style || "Professional photography");
+      // Use stored visual style or fallback
+      const extractedStyle = content.visual_style || brand?.visual_style || "Professional photography";
 
       // Construct prompt
       const prompt = `${content.image_prompt} 
@@ -355,12 +354,19 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       Platform: ${content.platform}. 
       High quality, 4k.`;
 
-      // Determine existing images based on strategy (defaulting to brand images for now as we don't store strategy per content yet)
-      // Future improvement: store reference_strategy in content metadata
-      const existingImages = [
-        ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-        ...(brand?.brand_images?.slice(0, 2) || []) 
-      ].filter(Boolean); 
+      // Determine existing images
+      let existingImages = [];
+      
+      if (content.reference_image_url) {
+          // If a specific custom reference image was set for this content
+          existingImages = [content.reference_image_url];
+      } else {
+          // Default: Use brand logo + brand images
+          existingImages = [
+            ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
+            ...(brand?.brand_images?.slice(0, 2) || []) 
+          ].filter(Boolean); 
+      } 
 
       let result = null;
 
