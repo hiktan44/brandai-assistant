@@ -20,7 +20,12 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { plan } = await req.json();
+    const { plan, origin } = await req.json();
+    const appOrigin = origin || req.headers.get("origin");
+
+    if (!appOrigin) {
+      return Response.json({ error: 'Origin is required' }, { status: 400 });
+    }
 
     if (!PRICE_IDS[plan]) {
        return Response.json({ error: 'Invalid plan' }, { status: 400 });
@@ -51,8 +56,8 @@ Deno.serve(async (req) => {
         },
       ],
       mode: 'subscription',
-      success_url: `${req.headers.get("origin")}/MyAccount?success=true`,
-      cancel_url: `${req.headers.get("origin")}/Home?canceled=true`,
+      success_url: `${appOrigin}/MyAccount?success=true`,
+      cancel_url: `${appOrigin}/Home?canceled=true`,
       metadata: {
         userId: user.id,
         plan: plan,

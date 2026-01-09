@@ -34,7 +34,10 @@ export default function Home() {
 
     try {
       setLoadingCheckout(true);
-      const response = await base44.functions.invoke("createCheckoutSession", { plan });
+      const response = await base44.functions.invoke("createCheckoutSession", { 
+        plan, 
+        origin: window.location.origin 
+      });
       if (response.data?.url) {
         window.location.href = response.data.url;
       } else {
