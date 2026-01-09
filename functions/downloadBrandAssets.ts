@@ -17,21 +17,23 @@ Deno.serve(async (req) => {
 
     const uploadedUrls = [];
 
-    for (let url of urls) {
-      if (!url || url === 'null' || url === 'undefined') continue;
+    const downloadAndUpload = async (url) => {
+      if (!url || url === 'null' || url === 'undefined') return null;
 
       try {
         // Handle relative URLs
         if (baseUrl && !url.startsWith('http') && !url.startsWith('data:')) {
           try {
-             // Remove query params from base url to ensure clean join? 
-             // actually new URL(url, baseUrl) handles it well.
              url = new URL(url, baseUrl).href;
           } catch (e) {
              console.log('Error resolving relative url', url);
-             continue;
+             return null;
           }
         }
+
+        // Timeout for download (5 seconds)
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
 
         // Download the image
         const imageResponse = await fetch(url, {
@@ -39,12 +41,15 @@ Deno.serve(async (req) => {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
             'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
             'Referer': baseUrl || url
-          }
+          },
+          signal: controller.signal
         });
+
+        clearTimeout(timeoutId);
 
         if (!imageResponse.ok) {
           console.log(`Failed to download: ${url}`);
-          continue;
+          return null;
         }
 
         const blob = await imageResponse.blob();
@@ -54,11 +59,24 @@ Deno.serve(async (req) => {
           file: blob
         });
 
-        uploadedUrls.push(uploadResult.file_url);
+        return uploadResult.file_url;
       } catch (error) {
         console.log(`Error downloading ${url}:`, error.message);
+        return null;
       }
+    };
+
+    // Process in parallel with a limit of 5 concurrent uploads
+    const results = [];
+    const batchSize = 5;
+    
+    for (let i = 0; i < urls.length; i += batchSize) {
+      const batch = urls.slice(i, i + batchSize);
+      const batchResults = await Promise.all(batch.map(downloadAndUpload));
+      results.push(...batchResults);
     }
+    
+    const uploadedUrls = results.filter(Boolean);
 
     return Response.json({ 
       uploaded_urls: uploadedUrls,

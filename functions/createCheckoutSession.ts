@@ -20,7 +20,14 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { plan, origin } = await req.json();
+    let plan, origin;
+    try {
+      const body = await req.json();
+      plan = body.plan;
+      origin = body.origin;
+    } catch (e) {
+      return Response.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
     const appOrigin = origin || req.headers.get("origin");
 
     if (!appOrigin) {

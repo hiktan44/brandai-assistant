@@ -9,7 +9,18 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { action, brand_id, type, topic, current_text, instructions } = await req.json();
+    let action, brand_id, type, topic, current_text, instructions;
+    try {
+      const body = await req.json();
+      action = body.action;
+      brand_id = body.brand_id;
+      type = body.type;
+      topic = body.topic;
+      current_text = body.current_text;
+      instructions = body.instructions;
+    } catch (e) {
+      return Response.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
 
     if (!brand_id) {
       return Response.json({ error: 'Brand ID is required' }, { status: 400 });

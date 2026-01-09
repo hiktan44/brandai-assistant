@@ -10,7 +10,13 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { url } = await req.json();
+    let url;
+    try {
+      const body = await req.json();
+      url = body.url;
+    } catch (e) {
+      return Response.json({ error: 'Invalid JSON body' }, { status: 400 });
+    }
 
     if (!url) {
       return Response.json({ error: 'URL is required' }, { status: 400 });

@@ -115,7 +115,10 @@ export default function Analyze() {
       // Download and upload brand assets to Base44 storage
       const assetsToDownload = [];
       if (result.logo_url) assetsToDownload.push(result.logo_url);
-      if (result.brand_images?.length > 0) assetsToDownload.push(...result.brand_images);
+      if (result.brand_images?.length > 0) {
+        // Limit to 10 images to prevent timeouts
+        assetsToDownload.push(...result.brand_images.slice(0, 10));
+      }
 
       let uploadedLogoUrl = result.logo_url;
       let uploadedBrandImages = result.brand_images || [];
