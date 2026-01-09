@@ -101,11 +101,20 @@ export default function CampaignDetail() {
       abTestInstructions = "Her varyasyonu FARKLI HEDEF KİTLE için optimize et";
     }
 
-    for (let i = 0; i < count; i++) {
-      const platform = selectedPlatforms[i % selectedPlatforms.length];
-      
-      const response = await base44.functions.invoke('generateContentGemini', {
-        prompt: `${platform} için sosyal medya içeriği oluştur.
+    // Generate in parallel batches of 5 to avoid overwhelming the system
+    const batchSize = 5;
+    const batches = [];
+    for (let i = 0; i < count; i += batchSize) {
+        batches.push(Array.from({ length: Math.min(batchSize, count - i) }, (_, index) => i + index));
+    }
+
+    for (const batch of batches) {
+        await Promise.all(batch.map(async (i) => {
+            const platform = selectedPlatforms[i % selectedPlatforms.length];
+            
+            try {
+                const response = await base44.functions.invoke('generateContentGemini', {
+                    prompt: `${platform} için sosyal medya içeriği oluştur.
 
 Marka: ${brand.brand_name}
 Kampanya: ${campaign.name}
@@ -133,23 +142,27 @@ image_prompt alanına MUTLAKA "Split screen comparison" ile başlayan detaylı b
 - Örnek: "Split screen comparison. Left side: Close up of mouth with crooked yellow stained teeth, realistic dental photography. Right side: Same mouth with perfect hollywood smile, bright white straight teeth, veneers, high quality."
 
 Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
-      });
-      
-      if (response.data.error) throw new Error(response.data.error);
-      const result = response.data;
+                });
+                
+                if (response.data.error) throw new Error(response.data.error);
+                const result = response.data;
 
-      await base44.entities.Content.create({
-        brand_id: brand.id,
-        campaign_id: campaignId,
-        platform: platform,
-        content_type: "post",
-        caption: result.caption,
-        hashtags: result.hashtags,
-        image_prompt: result.image_prompt,
-        campaign_topic: campaign.topic,
-        status: "draft",
-        version: contents.length + i + 1,
-      });
+                await base44.entities.Content.create({
+                    brand_id: brand.id,
+                    campaign_id: campaignId,
+                    platform: platform,
+                    content_type: "post",
+                    caption: result.caption,
+                    hashtags: result.hashtags,
+                    image_prompt: result.image_prompt,
+                    campaign_topic: campaign.topic,
+                    status: "draft",
+                    version: contents.length + i + 1,
+                });
+            } catch (err) {
+                console.error(`Variation ${i+1} generation failed:`, err);
+            }
+        }));
     }
 
     setGenerating(false);
