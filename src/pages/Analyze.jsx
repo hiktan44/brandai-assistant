@@ -63,7 +63,7 @@ export default function Analyze() {
         
         KRİTİK TALİMATLAR:
         1. "logo_url": Yukarıdaki görsel URL listesinden LOGO olmaya en uygun olanı seç. Genellikle 'logo' kelimesini içeren veya header'da bulunan görseldir.
-        2. "brand_images": Yukarıdaki görsel URL listesinden markayı en iyi yansıtan, yüksek kaliteli 10-15 görseli seç. Sadece verilen listeden seçim yap, URL uydurma.
+        2. "brand_images": Yukarıdaki görsel URL listesinden ürün, hizmet, içerik veya marka ile ilgili olan TÜM görselleri seç. İkonları, çok küçük resimleri ve sosyal medya logolarını hariç tut ama onun dışında bulabildiğin kadar çok görsel al (20-30+ adet). Sadece verilen listeden seçim yap.
         3. "colors": Web sitesi metninden veya tasarımından renkleri tahmin et.
         
         JSON Şeması:

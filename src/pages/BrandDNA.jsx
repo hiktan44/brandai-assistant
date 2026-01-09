@@ -32,6 +32,7 @@ export default function BrandDNA() {
   const [audienceInput, setAudienceInput] = useState("");
   const [selectedSuggestions, setSelectedSuggestions] = useState([]);
   const [creatingCampaigns, setCreatingCampaigns] = useState(false);
+  const [downloadingAll, setDownloadingAll] = useState(false);
 
   const { data: brand, isLoading, isError, refetch } = useQuery({
     queryKey: ["brand", brandId],
@@ -100,7 +101,56 @@ export default function BrandDNA() {
     if (!file) return;
 
     const result = await base44.integrations.Core.UploadFile({ file });
-    setBrandImages([...brandImages, result.file_url]);
+    const newImages = [...brandImages, result.file_url];
+    setBrandImages(newImages);
+    
+    await base44.entities.Brand.update(brandId, {
+      brand_images: newImages
+    });
+  };
+
+  const deleteImage = async (index, e) => {
+    e.stopPropagation(); // Prevent opening modal if we add one later
+    const newImages = [...brandImages];
+    newImages.splice(index, 1);
+    setBrandImages(newImages);
+    
+    await base44.entities.Brand.update(brandId, {
+      brand_images: newImages
+    });
+  };
+
+  const downloadAllImages = async () => {
+    if (brandImages.length === 0) return;
+    
+    let downloadedCount = 0;
+    const total = brandImages.length;
+    
+    // Toast notification could be good here but sticking to simple alert or nothing
+    
+    for (let i = 0; i < total; i++) {
+      const url = brandImages[i];
+      if (!url) continue;
+      
+      try {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `brand-image-${i + 1}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        // Small delay to prevent browser blocking multiple downloads
+        await new Promise(r => setTimeout(r, 300));
+        downloadedCount++;
+      } catch (e) {
+        console.error("Download failed for", url);
+      }
+    }
+    
+    if (downloadedCount === 0) {
+      alert("İndirilecek görsel bulunamadı veya bir hata oluştu.");
+    }
   };
 
   const generateCampaignSuggestions = async () => {
@@ -447,6 +497,22 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-sm text-white/50">Images</h3>
               <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    setDownloadingAll(true);
+                    downloadAllImages().then(() => setDownloadingAll(false));
+                  }}
+                  disabled={downloadingAll || brandImages.length === 0}
+                  size="sm"
+                  variant="outline"
+                  className="border-white/20 text-white hover:bg-white/10"
+                >
+                  {downloadingAll ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Download className="w-3 h-3" />
+                  )}
+                </Button>
                 <label>
                   <input
                     type="file"
@@ -460,7 +526,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     className="bg-[#a3e635] text-black hover:bg-[#92d629] cursor-pointer"
                   >
                     <Upload className="w-3 h-3 mr-2" />
-                    Upload Images
+                    Yükle
                   </Button>
                 </label>
                 <Button
@@ -517,6 +583,18 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                         <Sparkles className="w-6 h-6" />
                       </div>
                     )}
+                    
+                    {/* Delete Overlay */}
+                    <div className="absolute inset-0 bg-black/60 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <Button
+                        variant="destructive"
+                        size="icon"
+                        onClick={(e) => deleteImage(i, e)}
+                        className="h-8 w-8 rounded-full bg-red-500 hover:bg-red-600 text-white"
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </motion.div>
                 ))}
               </div>
