@@ -58,6 +58,9 @@ export default function Analyze() {
 
         Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
         ${JSON.stringify(scrapedData.detected_colors)}
+
+        Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
+        ${JSON.stringify(scrapedData.detected_colors)}
         
         Web Sitesinde Bulunan Görsel URL'leri:
         ${JSON.stringify(scrapedData.image_urls)}
