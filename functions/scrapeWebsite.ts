@@ -72,11 +72,11 @@ Deno.serve(async (req) => {
     const sortedColors = Object.entries(colorCounts)
       .sort((a, b) => b[1] - a[1])
       .map(entry => entry[0])
-      .slice(0, 50); // Top 50 colors
+      .slice(0, 20); // Top 20 colors
 
     // Extract text content (clean up)
     $('script, style, noscript, iframe, svg, nav, footer').remove(); // Removed nav and footer to focus on content
-    const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 15000); // Limit text length
+    const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 8000); // Limit text length to 8000
 
     // Extract images
     const image_urls = new Set();
@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
       title,
       description,
       text_content,
-      image_urls: imagesArray.slice(0, 50), // Return top 50 unique images
+      image_urls: imagesArray.slice(0, 30), // Return top 30 unique images
       detected_colors: sortedColors
     });
 
