@@ -86,7 +86,7 @@ export default function CampaignDetail() {
 
     setGenerating(true);
 
-    const { count, platforms, targetAudience, abTestElement, customPrompt } = options;
+    const { count, platforms, targetAudience, abTestElement, customPrompt, visualStyle, referenceStrategy } = options;
     const selectedPlatforms = platforms.length > 0 ? platforms : ["instagram", "facebook", "linkedin", "twitter"];
 
     // Build dynamic prompt based on options
@@ -122,6 +122,7 @@ Konu: ${campaign.topic}
 Marka Tonu: ${brand.tone}
 Marka Renkleri: ${brand.colors?.join(", ")}
 ${targetAudience ? `Hedef Kitle: ${targetAudience}` : ""}
+İstenen Görsel Stili: ${visualStyle || 'Gerçekçi'} (image_prompt bu stile uygun olmalı)
 
 Varyasyon #${i + 1}/${count}
 ${abTestInstructions}
@@ -340,20 +341,23 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       // Set initial loading state
       setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
-      // Construct prompt - if it's already English (likely from new generation), keep it cleaner.
-      // Append minimal brand guidelines to not mess up specific scene descriptions like "bad teeth"
+      // Extract style from prompt if present or use default
+      const styleMatch = content.image_prompt?.match(/Style: ([^,.]+)/i);
+      const extractedStyle = styleMatch ? styleMatch[1] : (brand?.visual_style || "Professional photography");
+
+      // Construct prompt
       const prompt = `${content.image_prompt} 
       
-      Style: ${brand?.visual_style || "Professional photography"}. 
+      Style: ${extractedStyle}. 
       Brand Colors to incorporate subtly: ${brand?.colors?.join(", ") || ""}. 
       Platform: ${content.platform}. 
-      High quality, 4k, realistic.`;
+      High quality, 4k.`;
 
-      // Use brand logo and reduced number of images to prevent timeout
-      // Reduced to max 1 additional image besides logo to ensure faster processing
+      // Determine existing images based on strategy (defaulting to brand images for now as we don't store strategy per content yet)
+      // Future improvement: store reference_strategy in content metadata
       const existingImages = [
         ...(brand?.logo_variations?.primary ? [brand.logo_variations.primary] : []),
-        ...(brand?.brand_images?.slice(0, 1) || []) 
+        ...(brand?.brand_images?.slice(0, 2) || []) 
       ].filter(Boolean); 
 
       let result = null;

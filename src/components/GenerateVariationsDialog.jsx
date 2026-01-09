@@ -16,6 +16,8 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
   const [targetAudience, setTargetAudience] = useState("");
   const [abTestElement, setAbTestElement] = useState("none");
   const [customPrompt, setCustomPrompt] = useState("");
+  const [visualStyle, setVisualStyle] = useState("realistic");
+  const [referenceStrategy, setReferenceStrategy] = useState("brand_images");
 
   const platforms = [
     { id: "instagram", name: "Instagram" },
@@ -32,6 +34,15 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
     { id: "audience", name: "Hedef Kitle" }
   ];
 
+  const visualStyles = [
+    { id: "realistic", name: "Gerçekçi (Fotoğraf)" },
+    { id: "illustration", name: "İllüstrasyon" },
+    { id: "minimalist", name: "Minimalist" },
+    { id: "vector", name: "Vektör Sanatı" },
+    { id: "abstract", name: "Soyut / Sanatsal" },
+    { id: "3d_render", name: "3D Render" }
+  ];
+
   const togglePlatform = (platformId) => {
     setSelectedPlatforms(prev =>
       prev.includes(platformId)
@@ -46,7 +57,9 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
       platforms: selectedPlatforms,
       targetAudience,
       abTestElement,
-      customPrompt
+      customPrompt,
+      visualStyle,
+      referenceStrategy
     });
     onClose();
   };
@@ -137,6 +150,39 @@ export default function GenerateVariationsDialog({ brand, campaign, open, onClos
                   <span className="text-sm">{option.name}</span>
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* Visual Settings */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-sm text-white/60 mb-2 block flex items-center gap-2">
+                <Sparkles className="w-4 h-4" />
+                Görsel Stili
+              </label>
+              <select
+                value={visualStyle}
+                onChange={(e) => setVisualStyle(e.target.value)}
+                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-[#926AA6]"
+              >
+                {visualStyles.map(style => (
+                  <option key={style.id} value={style.id}>{style.name}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+               <label className="text-sm text-white/60 mb-2 block flex items-center gap-2">
+                <Target className="w-4 h-4" />
+                Referans Görsel
+              </label>
+               <select
+                value={referenceStrategy}
+                onChange={(e) => setReferenceStrategy(e.target.value)}
+                className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white text-sm focus:outline-none focus:border-[#926AA6]"
+              >
+                <option value="brand_images">Marka Görsellerini Kullan</option>
+                <option value="none">Referans Kullanma</option>
+              </select>
             </div>
           </div>
 
