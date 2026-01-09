@@ -212,7 +212,7 @@ export default function Campaigns() {
             </div>
             <Button 
               onClick={() => setShowCreateDialog(true)}
-              className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 rounded-xl"
+              className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" />
               Yeni Kampanya
@@ -232,7 +232,7 @@ export default function Campaigns() {
               <p className="text-white/50 mb-6">İlk kampanyanızı oluşturarak başlayın</p>
               <Button 
                 onClick={() => setShowCreateDialog(true)}
-                className="bg-gradient-to-r from-violet-500 to-indigo-600 rounded-xl"
+                className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] rounded-xl"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Kampanya Oluştur
@@ -346,7 +346,7 @@ export default function Campaigns() {
             <Button
               onClick={createCampaign}
               disabled={!selectedBrand || !campaignName}
-              className="w-full bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
+              className="w-full bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 h-12 rounded-xl"
             >
               Kampanya Oluştur
             </Button>

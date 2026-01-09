@@ -290,7 +290,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#dcc95d]" />
       </div>
     );
   }
@@ -306,7 +306,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
           Aradığınız marka silinmiş veya mevcut değil.
         </p>
         <Link to={createPageUrl("Brands")}>
-          <Button className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg h-12 px-8">
+          <Button className="bg-[#dcc95d] text-black hover:bg-[#c9b855] rounded-lg h-12 px-8">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Markalarım'a Dön
           </Button>
@@ -328,7 +328,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
           <div className="flex gap-3">
                         <Link to={createPageUrl("BrandAssets") + `?id=${brandId}`}>
                           <Button
-                            className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                            className="bg-[#dcc95d] text-black hover:bg-[#c9b855] rounded-lg"
                           >
                             <Palette className="w-4 h-4 mr-2" />
                             Marka Varlıkları
@@ -336,7 +336,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                         </Link>
                         <Button
                           onClick={() => window.location.href = createPageUrl("Campaigns") + `?brand=${brandId}`}
-                          className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                          className="bg-[#dcc95d] text-black hover:bg-[#c9b855] rounded-lg"
                         >
                           Kampanya Oluştur
                         </Button>
@@ -407,7 +407,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
             {/* Tagline */}
             <div className="bg-[#252525] rounded-2xl p-6">
               <h3 className="text-sm text-white/50 mb-3">Slogan</h3>
-              <p className="text-[#a3e635] italic text-lg">{brand?.tagline}</p>
+              <p className="text-[#dcc95d] italic text-lg">{brand?.tagline}</p>
             </div>
 
             {/* Brand Values */}
@@ -432,7 +432,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
               <div className="bg-[#252525] rounded-2xl p-6">
                 <h3 className="text-sm text-white/50 mb-3">Marka Tonu</h3>
                 <div className="flex items-center gap-2">
-                  <span className="px-4 py-2 rounded-lg bg-[#a3e635]/20 text-[#a3e635] border border-[#a3e635]/30">
+                  <span className="px-4 py-2 rounded-lg bg-[#dcc95d]/20 text-[#dcc95d] border border-[#dcc95d]/30">
                     {brand.tone}
                   </span>
                 </div>
@@ -501,7 +501,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                 <textarea
                   value={audienceInput}
                   onChange={(e) => setAudienceInput(e.target.value)}
-                  className="w-full bg-black/20 border border-white/10 rounded-lg p-3 text-white text-sm min-h-[100px] focus:outline-none focus:border-[#a3e635]"
+                  className="w-full bg-black/20 border border-white/10 rounded-lg p-3 text-white text-sm min-h-[100px] focus:outline-none focus:border-[#dcc95d]"
                 />
               ) : (
                 <p className="text-white/70 text-sm leading-relaxed">
@@ -531,7 +531,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
               <div className="flex items-center gap-2">
                 <h3 className="text-sm text-white/50">Marka Görselleri</h3>
                 {selectedImages.length > 0 && (
-                  <span className="text-xs bg-[#a3e635]/20 text-[#a3e635] px-2 py-0.5 rounded-full">
+                  <span className="text-xs bg-[#dcc95d]/20 text-[#dcc95d] px-2 py-0.5 rounded-full">
                     {selectedImages.length} seçildi
                   </span>
                 )}
@@ -628,14 +628,14 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
             {brandImages.length === 0 ? (
               <div className="text-center py-20 bg-black/20 rounded-xl border border-dashed border-white/10">
-                <div className="w-16 h-16 rounded-full bg-[#a3e635]/10 flex items-center justify-center mx-auto mb-4">
-                   <Sparkles className="w-8 h-8 text-[#a3e635]" />
+                <div className="w-16 h-16 rounded-full bg-[#dcc95d]/10 flex items-center justify-center mx-auto mb-4">
+                   <Sparkles className="w-8 h-8 text-[#dcc95d]" />
                 </div>
                 <p className="text-white/40 mb-6">Henüz marka görseli bulunmuyor</p>
                 <Button
                   onClick={generateBrandImages}
                   disabled={generatingImages}
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629] px-8"
+                  className="bg-[#dcc95d] text-black hover:bg-[#c9b855] px-8"
                 >
                   <Sparkles className="w-4 h-4 mr-2" />
                   Görsel Üretmeye Başla
@@ -652,7 +652,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     onClick={() => toggleImageSelection(i)}
                     className={`aspect-square rounded-xl overflow-hidden bg-black/40 border relative group cursor-pointer transition-all duration-200 ${
                       selectedImages.includes(i) 
-                        ? "border-[#a3e635] ring-1 ring-[#a3e635]" 
+                        ? "border-[#dcc95d] ring-1 ring-[#a3e635]" 
                         : "border-white/10 hover:border-white/30"
                     }`}
                   >
@@ -678,7 +678,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                         <div 
                           className={`w-6 h-6 rounded-md border flex items-center justify-center transition-colors ${
                             selectedImages.includes(i)
-                              ? "bg-[#a3e635] border-[#a3e635]"
+                              ? "bg-[#dcc95d] border-[#dcc95d]"
                               : "bg-black/50 border-white/50 hover:bg-black/70"
                           }`}
                         >
@@ -706,8 +706,8 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
         <div className="mt-12">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#a3e635]/20 flex items-center justify-center">
-                <Lightbulb className="w-5 h-5 text-[#a3e635]" />
+              <div className="w-10 h-10 rounded-xl bg-[#dcc95d]/20 flex items-center justify-center">
+                <Lightbulb className="w-5 h-5 text-[#dcc95d]" />
               </div>
               <div>
                 <h2 className="text-xl font-semibold">AI Kampanya Önerileri</h2>
@@ -729,7 +729,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     <Button
                       onClick={createSelectedCampaigns}
                       disabled={creatingCampaigns}
-                      className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                      className="bg-[#dcc95d] text-black hover:bg-[#c9b855] rounded-lg"
                     >
                       {creatingCampaigns ? (
                         <>
@@ -751,7 +751,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                 <Button
                   onClick={generateCampaignSuggestions}
                   disabled={loadingSuggestions}
-                  className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                  className="bg-[#dcc95d] text-black hover:bg-[#c9b855] rounded-lg"
                 >
                   {loadingSuggestions ? (
                     <>
@@ -780,14 +780,14 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   onClick={() => toggleSuggestionSelection(i)}
                   className={`relative rounded-2xl p-6 transition-all cursor-pointer border-2 ${
                     selectedSuggestions.includes(i) 
-                      ? "bg-[#a3e635]/10 border-[#a3e635]" 
+                      ? "bg-[#dcc95d]/10 border-[#dcc95d]" 
                       : "bg-[#252525] border-transparent hover:bg-[#2a2a2a] hover:border-white/10"
                   }`}
                 >
                   <div className="absolute top-4 right-4">
                     <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
                       selectedSuggestions.includes(i)
-                        ? "bg-[#a3e635] border-[#a3e635]"
+                        ? "bg-[#dcc95d] border-[#dcc95d]"
                         : "border-white/20"
                     }`}>
                       {selectedSuggestions.includes(i) && (
@@ -800,7 +800,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     <span className="text-2xl">{suggestion.trend}</span>
                     <div className="flex-1">
                       <h3 className="font-semibold mb-1">{suggestion.name}</h3>
-                      <span className="text-xs text-[#a3e635]">{suggestion.season}</span>
+                      <span className="text-xs text-[#dcc95d]">{suggestion.season}</span>
                     </div>
                   </div>
                   
@@ -825,7 +825,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                       createCampaignFromSuggestion(suggestion);
                     }}
                     size="sm"
-                    className="w-full bg-[#a3e635]/20 text-[#a3e635] hover:bg-[#a3e635]/30 border border-[#a3e635]/30"
+                    className="w-full bg-[#dcc95d]/20 text-[#dcc95d] hover:bg-[#dcc95d]/30 border border-[#dcc95d]/30"
                   >
                     <TrendingUp className="w-3 h-3 mr-2" />
                     Sadece Bunu Oluştur
@@ -835,8 +835,8 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
             </div>
           ) : !loadingSuggestions && (
             <div className="bg-[#252525] rounded-2xl p-12 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#a3e635]/20 flex items-center justify-center mx-auto mb-4">
-                <Lightbulb className="w-8 h-8 text-[#a3e635]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#dcc95d]/20 flex items-center justify-center mx-auto mb-4">
+                <Lightbulb className="w-8 h-8 text-[#dcc95d]" />
               </div>
               <p className="text-white/50 mb-4">
                 AI destekli kampanya önerileri almak için butona tıklayın
@@ -847,7 +847,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
         {/* Save Button */}
         <div className="flex justify-center mt-8">
-          <Button className="bg-[#a3e635] text-black hover:bg-[#92d629] px-8 h-12 rounded-lg">
+          <Button className="bg-[#dcc95d] text-black hover:bg-[#c9b855] px-8 h-12 rounded-lg">
             <Download className="w-4 h-4 mr-2" />
             Marka DNA'sını Kaydet
           </Button>

@@ -163,7 +163,7 @@ export default function Analyze() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white flex items-center justify-center p-6">
         <div className="text-center">
           <p className="text-red-400 mb-4">{error}</p>
           <Button onClick={() => window.history.back()}>Geri Dön</Button>
@@ -173,10 +173,10 @@ export default function Analyze() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />
+        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#926AA6]/20 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-indigo-500/20 rounded-full blur-3xl" />
       </div>
 
@@ -190,8 +190,8 @@ export default function Analyze() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="text-center"
             >
-              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-white/10">
-                <Loader2 className="w-10 h-10 text-violet-400 animate-spin" />
+              <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-[#926AA6]/20 to-[#7885b5]/20 flex items-center justify-center mx-auto mb-8 backdrop-blur-xl border border-white/10">
+                <Loader2 className="w-10 h-10 text-[#926AA6] animate-spin" />
               </div>
 
               <p className="text-white/50 text-sm mb-8 font-mono">{websiteUrl}</p>
@@ -207,7 +207,7 @@ export default function Analyze() {
                       i < stage
                         ? "bg-green-500/10 border border-green-500/20"
                         : i === stage
-                        ? "bg-violet-500/10 border border-violet-500/30"
+                        ? "bg-[#926AA6]/10 border border-[#926AA6]/30"
                         : "bg-white/5 border border-white/5"
                     }`}
                   >
@@ -216,7 +216,7 @@ export default function Analyze() {
                       {s.title}
                     </span>
                     {i < stage && <CheckCircle className="w-5 h-5 text-green-400 ml-auto" />}
-                    {i === stage && <Loader2 className="w-5 h-5 text-violet-400 ml-auto animate-spin" />}
+                    {i === stage && <Loader2 className="w-5 h-5 text-[#926AA6] ml-auto animate-spin" />}
                   </motion.div>
                 ))}
               </div>
@@ -305,7 +305,7 @@ export default function Analyze() {
                           <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
                             Ton
                           </label>
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/20 text-violet-300">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#926AA6]/20 text-violet-300">
                             <MessageSquare className="w-3 h-3" />
                             {brandData?.tone}
                           </div>
@@ -381,7 +381,7 @@ export default function Analyze() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button
                   onClick={() => window.location.href = createPageUrl("BrandDNA") + `?id=${brandData?.id}`}
-                  className="bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-8 h-14 text-lg"
+                  className="bg-gradient-to-r from-[#926AA6] to-[#7885b5] hover:from-violet-600 hover:to-indigo-700 text-white rounded-xl px-8 h-14 text-lg"
                 >
                   Detaylı DNA Görünümü
                   <ArrowRight className="w-5 h-5 ml-2" />
