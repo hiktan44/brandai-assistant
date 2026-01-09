@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'urls array is required' }, { status: 400 });
     }
 
-    const uploadedUrls = [];
+    // const uploadedUrls = []; // Removed duplicate declaration
 
     const downloadAndUpload = async (url) => {
       if (!url || url === 'null' || url === 'undefined') return null;
@@ -83,10 +83,10 @@ Deno.serve(async (req) => {
       results.push(...batchResults);
     }
     
-    const uploadedUrls = results.filter(Boolean);
+    const finalUploadedUrls = results.filter(Boolean);
 
     return Response.json({ 
-      uploaded_urls: uploadedUrls,
+      uploaded_urls: finalUploadedUrls,
       total_requested: urls.length,
       total_uploaded: uploadedUrls.length
     });
