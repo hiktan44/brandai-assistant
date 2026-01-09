@@ -245,6 +245,18 @@ export default function Gallery() {
                       <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/50 backdrop-blur flex items-center justify-center">
                         <PlatformIcon className="w-4 h-4 text-white" />
                       </div>
+
+                      {/* Delete Button */}
+                      <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          onClick={(e) => deleteContent(content.id, e)}
+                          className="w-8 h-8 rounded-lg bg-red-500/80 hover:bg-red-600 text-white backdrop-blur-sm"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
                   </motion.div>
                 );
