@@ -10,8 +10,9 @@ import {
   Settings,
   LogOut,
   Sparkles,
-  PenTool
-} from "lucide-react";
+  PenTool,
+  Book
+  } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function Layout({ children }) {
@@ -30,6 +31,7 @@ export default function Layout({ children }) {
               { name: "AIWriter", label: "AI Yazar", icon: PenTool },
               { name: "Gallery", label: "Galeri", icon: ImageIcon },
     { name: "MyAccount", label: "Hesabım", icon: Settings },
+    { name: "Documentation", label: "Dokümantasyon", icon: Book },
     ];
 
   const handleLogout = async () => {
