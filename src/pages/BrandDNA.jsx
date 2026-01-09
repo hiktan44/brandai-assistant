@@ -30,6 +30,8 @@ export default function BrandDNA() {
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
   const [isEditingAudience, setIsEditingAudience] = useState(false);
   const [audienceInput, setAudienceInput] = useState("");
+  const [selectedSuggestions, setSelectedSuggestions] = useState([]);
+  const [creatingCampaigns, setCreatingCampaigns] = useState(false);
 
   const { data: brand, isLoading, isError, refetch } = useQuery({
     queryKey: ["brand", brandId],
@@ -158,6 +160,48 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
     });
 
     window.location.href = createPageUrl("Campaigns");
+  };
+
+  const toggleSuggestionSelection = (index) => {
+    if (selectedSuggestions.includes(index)) {
+      setSelectedSuggestions(selectedSuggestions.filter(i => i !== index));
+    } else {
+      setSelectedSuggestions([...selectedSuggestions, index]);
+    }
+  };
+
+  const createSelectedCampaigns = async () => {
+    if (selectedSuggestions.length === 0) return;
+    
+    setCreatingCampaigns(true);
+    try {
+      const promises = selectedSuggestions.map(index => {
+        const suggestion = suggestions[index];
+        return base44.entities.Campaign.create({
+          brand_id: brandId,
+          name: suggestion.name,
+          description: suggestion.description,
+          topic: suggestion.description,
+          status: "draft",
+          platforms: suggestion.best_platforms
+        });
+      });
+
+      await Promise.all(promises);
+      window.location.href = createPageUrl("Campaigns");
+    } catch (error) {
+      console.error("Error creating campaigns:", error);
+      alert("Kampanyalar oluşturulurken bir hata oluştu.");
+      setCreatingCampaigns(false);
+    }
+  };
+
+  const toggleSelectAll = () => {
+    if (selectedSuggestions.length === suggestions.length) {
+      setSelectedSuggestions([]);
+    } else {
+      setSelectedSuggestions(suggestions.map((_, i) => i));
+    }
   };
 
   if (isLoading) {
@@ -492,25 +536,59 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                 <p className="text-white/40 text-sm">Markanıza özel kampanya fikirleri</p>
               </div>
             </div>
-            {suggestions.length === 0 && (
-              <Button
-                onClick={generateCampaignSuggestions}
-                disabled={loadingSuggestions}
-                className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
-              >
-                {loadingSuggestions ? (
-                  <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Öneriler Üretiliyor...
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    Önerileri Oluştur
-                  </>
-                )}
-              </Button>
-            )}
+            <div className="flex gap-2">
+              {suggestions.length > 0 && (
+                <>
+                  <Button
+                    onClick={toggleSelectAll}
+                    variant="outline"
+                    className="border-white/20 text-white hover:bg-white/10"
+                  >
+                    {selectedSuggestions.length === suggestions.length ? "Seçimi Kaldır" : "Tümünü Seç"}
+                  </Button>
+                  
+                  {selectedSuggestions.length > 0 && (
+                    <Button
+                      onClick={createSelectedCampaigns}
+                      disabled={creatingCampaigns}
+                      className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                    >
+                      {creatingCampaigns ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Oluşturuluyor...
+                        </>
+                      ) : (
+                        <>
+                          <TrendingUp className="w-4 h-4 mr-2" />
+                          Seçilenleri Oluştur ({selectedSuggestions.length})
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </>
+              )}
+
+              {suggestions.length === 0 && (
+                <Button
+                  onClick={generateCampaignSuggestions}
+                  disabled={loadingSuggestions}
+                  className="bg-[#a3e635] text-black hover:bg-[#92d629] rounded-lg"
+                >
+                  {loadingSuggestions ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Öneriler Üretiliyor...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Önerileri Oluştur
+                    </>
+                  )}
+                </Button>
+              )}
+            </div>
           </div>
 
           {suggestions.length > 0 ? (
@@ -521,9 +599,26 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-[#252525] rounded-2xl p-6 hover:bg-[#2a2a2a] transition-colors"
+                  onClick={() => toggleSuggestionSelection(i)}
+                  className={`relative rounded-2xl p-6 transition-all cursor-pointer border-2 ${
+                    selectedSuggestions.includes(i) 
+                      ? "bg-[#a3e635]/10 border-[#a3e635]" 
+                      : "bg-[#252525] border-transparent hover:bg-[#2a2a2a] hover:border-white/10"
+                  }`}
                 >
-                  <div className="flex items-start gap-3 mb-3">
+                  <div className="absolute top-4 right-4">
+                    <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
+                      selectedSuggestions.includes(i)
+                        ? "bg-[#a3e635] border-[#a3e635]"
+                        : "border-white/20"
+                    }`}>
+                      {selectedSuggestions.includes(i) && (
+                        <Check className="w-4 h-4 text-black" />
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3 mb-3 pr-8">
                     <span className="text-2xl">{suggestion.trend}</span>
                     <div className="flex-1">
                       <h3 className="font-semibold mb-1">{suggestion.name}</h3>
@@ -547,12 +642,15 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                   </div>
 
                   <Button
-                    onClick={() => createCampaignFromSuggestion(suggestion)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      createCampaignFromSuggestion(suggestion);
+                    }}
                     size="sm"
                     className="w-full bg-[#a3e635]/20 text-[#a3e635] hover:bg-[#a3e635]/30 border border-[#a3e635]/30"
                   >
                     <TrendingUp className="w-3 h-3 mr-2" />
-                    Bu Kampanyayı Oluştur
+                    Sadece Bunu Oluştur
                   </Button>
                 </motion.div>
               ))}
