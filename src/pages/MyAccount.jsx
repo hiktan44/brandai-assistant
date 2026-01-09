@@ -45,7 +45,7 @@ export default function MyAccount() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white p-8">
+    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white p-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-8 flex items-center gap-3">
           <UserIcon className="w-8 h-8 text-violet-400" />
