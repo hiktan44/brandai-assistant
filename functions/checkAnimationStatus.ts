@@ -30,8 +30,19 @@ Deno.serve(async (req) => {
     });
 
     if (!response.ok) {
-      const error = await response.text();
-      return Response.json({ error: `Fal.ai API error: ${error}` }, { status: 500 });
+        // If 404, it might be too early or invalid ID. 
+        if (response.status === 404) {
+             return Response.json({ status: 'processing', fal_status: 'NOT_FOUND_YET' });
+        }
+        
+        const error = await response.text();
+        console.error("Fal API Error:", error);
+        
+        // Return processing so we don't kill the loop for transient errors
+        if (response.status >= 500) {
+            return Response.json({ status: 'processing', fal_status: 'API_ERROR_RETRYING' });
+        }
+        return Response.json({ error: `Fal.ai API error: ${error}` }, { status: response.status });
     }
 
     const result = await response.json();
