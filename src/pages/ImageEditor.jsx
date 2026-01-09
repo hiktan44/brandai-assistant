@@ -283,7 +283,6 @@ JSON formatında döndür:
                 )}
               </Button>
             </div>
-          </div>
 
           {/* Quick Suggestions */}
           <div>
