@@ -120,10 +120,17 @@ Aşağıdaki JSON şemasına uygun yanıt ver:
 {
   "caption": "Ana metin (TÜRKÇE)",
   "hashtags": ["hashtag1", "hashtag2"],
-  "image_prompt": "Görsel prompt (TÜRKÇE)"
+  "image_prompt": "Görsel prompt (İNGİLİZCE - Detaylı)"
 }
 
-TÜRKÇE içerik oluştur. Her varyasyon benzersiz olmalı.`
+KRİTİK GÖRSEL TALİMATI:
+Eğer içerik bir 'öncesi/sonrası' (Before/After) değişimi veya tedavisi içeriyorsa (örn: diş, estetik, temizlik):
+image_prompt alanına MUTLAKA "Split screen comparison" ile başlayan detaylı bir İNGİLİZCE tarif yaz.
+- Sol taraf (Before): Sorunu net göster (örn: "stained crooked yellow teeth", "acne skin", "dirty rug"). Çirkin veya bozuk görünmesi gerekiyorsa detaylandır.
+- Sağ taraf (After): Sonucu net göster (örn: "perfect white straight veneers", "clear glowing skin", "pristine clean rug").
+- Örnek: "Split screen comparison. Left side: Close up of mouth with crooked yellow stained teeth, realistic dental photography. Right side: Same mouth with perfect hollywood smile, bright white straight teeth, veneers, high quality."
+
+Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
       });
       
       if (response.data.error) throw new Error(response.data.error);
@@ -170,10 +177,11 @@ Aşağıdaki JSON şemasına uygun yanıt ver:
 {
   "caption": "Ana metin (TÜRKÇE)",
   "hashtags": ["hashtag1", "hashtag2"],
-  "image_prompt": "Görsel prompt (TÜRKÇE)"
+  "image_prompt": "Görsel prompt (İNGİLİZCE - Detaylı)"
 }
 
-TÜRKÇE içerik oluştur. Öncekinden FARKLI olmalı.`
+KRİTİK GÖRSEL TALİMATI:
+Eğer konu öncesi/sonrası (Before/After) içeriyorsa, image_prompt'ta sol tarafta sorunu (örn: bozuk dişler), sağ tarafta çözümü (örn: mükemmel dişler) "Split screen" olarak detaylı İNGİLİZCE tarif et.`
     });
 
     if (response.data.error) throw new Error(response.data.error);
@@ -225,7 +233,7 @@ ${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
 DAHA ETKİLİ bir versiyon oluştur. JSON döndür:
 - caption: Optimize edilmiş metin (TÜRKÇE, daha ilgi çekici)
 - hashtags: Optimize edilmiş hashtag'ler (5-8 adet, Türkçe, # olmadan)
-- image_prompt: İyileştirilmiş görsel prompt (TÜRKÇE, daha detaylı, görseldeki metinler Türkçe olacak şekilde)`;
+- image_prompt: İyileştirilmiş görsel prompt (İNGİLİZCE, çok detaylı. Before/After varsa sol/sağ ayrımını net yap)`;
     } else if (optimizationType === "caption") {
       optimizationPrompt = `Bu caption'ı optimize et:
 
@@ -267,7 +275,9 @@ Marka: ${brand.brand_name}
 Marka Renkleri: ${brand.colors?.join(", ")}
 ${customInstructions ? `Özel Talimat: ${customInstructions}` : ""}
 
-DAHA ETKİLİ bir görsel prompt yaz (TÜRKÇE, detaylı, görseldeki metinler Türkçe olacak şekilde). JSON döndür:
+DAHA ETKİLİ bir görsel prompt yaz (İNGİLİZCE, çok detaylı). 
+Özellikle Before/After (Öncesi/Sonrası) durumlarında görselin solunda sorunu (örn: çürük/sarı dişler), sağında çözümü (örn: beyaz/düzgün dişler) net ayıran "Split screen" promptu yaz.
+JSON döndür:
 - caption: Mevcut caption (değişmez)
 - hashtags: Mevcut hashtag'ler (değişmez)
 - image_prompt: İyileştirilmiş prompt`;
@@ -315,7 +325,14 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
       // Set initial loading state
       setImageGeneratingState(prev => ({ ...prev, [content.id]: "generating" }));
       
-      const prompt = `${content.image_prompt}. Marka renkleri: ${brand?.colors?.join(", ") || ""}. Marka görsel stili: ${brand?.visual_style || "modern ve profesyonel"}. Yazı tipi: ${brand?.font_primary || "temiz sans-serif"}. ${content.platform} için modern, profesyonel sosyal medya görseli. Görseldeki tüm metinler TÜRKÇE olmalıdır.`;
+      // Construct prompt - if it's already English (likely from new generation), keep it cleaner.
+      // Append minimal brand guidelines to not mess up specific scene descriptions like "bad teeth"
+      const prompt = `${content.image_prompt} 
+      
+      Style: ${brand?.visual_style || "Professional photography"}. 
+      Brand Colors to incorporate subtly: ${brand?.colors?.join(", ") || ""}. 
+      Platform: ${content.platform}. 
+      High quality, 4k, realistic.`;
 
       // Use brand logo and reduced number of images to prevent timeout
       // Reduced to max 1 additional image besides logo to ensure faster processing
