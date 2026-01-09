@@ -24,15 +24,19 @@ Deno.serve(async (req) => {
 
     console.log(`Scraping ${targetUrl}...`);
 
-    const response = await fetch(targetUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-      }
-    });
+    let response;
+    try {
+      response = await fetch(targetUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+        }
+      });
+    } catch (fetchError) {
+      return Response.json({ error: `Web sitesine erişilemedi: ${fetchError.message}` }, { status: 422 });
+    }
 
     if (!response.ok) {
-      // Return 422 Unprocessable Entity for website fetch errors (not server fault)
-      return Response.json({ error: `Failed to fetch website (Status: ${response.status}): ${response.statusText}` }, { status: 422 });
+      return Response.json({ error: `Web sitesi hatası (Durum: ${response.status}): ${response.statusText}` }, { status: 422 });
     }
 
     const html = await response.text();

@@ -155,7 +155,8 @@ export default function Analyze() {
     } catch (err) {
       console.error("Analysis failed:", err);
       clearInterval(stageInterval);
-      setError("Analiz sırasında bir hata oluştu: " + err.message);
+      const errorMessage = err.response?.data?.error || err.message || "Bilinmeyen bir hata oluştu";
+      setError("Analiz başarısız: " + errorMessage);
     }
   };
 
