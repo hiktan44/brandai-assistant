@@ -513,22 +513,21 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
                     <Download className="w-3 h-3" />
                   )}
                 </Button>
-                <label>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    className="hidden"
-                  />
-                  <Button
-                    as="span"
-                    size="sm"
-                    className="bg-[#a3e635] text-black hover:bg-[#92d629] cursor-pointer"
-                  >
-                    <Upload className="w-3 h-3 mr-2" />
-                    Yükle
-                  </Button>
-                </label>
+                <Button
+                  onClick={() => document.getElementById("imageUploadInput").click()}
+                  size="sm"
+                  className="bg-[#a3e635] text-black hover:bg-[#92d629] cursor-pointer"
+                >
+                  <Upload className="w-3 h-3 mr-2" />
+                  Yükle
+                </Button>
+                <input
+                  id="imageUploadInput"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
                 <Button
                   onClick={generateBrandImages}
                   disabled={generatingImages}
