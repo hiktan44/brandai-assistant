@@ -75,6 +75,7 @@ export default function ImageEditor() {
 Mevcut görsel prompt: ${content.image_prompt}
 
 Yeni bir görsel prompt oluştur. Kullanıcının istediği değişikliği uygula ama marka kimliğini koru.
+EĞER GÖRSEL İÇİNDE METİN/YAZI GÖRÜNECEKSE: Bu yazının KESİNLİKLE TÜRKÇE olmasını prompt içinde belirt (örn: text "Merhaba").
 
 Marka bilgileri:
 - Renkler: ${brand.colors?.join(", ")}

@@ -145,7 +145,8 @@ image_prompt alanına MUTLAKA "Split screen comparison" ile başlayan detaylı b
 - Sağ taraf (After): Sonucu net göster (örn: "perfect white straight veneers", "clear glowing skin", "pristine clean rug").
 - Örnek: "Split screen comparison. Left side: Close up of mouth with crooked yellow stained teeth, realistic dental photography. Right side: Same mouth with perfect hollywood smile, bright white straight teeth, veneers, high quality."
 
-Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.`
+Diğer durumlar için de görseli İNGİLİZCE ve çok detaylı tarif et.
+EĞER GÖRSEL İÇİNDE METİN/YAZI GÖRÜNECEKSE (tabela, etiket, ekran vb.): Bu yazının KESİNLİKLE TÜRKÇE olmasını prompt içinde belirt (örn: a sign that says "Merhaba").`
                 });
                 
                 if (response.data.error) throw new Error(response.data.error);
