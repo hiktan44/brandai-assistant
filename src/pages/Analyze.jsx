@@ -55,6 +55,9 @@ export default function Analyze() {
         
         Web Sitesi İçeriği (Text):
         ${scrapedData.text_content}
+
+        Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
+        ${JSON.stringify(scrapedData.detected_colors)}
         
         Web Sitesinde Bulunan Görsel URL'leri:
         ${JSON.stringify(scrapedData.image_urls)}
@@ -64,7 +67,7 @@ export default function Analyze() {
         KRİTİK TALİMATLAR:
         1. "logo_url": Yukarıdaki görsel URL listesinden LOGO olmaya en uygun olanı seç. Genellikle 'logo' kelimesini içeren veya header'da bulunan görseldir.
         2. "brand_images": Yukarıdaki görsel URL listesinden ürün, hizmet, içerik veya marka ile ilgili olan TÜM görselleri seç. İkonları, çok küçük resimleri ve sosyal medya logolarını hariç tut ama onun dışında bulabildiğin kadar çok görsel al (20-30+ adet). Sadece verilen listeden seçim yap.
-        3. "colors": Web sitesi metninden veya tasarımından renkleri tahmin et.
+        3. "colors": Yukarıda verilen "Tespit Edilen Hex Renk Kodları" listesinden markanın kurumsal kimliğini en iyi yansıtan 5-8 rengi seç. Beyaz (#ffffff) ve siyah (#000000) gibi çok yaygın renkleri sadece gerekliyse ekle. Eğer liste boşsa, metin içeriğinden veya görsellerden renkleri tahmin et.
         
         JSON Şeması:
         - brand_name: Şirket/marka adı
