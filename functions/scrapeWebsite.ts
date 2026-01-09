@@ -41,6 +41,28 @@ Deno.serve(async (req) => {
     const title = $('title').text() || $('meta[property="og:title"]').attr('content') || '';
     const description = $('meta[name="description"]').attr('content') || $('meta[property="og:description"]').attr('content') || '';
     
+    // Extract colors from raw HTML/CSS before cleanup
+    const hexColorRegex = /#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g;
+    const foundColors = html.match(hexColorRegex) || [];
+    
+    // Count frequency of each color
+    const colorCounts = {};
+    foundColors.forEach(color => {
+      const normalized = color.toLowerCase();
+      // Expand short hex codes if needed (e.g. #fff -> #ffffff)
+      let fullHex = normalized;
+      if (normalized.length === 4) {
+        fullHex = '#' + normalized[1] + normalized[1] + normalized[2] + normalized[2] + normalized[3] + normalized[3];
+      }
+      colorCounts[fullHex] = (colorCounts[fullHex] || 0) + 1;
+    });
+
+    // Sort by frequency
+    const sortedColors = Object.entries(colorCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(entry => entry[0])
+      .slice(0, 50); // Top 50 colors
+
     // Extract text content (clean up)
     $('script, style, noscript, iframe, svg, nav, footer').remove(); // Removed nav and footer to focus on content
     const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 15000); // Limit text length
@@ -81,7 +103,8 @@ Deno.serve(async (req) => {
       title,
       description,
       text_content,
-      image_urls: imagesArray.slice(0, 50) // Return top 50 unique images
+      image_urls: imagesArray.slice(0, 50), // Return top 50 unique images
+      detected_colors: sortedColors
     });
 
   } catch (error) {
