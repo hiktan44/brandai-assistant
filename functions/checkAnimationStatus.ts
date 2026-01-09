@@ -9,32 +9,55 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { prediction_id } = await req.json();
+    const { prediction_id } = await req.json(); // prediction_id is the request_id from fal.ai
 
     if (!prediction_id) {
       return Response.json({ error: 'prediction_id is required' }, { status: 400 });
     }
 
-    const REPLICATE_API_TOKEN = Deno.env.get('REPLICATE_API_TOKEN');
-    if (!REPLICATE_API_TOKEN) {
-      return Response.json({ error: 'REPLICATE_API_TOKEN not configured' }, { status: 500 });
+    const FAL_KEY = Deno.env.get('FAL_KEY');
+    if (!FAL_KEY) {
+      return Response.json({ error: 'FAL_KEY not configured' }, { status: 500 });
     }
 
-    const response = await fetch(`https://api.replicate.com/v1/predictions/${prediction_id}`, {
+    // Check status of the request
+    // Using the requests endpoint for status
+    const response = await fetch(`https://queue.fal.run/fal-ai/stable-video-diffusion-xt/requests/${prediction_id}`, {
       headers: {
-        Authorization: `Token ${REPLICATE_API_TOKEN}`,
+        "Authorization": `Key ${FAL_KEY}`,
         "Content-Type": "application/json",
       },
     });
 
     if (!response.ok) {
       const error = await response.text();
-      return Response.json({ error: `Replicate API error: ${error}` }, { status: 500 });
+      return Response.json({ error: `Fal.ai API error: ${error}` }, { status: 500 });
     }
 
-    const prediction = await response.json();
+    const result = await response.json();
     
-    return Response.json(prediction);
+    // Normalize status to what frontend expects (succeeded, failed, processing)
+    // Fal.ai statuses: IN_QUEUE, IN_PROGRESS, COMPLETED, FAILED
+    let status = 'processing';
+    let output = null;
+
+    if (result.status === 'COMPLETED') {
+      status = 'succeeded';
+      output = result.video?.url || result.video_url || (result.images && result.images[0]?.url); 
+      // Fal SVD returns { video: { url: ... } } usually
+      if (!output && result.response_url) {
+         // sometimes need to fetch the response_url if result is large, but usually it's in the status response for small jsons
+         // For SVD it typically returns { video: { url: "..." } } inside the result body
+      }
+    } else if (result.status === 'FAILED') {
+      status = 'failed';
+    }
+
+    return Response.json({
+      status: status,
+      output: output,
+      original_status: result.status
+    });
 
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
