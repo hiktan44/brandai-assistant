@@ -137,7 +137,7 @@ export default function AIWriter() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#2D4044] via-[#676562] to-[#926AA6] text-white p-6">
+    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white p-6">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8 flex items-center justify-between">
           <div>
