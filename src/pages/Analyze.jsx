@@ -39,11 +39,17 @@ export default function Analyze() {
     const result = await base44.integrations.Core.InvokeLLM({
       prompt: `Bu web sitesi URL'sini detaylı analiz et ve kapsamlı marka DNA bilgilerini çıkar: ${websiteUrl}
 
-    Web sitesini ziyaret ederek GERÇEK renkleri, tarzı, logoyu ve görselleri analiz et. JSON formatında döndür:
+    Web sitesini ziyaret ederek GERÇEK renkleri, tarzı, logoyu ve görselleri analiz et. 
+    ÖZELLİKLE GÖRSELLERİ BULMAYA ODAKLAN. HTML yapısını incele ve <img> etiketlerini, 'og:image' meta etiketlerini bul.
+
+    JSON formatında döndür:
 
     - brand_name: Şirket/marka adı (web sitesinden al)
-    - logo_url: Web sitesindeki logo resim URL'si (GERÇEK URL, tam path)
-    - brand_images: Web sitesindeki en iyi 25-30 adet ürün/marka/içerik görseli URL'leri (array, GERÇEK URL'ler). Mümkün olduğunca çok sayıda, yüksek kaliteli görsel bul.
+    - logo_url: Web sitesindeki logo resim URL'si (GERÇEK URL, tam path). Genellikle header'da bulunur.
+    - brand_images: Web sitesindeki en iyi 25-30 adet ürün/marka/içerik görseli URL'leri (array, GERÇEK URL'ler). 
+      - Ürün görsellerini, bannerları, slider görsellerini al. 
+      - Küçük ikonları veya spacer gifleri ALMA. 
+      - .jpg, .png, .webp uzantılı dosyaları tercih et.
     - colors: Web sitesindeki GERÇEK renkler - 6-8 hex renk kodu dizisi (en çok kullanılan renkler, sırayla)
     - primary_color: Web sitesinin ANA rengi (en baskın renk)
 - secondary_color: İkincil renk (ikinci en çok kullanılan)
@@ -97,7 +103,8 @@ TÜM METİNLER TÜRKÇE OLMALIDIR. Detaylı ve gerçekçi bilgi ver.`,
     if (assetsToDownload.length > 0) {
       try {
         const uploadResponse = await base44.functions.invoke('downloadBrandAssets', {
-          urls: assetsToDownload
+          urls: assetsToDownload,
+          baseUrl: websiteUrl
         });
 
         if (uploadResponse.data.uploaded_urls?.length > 0) {

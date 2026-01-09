@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { urls } = await req.json();
+    const { urls, baseUrl } = await req.json();
 
     if (!urls || !Array.isArray(urls) || urls.length === 0) {
       return Response.json({ error: 'urls array is required' }, { status: 400 });
@@ -17,14 +17,28 @@ Deno.serve(async (req) => {
 
     const uploadedUrls = [];
 
-    for (const url of urls) {
+    for (let url of urls) {
       if (!url || url === 'null' || url === 'undefined') continue;
 
       try {
+        // Handle relative URLs
+        if (baseUrl && !url.startsWith('http') && !url.startsWith('data:')) {
+          try {
+             // Remove query params from base url to ensure clean join? 
+             // actually new URL(url, baseUrl) handles it well.
+             url = new URL(url, baseUrl).href;
+          } catch (e) {
+             console.log('Error resolving relative url', url);
+             continue;
+          }
+        }
+
         // Download the image
         const imageResponse = await fetch(url, {
           headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+            'Referer': baseUrl || url
           }
         });
 
