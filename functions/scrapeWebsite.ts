@@ -1,0 +1,98 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
+import * as cheerio from 'npm:cheerio';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { url } = await req.json();
+
+    if (!url) {
+      return Response.json({ error: 'URL is required' }, { status: 400 });
+    }
+
+    // Add protocol if missing
+    let targetUrl = url;
+    if (!targetUrl.startsWith('http')) {
+      targetUrl = 'https://' + targetUrl;
+    }
+
+    console.log(`Scraping ${targetUrl}...`);
+
+    const response = await fetch(targetUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+      }
+    });
+
+    if (!response.ok) {
+      return Response.json({ error: `Failed to fetch website: ${response.statusText}` }, { status: 500 });
+    }
+
+    const html = await response.text();
+    const $ = cheerio.load(html);
+
+    // Extract metadata
+    const title = $('title').text() || $('meta[property="og:title"]').attr('content') || '';
+    const description = $('meta[name="description"]').attr('content') || $('meta[property="og:description"]').attr('content') || '';
+    
+    // Extract text content (clean up)
+    $('script, style, noscript, iframe, svg, nav, footer').remove(); // Removed nav and footer to focus on content
+    const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 15000); // Limit text length
+
+    // Extract images
+    const image_urls = new Set();
+    
+    // 1. Meta images (usually high quality)
+    const ogImage = $('meta[property="og:image"]').attr('content');
+    if (ogImage) image_urls.add(resolveUrl(ogImage, targetUrl));
+    
+    const twitterImage = $('meta[name="twitter:image"]').attr('content');
+    if (twitterImage) image_urls.add(resolveUrl(twitterImage, targetUrl));
+
+    // 2. Logo candidates
+    $('img').each((i, el) => {
+      const src = $(el).attr('src');
+      if (src) {
+        const fullUrl = resolveUrl(src, targetUrl);
+        // Filter out tiny icons if possible? 
+        if (fullUrl && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(fullUrl)) {
+           image_urls.add(fullUrl);
+        }
+      }
+    });
+
+    // Also look for links that might be images
+    $('a').each((i, el) => {
+        const href = $(el).attr('href');
+        if (href && /\.(jpg|jpeg|png|webp)$/i.test(href)) {
+            image_urls.add(resolveUrl(href, targetUrl));
+        }
+    });
+
+    const imagesArray = Array.from(image_urls).filter(Boolean);
+
+    return Response.json({
+      title,
+      description,
+      text_content,
+      image_urls: imagesArray.slice(0, 50) // Return top 50 unique images
+    });
+
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
+
+function resolveUrl(url, base) {
+  try {
+    return new URL(url, base).href;
+  } catch (e) {
+    return null;
+  }
+}
