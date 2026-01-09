@@ -42,7 +42,7 @@ export default function Layout({ children }) {
       <aside className="w-64 border-r border-white/10 bg-[#2D4044]/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
         <div className="p-6">
           <Link to={createPageUrl("Home")} className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#926AA6] to-[#7885b5] flex items-center justify-center">
               <span className="font-bold text-white">B</span>
             </div>
             <span className="text-lg font-bold tracking-tight">BrandAI</span>
@@ -55,7 +55,7 @@ export default function Layout({ children }) {
               <div
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
                   isActive(item.name)
-                    ? "bg-violet-600 text-white shadow-lg shadow-violet-500/20"
+                    ? "bg-[#926AA6] text-white shadow-lg shadow-[#926AA6]/20"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
