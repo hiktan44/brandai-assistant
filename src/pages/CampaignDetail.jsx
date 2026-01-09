@@ -345,23 +345,14 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
 
       let result = null;
 
-      try {
-        // First try with reference images
-        result = await base44.integrations.Core.GenerateImage({
-          prompt: prompt,
-          existing_image_urls: existingImages.length > 0 ? existingImages : undefined
-        });
-      } catch (firstError) {
-        console.warn("First attempt failed or timed out, retrying without reference images...", firstError);
-        // Update state to inform user of retry
-        setImageGeneratingState(prev => ({ ...prev, [content.id]: "retrying" }));
-        
-        // Retry without reference images if first attempt fails
-        result = await base44.integrations.Core.GenerateImage({
-          prompt: prompt,
-          existing_image_urls: undefined
-        });
-      }
+      // Use custom Fal.ai integration for "Nano Banana 3.1" (Flux Dev)
+      const response = await base44.functions.invoke('generateImageFal', {
+        prompt: prompt,
+        aspectRatio: "1:1"
+      });
+
+      if (response.data?.error) throw new Error(response.data.error);
+      result = response.data;
 
       if (result?.url) {
         await base44.entities.Content.update(content.id, {

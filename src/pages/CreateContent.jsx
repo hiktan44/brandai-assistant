@@ -125,11 +125,20 @@ TÜM TÜRKÇE METİNLER (caption ve hashtags) TÜRKÇE OLMALIDIR. Sadece geçerl
 
     setGeneratingImage(true);
 
-    const result = await base44.integrations.Core.GenerateImage({
-      prompt: `${generatedContent.image_prompt}. Marka renkleri: ${brand.colors?.join(", ")}. Stil: modern, profesyonel, yüksek kaliteli sosyal medya görseli (${platform}). ${contentType === "story" ? "Dikey 9:16 en boy oranı." : "Kare 1:1 en boy oranı."} Görseldeki tüm metinler TÜRKÇE olmalıdır.`
+    const aspectRatio = contentType === "story" ? "9:16" : "1:1";
+    
+    const response = await base44.functions.invoke('generateImageFal', {
+      prompt: `${generatedContent.image_prompt}. Brand colors: ${brand.colors?.join(", ")}. Style: modern, professional, high quality social media image for ${platform}. ${contentType === "story" ? "Vertical 9:16 aspect ratio." : "Square 1:1 aspect ratio."}`,
+      aspectRatio: aspectRatio
     });
 
-    setGeneratedContent(prev => ({ ...prev, image_url: result.url }));
+    if (response.data?.error) {
+      alert("Görsel oluşturulamadı: " + response.data.error);
+      setGeneratingImage(false);
+      return;
+    }
+
+    setGeneratedContent(prev => ({ ...prev, image_url: response.data.url }));
     setGeneratingImage(false);
   };
 
