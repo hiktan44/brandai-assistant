@@ -141,8 +141,6 @@ export default function Analyze() {
         }
       }
 
-      setStage(5);
-
       // Save brand to database with uploaded assets
       const brand = await base44.entities.Brand.create({
         website_url: websiteUrl,

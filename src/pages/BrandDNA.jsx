@@ -345,10 +345,10 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
 
         {/* Title */}
         <div className="text-center mb-12">
-          <h1 className="text-2xl font-light mb-2">Your Business DNA</h1>
+          <h1 className="text-2xl font-light mb-2">Marka DNA'nız</h1>
           <p className="text-white/50 text-sm">
-            Here is a snapshot of your business that we'll use to create social media campaigns.<br />
-            Feel free to edit that as you like.
+            Sosyal medya kampanyaları oluşturmak için kullanacağımız işletme özetiniz.<br />
+            Dilediğiniz gibi düzenleyebilirsiniz.
           </p>
         </div>
 
@@ -849,7 +849,7 @@ Mevsimsel, özel günler, trend konular ve marka kimliğine uygun fikirler sun. 
         <div className="flex justify-center mt-8">
           <Button className="bg-[#a3e635] text-black hover:bg-[#92d629] px-8 h-12 rounded-lg">
             <Download className="w-4 h-4 mr-2" />
-            Saved Business DNA
+            Marka DNA'sını Kaydet
           </Button>
         </div>
       </div>
