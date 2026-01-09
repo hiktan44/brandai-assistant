@@ -195,7 +195,7 @@ export default function AIWriter() {
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
                         placeholder="Örn: Sürdürülebilir modanın geleceği..."
-                        className="bg-white/5 border-white/10 text-white"
+                        className="bg-gradient-to-br from-violet-500/10 to-indigo-500/10 border-white/10 text-white"
                       />
                       <Button 
                         onClick={handleGenerate} 
@@ -291,7 +291,7 @@ export default function AIWriter() {
                   value={refineInstruction}
                   onChange={(e) => setRefineInstruction(e.target.value)}
                   placeholder="Örn: Daha samimi bir dil kullan, kısalt..."
-                  className="bg-white/5 border-white/10 text-white text-sm"
+                  className="bg-gradient-to-br from-violet-500/10 to-indigo-500/10 border-white/10 text-white text-sm"
                 />
                 
                 <div className="grid grid-cols-2 gap-2">

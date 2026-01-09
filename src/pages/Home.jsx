@@ -139,7 +139,7 @@ export default function Home() {
           >
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 to-indigo-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-300" />
-              <div className="relative flex items-center bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-white/10 p-2">
+              <div className="relative flex items-center bg-gradient-to-r from-slate-900/80 to-indigo-900/80 backdrop-blur-xl rounded-2xl border border-white/10 p-2">
                 <Globe className="w-5 h-5 text-white/40 ml-4" />
                 <Input
                   type="url"
@@ -218,7 +218,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Basic Plan */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
               <div className="mb-4">
                 <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">BASIC</span>
               </div>
@@ -250,7 +250,7 @@ export default function Home() {
             </div>
 
             {/* Lite Plan */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col relative overflow-hidden">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col relative overflow-hidden">
               <div className="mb-4">
                 <span className="bg-[#926AA6]/20 text-violet-300 px-3 py-1 rounded-full text-xs font-medium">LITE</span>
               </div>
@@ -325,7 +325,7 @@ export default function Home() {
             </div>
 
             {/* Enterprise Plan */}
-            <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
+            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 flex flex-col">
               <div className="mb-4">
                 <span className="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-medium">KURUMSAL</span>
               </div>
@@ -366,7 +366,7 @@ function FeatureCard({ icon, title, description }) {
   return (
     <div className="group relative">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/20 to-indigo-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
-      <div className="relative p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition duration-300">
+      <div className="relative p-8 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/10 hover:border-white/20 transition duration-300">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center text-violet-400 mb-4">
           {icon}
         </div>
