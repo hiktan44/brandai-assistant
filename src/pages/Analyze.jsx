@@ -163,7 +163,7 @@ export default function Analyze() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white flex items-center justify-center p-6">
+      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 flex items-center justify-center p-6">
         <div className="text-center">
           <p className="text-red-400 mb-4">{error}</p>
           <Button onClick={() => window.history.back()}>Geri Dön</Button>
@@ -173,7 +173,7 @@ export default function Analyze() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-1/4 -left-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl" />

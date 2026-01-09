@@ -88,7 +88,7 @@ export default function ABTestDetail() {
   }));
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
       {/* Navbar */}
       <div className="border-b border-white/10 bg-[#707BB4]/50 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">

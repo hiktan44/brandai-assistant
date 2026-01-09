@@ -177,7 +177,7 @@ export default function BrandAssets() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-[#a3e635]" />
       </div>
     );
@@ -185,7 +185,7 @@ export default function BrandAssets() {
 
   if (isError || !brand) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 flex flex-col items-center justify-center p-6 text-center">
         <h1 className="text-2xl font-bold mb-4">Marka Bulunamadı</h1>
         <p className="text-white/50 mb-6">Aradığınız marka mevcut değil.</p>
         <Link to={createPageUrl("Brands")}>
@@ -198,7 +198,7 @@ export default function BrandAssets() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white">
+    <div className="min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900">
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">

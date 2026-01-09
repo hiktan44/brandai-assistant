@@ -37,7 +37,7 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-[#707BB4] via-[#ADAFD3] to-[#FFBBB9] text-white font-sans">
+    <div className="flex min-h-screen bg-gradient-to-br from-[#AFCB80] via-[#F4E87A] to-[#AFCB80] text-slate-900 font-sans">
       {/* Sidebar Navigation */}
       <aside className="w-64 border-r border-white/10 bg-[#707BB4]/50 backdrop-blur-xl fixed inset-y-0 left-0 z-50 flex flex-col">
         <div className="p-6">
