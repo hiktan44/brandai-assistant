@@ -305,7 +305,7 @@ export default function Analyze() {
                           <label className="text-xs text-white/40 uppercase tracking-wider mb-2 block">
                             Ton
                           </label>
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#926AA6]/20 text-violet-300">
+                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#926AA6]/20 text-[#bdc0d4]">
                             <MessageSquare className="w-3 h-3" />
                             {brandData?.tone}
                           </div>

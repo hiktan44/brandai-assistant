@@ -249,7 +249,7 @@ export default function Campaigns() {
                 >
                   <Link to={createPageUrl("CampaignDetail") + `?id=${campaign.id}`}>
                     <div className="group relative">
-                      <div className="absolute -inset-0.5 bg-gradient-to-r from-violet-500/30 to-indigo-500/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
+                      <div className="absolute -inset-0.5 bg-gradient-to-r from-[#926AA6]/30 to-[#7885b5]/30 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-300" />
                       <div className="relative bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-white/20 p-6 transition-all duration-300">
                         <div className="flex gap-1 mb-4">
                           {getBrandColors(campaign.brand_id)?.slice(0, 5).map((color, i) => (
