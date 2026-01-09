@@ -23,6 +23,7 @@ FlaskConical,
 CalendarClock
 } from "lucide-react";
 import { createPageUrl } from "@/utils";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import SafeImage from "../components/SafeImage";
 import ScheduleContentDialog from "../components/ScheduleContentDialog";
 import CreateABTestDialog from "../components/ab-testing/CreateABTestDialog";
@@ -46,6 +47,7 @@ export default function CampaignDetail() {
   const [showABTestDialog, setShowABTestDialog] = useState(false);
   const [showAutoScheduleDialog, setShowAutoScheduleDialog] = useState(false);
   const [showReportDialog, setShowReportDialog] = useState(false);
+  const [zoomedImage, setZoomedImage] = useState(null);
   const [imageGeneratingState, setImageGeneratingState] = useState({});
   const [generationProgress, setGenerationProgress] = useState({});
 
@@ -669,7 +671,11 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
                   {/* Image */}
                   <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center relative">
                     {content.image_url ? (
-                      <SafeImage src={content.image_url} className="w-full h-full object-cover" />
+                      <SafeImage 
+                        src={content.image_url} 
+                        className="w-full h-full object-cover cursor-zoom-in hover:opacity-90 transition-opacity" 
+                        onClick={() => setZoomedImage(content.image_url)}
+                      />
                     ) : (
                       <Button
                         onClick={() => generateImageForContent(content)}
@@ -890,6 +896,18 @@ FARKLI TON kullanarak yeniden yaz (TÜRKÇE). JSON döndür:
         brand={brand}
         contents={contents}
       />
+
+      <Dialog open={!!zoomedImage} onOpenChange={() => setZoomedImage(null)}>
+        <DialogContent className="max-w-5xl bg-transparent border-none shadow-none p-0 flex items-center justify-center focus:outline-none">
+          {zoomedImage && (
+            <img 
+              src={zoomedImage} 
+              alt="Zoomed" 
+              className="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain" 
+            />
+          )}
+        </DialogContent>
+      </Dialog>
       </div>
       );
       }
