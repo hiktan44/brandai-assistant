@@ -43,11 +43,21 @@ Deno.serve(async (req) => {
 
     if (result.status === 'COMPLETED') {
       status = 'succeeded';
-      output = result.video?.url || result.video_url || (result.images && result.images[0]?.url); 
-      // Fal SVD returns { video: { url: ... } } usually
+      
+      // Attempt to get output from result directly
+      output = result.video?.url || result.video_url || (result.images && result.images[0]?.url);
+
+      // If not present, fetch from response_url (standard Fal.ai queue behavior)
       if (!output && result.response_url) {
-         // sometimes need to fetch the response_url if result is large, but usually it's in the status response for small jsons
-         // For SVD it typically returns { video: { url: "..." } } inside the result body
+        try {
+            const finalResponse = await fetch(result.response_url);
+            if (finalResponse.ok) {
+                const finalResult = await finalResponse.json();
+                output = finalResult.video?.url || finalResult.video_url || (finalResult.images && finalResult.images[0]?.url);
+            }
+        } catch (e) {
+            console.error("Error fetching response_url:", e);
+        }
       }
     } else if (result.status === 'FAILED') {
       status = 'failed';
