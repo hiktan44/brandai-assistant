@@ -24,7 +24,7 @@ Deno.serve(async (req) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           system_instruction: {
-            parts: [{ text: "You are Nano Banana AI, a helpful and creative AI assistant." }]
+            parts: [{ text: "You are Nano Banana AI, a helpful and creative AI assistant. Return purely valid JSON." }]
           },
           contents: [{
             parts: [{ text: prompt }]
@@ -43,17 +43,24 @@ Deno.serve(async (req) => {
     }
 
     const data = await response.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    let text = data.candidates?.[0]?.content?.parts?.[0]?.text;
     
     if (!text) {
        return Response.json({ error: 'No content generated' }, { status: 500 });
+    }
+
+    // Clean up potential markdown code blocks
+    text = text.trim();
+    if (text.startsWith('```')) {
+      text = text.replace(/^```(json)?/, '').replace(/```$/, '');
     }
 
     let parsed;
     try {
       parsed = JSON.parse(text);
     } catch (e) {
-      return Response.json({ error: 'Failed to parse JSON response' }, { status: 500 });
+      console.error("Failed parsing JSON:", text);
+      return Response.json({ error: 'Failed to parse JSON response: ' + e.message, raw: text }, { status: 500 });
     }
 
     return Response.json(parsed);
