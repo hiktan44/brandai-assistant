@@ -46,69 +46,14 @@ export default function Analyze() {
 
       setStage(4); // "Marka DNA'sı oluşturuluyor..."
 
-      // Step 2: Analyze with LLM using scraped data
-      const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `Bu web sitesini analiz et ve marka DNA'sını çıkar.
-        
-        Web Sitesi Başlığı: ${scrapedData.title}
-        Web Sitesi Açıklaması: ${scrapedData.description}
-        
-        Web Sitesi İçeriği (Text):
-        ${scrapedData.text_content}
+      // Step 2: Analyze with Gemini 1.5 Flash (Backend Function)
+      const analyzeResponse = await base44.functions.invoke('analyzeBrand', { scrapedData });
 
-        Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
-        ${JSON.stringify(scrapedData.detected_colors)}
+      if (analyzeResponse.data.error) {
+        throw new Error(analyzeResponse.data.error);
+      }
 
-        Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
-        ${JSON.stringify(scrapedData.detected_colors)}
-        
-        Web Sitesinde Bulunan Görsel URL'leri:
-        ${JSON.stringify(scrapedData.image_urls)}
-        
-        Lütfen yukarıdaki verilere dayanarak aşağıdaki JSON formatında marka bilgilerini çıkar.
-        
-        KRİTİK TALİMATLAR:
-        1. "logo_url": Yukarıdaki görsel URL listesinden LOGO olmaya en uygun olanı seç. Genellikle 'logo' kelimesini içeren veya header'da bulunan görseldir.
-        2. "brand_images": Yukarıdaki görsel URL listesinden ürün, hizmet, içerik veya marka ile ilgili olan TÜM görselleri seç. İkonları, çok küçük resimleri ve sosyal medya logolarını hariç tut ama onun dışında bulabildiğin kadar çok görsel al (20-30+ adet). Sadece verilen listeden seçim yap.
-        3. "colors": Yukarıda verilen "Tespit Edilen Hex Renk Kodları" listesinden markanın kurumsal kimliğini en iyi yansıtan 5-8 rengi seç. Beyaz (#ffffff) ve siyah (#000000) gibi çok yaygın renkleri sadece gerekliyse ekle. Eğer liste boşsa, metin içeriğinden veya görsellerden renkleri tahmin et.
-        
-        JSON Şeması:
-        - brand_name: Şirket/marka adı
-        - logo_url: Seçilen logo URL'si
-        - brand_images: Seçilen marka görsel URL'leri (array)
-        - colors: 6-8 hex renk kodu dizisi
-        - primary_color: Ana renk
-        - secondary_color: İkincil renk
-        - tone: Marka tonu (Profesyonel, Samimi, vb.)
-        - industry: Sektör
-        - tagline: Slogan
-        - description: Marka açıklaması (4-5 cümle)
-        - brand_values: Marka değerleri (array)
-        - target_audience: Hedef kitle
-        - visual_style: Görsel stil
-        - brand_personality: Marka kişiliği
-        
-        HER ŞEY TÜRKÇE OLMALI.`,
-        response_json_schema: {
-          type: "object",
-          properties: {
-            brand_name: { type: "string" },
-            logo_url: { type: "string" },
-            brand_images: { type: "array", items: { type: "string" } },
-            colors: { type: "array", items: { type: "string" } },
-            primary_color: { type: "string" },
-            secondary_color: { type: "string" },
-            tone: { type: "string" },
-            industry: { type: "string" },
-            tagline: { type: "string" },
-            description: { type: "string" },
-            brand_values: { type: "array", items: { type: "string" } },
-            target_audience: { type: "string" },
-            visual_style: { type: "string" },
-            brand_personality: { type: "string" },
-          },
-        },
-      });
+      const result = analyzeResponse.data;
 
       clearInterval(stageInterval);
 
