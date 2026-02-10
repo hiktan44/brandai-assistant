@@ -20,20 +20,25 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'GEMINI_API_KEY is not set' }, { status: 500 });
     }
 
+    // Sanitize inputs to prevent template literal breakage
+    const safeTitle = (scrapedData.title || '').replace(/`/g, "'");
+    const safeDescription = (scrapedData.description || '').replace(/`/g, "'");
+    const safeText = (scrapedData.text_content || '').replace(/`/g, "'");
+
     const prompt = `
         Bu web sitesini analiz et ve marka DNA'sını çıkar.
         
-        Web Sitesi Başlığı: ${scrapedData.title}
-        Web Sitesi Açıklaması: ${scrapedData.description}
+        Web Sitesi Başlığı: ${safeTitle}
+        Web Sitesi Açıklaması: ${safeDescription}
         
         Web Sitesi İçeriği (Text):
-        ${scrapedData.text_content}
+        ${safeText}
 
         Web Sitesinde Tespit Edilen Hex Renk Kodları (Sıklığa göre):
-        ${JSON.stringify(scrapedData.detected_colors)}
+        ${JSON.stringify(scrapedData.detected_colors || [])}
         
         Web Sitesinde Bulunan Görsel URL'leri:
-        ${JSON.stringify(scrapedData.image_urls)}
+        ${JSON.stringify(scrapedData.image_urls || [])}
         
         Lütfen yukarıdaki verilere dayanarak aşağıdaki JSON formatında marka bilgilerini çıkar.
         
