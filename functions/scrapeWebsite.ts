@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.6';
-import * as cheerio from 'npm:cheerio';
+import { load } from 'npm:cheerio';
 
 Deno.serve(async (req) => {
   try {
@@ -34,8 +34,11 @@ Deno.serve(async (req) => {
     try {
       response = await fetch(targetUrl, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.5'
+        },
+        redirect: 'follow',
       });
     } catch (fetchError) {
       return Response.json({ error: `Web sitesine erişilemedi: ${fetchError.message}` }, { status: 422 });
@@ -45,8 +48,25 @@ Deno.serve(async (req) => {
       return Response.json({ error: `Web sitesi hatası (Durum: ${response.status}): ${response.statusText}` }, { status: 422 });
     }
 
+    const contentType = response.headers.get("content-type");
+    if (contentType && !contentType.includes("text/html")) {
+       return Response.json({ error: `Desteklenmeyen içerik türü: ${contentType}. Sadece web siteleri (HTML) analiz edilebilir.` }, { status: 422 });
+    }
+
     const html = await response.text();
-    const $ = cheerio.load(html);
+    
+    // Safety check: if HTML is too empty
+    if (!html || html.length < 50) {
+        return Response.json({ error: "Web sitesinden içerik alınamadı (Boş yanıt)." }, { status: 422 });
+    }
+
+    let $;
+    try {
+        $ = load(html);
+    } catch (parseError) {
+        console.error("Cheerio parsing failed:", parseError);
+        return Response.json({ error: "Web sitesi içeriği ayrıştırılamadı." }, { status: 500 });
+    }
 
     // Extract metadata
     const title = $('title').text() || $('meta[property="og:title"]').attr('content') || '';
@@ -75,8 +95,8 @@ Deno.serve(async (req) => {
       .slice(0, 20); // Top 20 colors
 
     // Extract text content (clean up)
-    $('script, style, noscript, iframe, svg, nav, footer').remove(); // Removed nav and footer to focus on content
-    const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 8000); // Limit text length to 8000
+    $('script, style, noscript, iframe, svg, nav, footer, header, aside').remove(); 
+    const text_content = $('body').text().replace(/\s+/g, ' ').trim().substring(0, 8000); 
 
     // Extract images
     const image_urls = new Set();
@@ -93,7 +113,6 @@ Deno.serve(async (req) => {
       const src = $(el).attr('src');
       if (src) {
         const fullUrl = resolveUrl(src, targetUrl);
-        // Filter out tiny icons if possible? 
         if (fullUrl && /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(fullUrl)) {
            image_urls.add(fullUrl);
         }
@@ -119,7 +138,8 @@ Deno.serve(async (req) => {
     });
 
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    console.error("Scrape failed:", error);
+    return Response.json({ error: `Sunucu Hatası: ${error.message}` }, { status: 500 });
   }
 });
 
