@@ -1,0 +1,39 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "plan": {
+      "type": "string",
+      "enum": [
+        "basic",
+        "lite",
+        "pro",
+        "enterprise"
+      ],
+      "default": "basic",
+      "description": "Kullan\u0131c\u0131n\u0131n abonelik plan\u0131"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "cancelled",
+        "past_due"
+      ],
+      "default": "active"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe M\u00fc\u015fteri ID"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe Abonelik ID"
+    }
+  },
+  "required": [
+    "stripe_customer_id",
+    "stripe_subscription_id"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "ABTest",
+  "type": "object",
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "description": "\u0130li\u015fkili kampanya ID'si"
+    },
+    "brand_id": {
+      "type": "string",
+      "description": "\u0130li\u015fkili marka ID'si"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "facebook",
+        "linkedin",
+        "twitter"
+      ],
+      "description": "Test edilen platform"
+    },
+    "variable_type": {
+      "type": "string",
+      "enum": [
+        "caption",
+        "creative",
+        "hashtag",
+        "tone"
+      ],
+      "description": "Test edilen de\u011fi\u015fken (Metin, G\u00f6rsel, vb.)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "running",
+        "completed"
+      ],
+      "default": "draft"
+    },
+    "winner_content_id": {
+      "type": "string",
+      "description": "Kazanan i\u00e7eri\u011fin ID'si"
+    },
+    "ai_analysis": {
+      "type": "string",
+      "description": "AI taraf\u0131ndan \u00fcretilen sonu\u00e7 analizi ve i\u00e7g\u00f6r\u00fc"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "campaign_id",
+    "platform",
+    "variable_type"
+  ]
+}

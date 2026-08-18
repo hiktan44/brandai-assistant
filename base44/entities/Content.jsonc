@@ -1,0 +1,134 @@
+{
+  "name": "Content",
+  "type": "object",
+  "properties": {
+    "brand_id": {
+      "type": "string",
+      "description": "\u0130li\u015fkili marka ID'si"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "\u0130li\u015fkili kampanya ID'si"
+    },
+    "ab_test_id": {
+      "type": "string",
+      "description": "Dahil oldu\u011fu A/B testi ID'si (varsa)"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "instagram",
+        "facebook",
+        "linkedin",
+        "twitter",
+        "blog",
+        "google_ads",
+        "email"
+      ],
+      "description": "Hedef platform"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "post",
+        "story",
+        "ad",
+        "carousel",
+        "video",
+        "blog_post",
+        "ad_copy",
+        "email_newsletter"
+      ],
+      "description": "\u0130\u00e7erik t\u00fcr\u00fc"
+    },
+    "title": {
+      "type": "string",
+      "description": "\u0130\u00e7erik ba\u015fl\u0131\u011f\u0131 (Blog vb. i\u00e7in)"
+    },
+    "caption": {
+      "type": "string",
+      "description": "Metin i\u00e7eri\u011fi veya Blog g\u00f6vdesi"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hashtag listesi"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Olu\u015fturulan g\u00f6rsel URL'si"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Olu\u015fturulan video URL'si"
+    },
+    "image_prompt": {
+      "type": "string",
+      "description": "G\u00f6rsel olu\u015fturma prompt'u"
+    },
+    "campaign_topic": {
+      "type": "string",
+      "description": "Kampanya konusu"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "published",
+        "ready"
+      ],
+      "default": "draft"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Yay\u0131nlanma tarihi"
+    },
+    "version": {
+      "type": "number",
+      "default": 1,
+      "description": "\u0130\u00e7erik versiyonu"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "likes": {
+          "type": "number",
+          "default": 0
+        },
+        "shares": {
+          "type": "number",
+          "default": 0
+        },
+        "comments": {
+          "type": "number",
+          "default": 0
+        },
+        "clicks": {
+          "type": "number",
+          "default": 0
+        },
+        "reach": {
+          "type": "number",
+          "default": 0
+        },
+        "engagement_rate": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "description": "Performans metrikleri"
+    },
+    "performance_score": {
+      "type": "number",
+      "description": "Genel ba\u015far\u0131 puan\u0131 (0-100)"
+    }
+  },
+  "required": [
+    "brand_id",
+    "platform"
+  ]
+}

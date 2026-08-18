@@ -1,0 +1,42 @@
+{
+  "name": "Campaign",
+  "type": "object",
+  "properties": {
+    "brand_id": {
+      "type": "string",
+      "description": "\u0130li\u015fkili marka ID'si"
+    },
+    "name": {
+      "type": "string",
+      "description": "Kampanya ad\u0131"
+    },
+    "description": {
+      "type": "string",
+      "description": "Kampanya a\u00e7\u0131klamas\u0131"
+    },
+    "topic": {
+      "type": "string",
+      "description": "Kampanya konusu"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "completed"
+      ],
+      "default": "draft"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hedef platformlar"
+    }
+  },
+  "required": [
+    "brand_id",
+    "name"
+  ]
+}

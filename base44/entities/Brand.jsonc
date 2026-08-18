@@ -1,0 +1,138 @@
+{
+  "name": "Brand",
+  "type": "object",
+  "properties": {
+    "website_url": {
+      "type": "string",
+      "description": "Analiz edilen web sitesi URL'si"
+    },
+    "brand_name": {
+      "type": "string",
+      "description": "Marka ad\u0131"
+    },
+    "colors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Marka renk paleti (hex kodlar\u0131)"
+    },
+    "primary_color": {
+      "type": "string",
+      "description": "Ana renk"
+    },
+    "secondary_color": {
+      "type": "string",
+      "description": "\u0130kincil renk"
+    },
+    "tone": {
+      "type": "string",
+      "enum": [
+        "professional",
+        "friendly",
+        "energetic",
+        "luxurious",
+        "minimal",
+        "playful"
+      ],
+      "description": "Marka ses tonu"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Sekt\u00f6r/end\u00fcstri"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Marka slogan\u0131"
+    },
+    "description": {
+      "type": "string",
+      "description": "Marka a\u00e7\u0131klamas\u0131"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Logo URL'si"
+    },
+    "brand_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Marka g\u00f6rselleri"
+    },
+    "brand_values": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Marka de\u011ferleri"
+    },
+    "visual_style": {
+      "type": "string",
+      "description": "G\u00f6rsel stil"
+    },
+    "brand_personality": {
+      "type": "string",
+      "description": "Marka ki\u015fili\u011fi"
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Hedef kitle"
+    },
+    "font_primary": {
+      "type": "string",
+      "description": "Ana yaz\u0131 tipi (font ailesi)"
+    },
+    "font_secondary": {
+      "type": "string",
+      "description": "\u0130kincil yaz\u0131 tipi"
+    },
+    "font_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Y\u00fcklenen yaz\u0131 tipi dosya URL'leri"
+    },
+    "brand_guidelines_url": {
+      "type": "string",
+      "description": "Marka k\u0131lavuzu PDF URL'si"
+    },
+    "logo_variations": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "type": "string"
+        },
+        "secondary": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        },
+        "white": {
+          "type": "string"
+        },
+        "black": {
+          "type": "string"
+        }
+      },
+      "description": "Logo varyasyonlar\u0131"
+    },
+    "spacing_guidelines": {
+      "type": "object",
+      "properties": {
+        "logo_clear_space": {
+          "type": "string"
+        },
+        "min_size": {
+          "type": "string"
+        }
+      },
+      "description": "Bo\u015fluk ve boyut kurallar\u0131"
+    }
+  },
+  "required": [
+    "website_url"
+  ]
+}
