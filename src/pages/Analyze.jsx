@@ -46,7 +46,7 @@ export default function Analyze() {
 
       setStage(4); // "Marka DNA'sı oluşturuluyor..."
 
-      // Step 2: Analyze with Gemini 1.5 Flash (Backend Function)
+      // Step 2: Analyze with Gemini 4 Hydrogen (Backend Function)
       const analyzeResponse = await base44.functions.invoke('analyzeBrand', { scrapedData });
 
       if (analyzeResponse.data.error) {

@@ -63,7 +63,7 @@ export default Deno.serve(async (req) => {
       });
     }
 
-    // 3. AI Analysis with Gemini 1.5 Flash
+    // 3. AI Analysis with Gemini 4 Hydrogen
     // We ask LLM to explain WHY the winner won based on the content differences
     const loser = updatedContents.find(c => c.id !== winner.id);
     
@@ -95,11 +95,12 @@ export default Deno.serve(async (req) => {
     `;
 
     const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+    const GEMINI_MODEL = Deno.env.get('GEMINI_TEXT_MODEL') || 'gemini-4-hydrogen';
     let finalAnalysis = "";
 
     if (GEMINI_API_KEY) {
         const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
             {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -108,6 +109,8 @@ export default Deno.serve(async (req) => {
                   parts: [{ text: prompt }]
                 }],
                 generationConfig: {
+                  maxOutputTokens: 8192,
+                  thinkingConfig: { thinkingLevel: 'LOW' },
                   response_mime_type: "application/json",
                   response_schema: {
                       type: "OBJECT",
@@ -123,7 +126,15 @@ export default Deno.serve(async (req) => {
 
         if (response.ok) {
             const data = await response.json();
-            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+            const parts = data.candidates?.[0]?.content?.parts ?? [];
+            let text = parts
+              .filter((p: { thought?: boolean; text?: string }) => !p.thought && typeof p.text === 'string')
+              .map((p: { text: string }) => p.text)
+              .join('')
+              .trim();
+            if (text.startsWith('```')) {
+              text = text.replace(/^```(?:json)?\s*/i, '').replace(/```$/, '').trim();
+            }
             if (text) {
                 try {
                     const parsed = JSON.parse(text);
