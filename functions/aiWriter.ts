@@ -121,14 +121,15 @@ Deno.serve(async (req) => {
       `;
     }
 
-    // Call Gemini 1.5 Flash
+    // Call Gemini 4 Hydrogen
     const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
     if (!GEMINI_API_KEY) {
       return Response.json({ error: 'GEMINI_API_KEY is not set' }, { status: 500 });
     }
+    const GEMINI_MODEL = Deno.env.get('GEMINI_TEXT_MODEL') || 'gemini-4-hydrogen';
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -140,7 +141,8 @@ Deno.serve(async (req) => {
             parts: [{ text: prompt }]
           }],
           generationConfig: {
-            temperature: 0.7,
+            maxOutputTokens: 8192,
+            thinkingConfig: { thinkingLevel: 'LOW' },
             // Default to text output since we want HTML/Text, not JSON structure here
           }
         })
@@ -153,11 +155,15 @@ Deno.serve(async (req) => {
     }
 
     const data = await response.json();
-    let text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parts = data.candidates?.[0]?.content?.parts ?? [];
+    let text = parts
+      .filter((p: { thought?: boolean; text?: string }) => !p.thought && typeof p.text === 'string')
+      .map((p: { text: string }) => p.text)
+      .join('');
 
     // Clean up potential markdown code blocks if the LLM wraps the output
     if (text) {
-       text = text.replace(/^```html\s*/i, '').replace(/```$/, '');
+       text = text.trim().replace(/^```html\s*/i, '').replace(/```$/, '').trim();
     }
 
     return Response.json({ output: text });

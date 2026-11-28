@@ -68,8 +68,10 @@ Deno.serve(async (req) => {
         HER ŞEY TÜRKÇE OLMALI. Sadece saf JSON döndür.
     `;
 
+    const GEMINI_MODEL = Deno.env.get('GEMINI_TEXT_MODEL') || 'gemini-4-hydrogen';
+
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -82,7 +84,8 @@ Deno.serve(async (req) => {
           }],
           generationConfig: {
             response_mime_type: "application/json",
-            temperature: 0.4,
+            maxOutputTokens: 16384,
+            thinkingConfig: { thinkingLevel: 'LOW' },
           }
         })
       }
@@ -94,7 +97,11 @@ Deno.serve(async (req) => {
     }
 
     const data = await response.json();
-    let text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parts = data.candidates?.[0]?.content?.parts ?? [];
+    let text = parts
+      .filter((p: { thought?: boolean; text?: string }) => !p.thought && typeof p.text === 'string')
+      .map((p: { text: string }) => p.text)
+      .join('');
     
     if (!text) {
        return Response.json({ error: 'No content generated' }, { status: 500 });
@@ -102,7 +109,7 @@ Deno.serve(async (req) => {
 
     text = text.trim();
     if (text.startsWith('```')) {
-      text = text.replace(/^```(json)?/, '').replace(/```$/, '');
+      text = text.replace(/^```(?:json)?\s*/i, '').replace(/```$/, '').trim();
     }
 
     let parsed;

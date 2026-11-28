@@ -81,7 +81,7 @@ export default function Documentation() {
                 items={[
                   "Blog, sosyal medya ve reklam metinleri",
                   "Marka tonuna %100 uyumlu içerik",
-                  "Gemini 1.5 Flash entegrasyonu"
+                  "Gemini 4 Hydrogen entegrasyonu"
                 ]}
               />
               <FeatureCard 
@@ -131,7 +131,7 @@ export default function Documentation() {
               <div>
                 <h3 className="font-semibold text-purple-400 mb-2">AI & Integrations</h3>
                 <ul className="space-y-1 text-slate-300 text-sm">
-                  <li>Google Gemini 1.5 Flash</li>
+                  <li>Google Gemini 4 Hydrogen</li>
                   <li>Fal.ai (Flux/Dev)</li>
                   <li>Stripe Payments</li>
                   <li>Cheerio Scraper</li>
